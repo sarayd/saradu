@@ -1,0 +1,6 @@
+# saradu.com
+# Search engines and AI crawlers are welcome to read and index this site.
+User-agent: *
+Allow: /
+
+Sitemap: https://saradu.com/sitemap.xml

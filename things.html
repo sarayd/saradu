@@ -11,7 +11,57 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Things - Sara Du</title>
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <title>Things — Sara Du</title>
+    <meta name="description" content="Things Sara Du loves: dishes, art, scents, products and places, plus a ~monthly email you can subscribe to.">
+    <link rel="canonical" href="https://saradu.com/things">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sara Du">
+    <meta property="og:title" content="Things — Sara Du">
+    <meta property="og:description" content="Things Sara Du loves: dishes, art, scents, products and places, plus a ~monthly email you can subscribe to.">
+    <meta property="og:url" content="https://saradu.com/things">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@saradu">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://saradu.com/things#webpage",
+          "url": "https://saradu.com/things",
+          "name": "Things — Sara Du",
+          "description": "Things Sara Du loves: dishes, art, scents, products and places, plus a ~monthly email you can subscribe to.",
+          "isPartOf": {
+            "@id": "https://saradu.com/#website"
+          },
+          "about": {
+            "@id": "https://saradu.com/#person"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Sara Du",
+              "item": "https://saradu.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Things",
+              "item": "https://saradu.com/things"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
@@ -20,13 +70,13 @@
 <body class="things-page">
     <div class="container">
         <div class="content">
-            <p class="name-text">
+            <nav class="name-text" aria-label="Main">
                 <span class="header-links">
                     <a href="/" class="header-link">Sara Du</a>
                     <a href="/investing" class="header-link">Investing</a>
-                    <a href="/things" class="header-link active">Things</a>
+                    <h1 class="header-title"><a href="/things" class="header-link active">Things</a></h1>
                 </span>
-            </p>
+            </nav>
 
             <div class="things-subscribe">
                 <p class="things-subscribe-desc">If you're down for a ~monthly email from me</p>
