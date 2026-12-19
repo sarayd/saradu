@@ -33,6 +33,14 @@ html {
 }
 
 :root {
+    /* Type system, after haggi.info: a light grotesk for the voice,
+       a small serif for navigation, links and metadata.
+       To use the real ABC Monument Grotesk, add its @font-face (weight 300)
+       under the family name 'ABC Monument Grotesk' and it takes over. */
+    --font-sans: 'ABC Monument Grotesk', 'Monument Grotesk', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+    --font-serif: 'ABCMarist', Georgia, 'Times New Roman', serif;
+    --ink: rgba(0, 0, 0, 0.75);
+    --ink-soft: rgba(0, 0, 0, 0.45);
     --electric-blue: #002FA7;
     --text-color: #666;
     --bg-color: #ffffff;
@@ -40,7 +48,7 @@ html {
 }
 
 body {
-    font-family: 'ABCMarist', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    font-family: var(--font-serif);
     color: var(--text-color);
     background-color: #ffffff;
     line-height: 1.4;
@@ -76,11 +84,11 @@ body {
     line-height: 1.3;
     font-size: 18px;
     font-weight: normal;
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
 }
 
 .header-links {
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
     font-size: 18px;
     font-weight: normal;
     display: flex;
@@ -108,7 +116,7 @@ body {
 .header-link {
     color: var(--text-color);
     text-decoration: none;
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
     transition: color 0.2s ease;
 }
 
@@ -123,7 +131,7 @@ body {
 .home-link {
     color: #000000 !important;
     text-decoration: none;
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
     transition: opacity 0.2s ease;
 }
 
@@ -136,7 +144,7 @@ body {
     line-height: 1.3;
     font-size: 18px;
     font-weight: normal;
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
     color: var(--text-color);
     transition: margin-top 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
@@ -153,14 +161,14 @@ body {
 .content strong {
     font-weight: 600;
     color: var(--electric-blue);
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
 }
 
 .highlight-link {
     font-weight: normal;
     color: var(--electric-blue);
     text-decoration: none;
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
     transition: opacity 0.2s ease;
     cursor: pointer;
 }
@@ -177,7 +185,7 @@ body {
 .investing-link {
     color: #666;
     text-decoration: none;
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
     transition: opacity 0.2s ease;
 }
 
@@ -206,12 +214,12 @@ body {
     position: relative;
     bottom: -0.2em;
     color: var(--text-color);
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
 }
 
 .description-text {
     color: #bbb;
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
     font-size: 18px;
     line-height: 1.2;
     margin-top: 0;
@@ -236,7 +244,7 @@ body {
 .description-link {
     color: var(--electric-blue);
     text-decoration: none;
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
     transition: opacity 0.2s ease;
 }
 
@@ -259,7 +267,7 @@ body {
 }
 
 .contact-links {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: var(--font-serif);
     font-size: 13px;
     font-weight: normal;
     color: var(--light-gray);
@@ -276,7 +284,7 @@ body {
     text-decoration: none;
     color: var(--light-gray);
     transition: color 0.2s ease;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: var(--font-serif);
 }
 
 .contact-link:hover {
@@ -286,7 +294,7 @@ body {
 .separator {
     color: var(--light-gray);
     margin: 0 0.2rem;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: var(--font-serif);
 }
 
 /* Asterisk board */
@@ -296,7 +304,7 @@ body {
 }
 
 .asterisk-symbol {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: var(--font-serif);
     font-size: 48px;
     color: var(--electric-blue);
     line-height: 1;
@@ -318,14 +326,14 @@ body {
 }
 
 .asterisk-label {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: var(--font-serif);
     font-size: 11px;
     letter-spacing: 0.05em;
     color: var(--light-gray);
 }
 
 .asterisk-desc {
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
     font-size: 14px;
     color: #999;
     line-height: 1.3;
@@ -386,7 +394,7 @@ body {
 }
 
 .things-card-title {
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
     font-size: 16px;
     font-weight: 500;
     color: #333;
@@ -400,7 +408,7 @@ body {
 }
 
 .things-card-meta span {
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
     font-size: 12px;
     color: #999;
     line-height: 1.4;
@@ -417,7 +425,7 @@ body {
 }
 
 .things-back {
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
     font-size: 14px;
     color: var(--text-color);
     text-decoration: none;
@@ -429,7 +437,7 @@ body {
 }
 
 .things-channel-title {
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
     font-size: 20px;
     font-weight: 500;
     color: #000;
@@ -438,7 +446,7 @@ body {
 }
 
 .things-pinned {
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
     font-size: 13px;
     line-height: 1.5;
     color: #999;
@@ -481,7 +489,7 @@ body {
 }
 
 .things-block p {
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
     font-size: 14px;
     line-height: 1.5;
     color: #333;
@@ -586,7 +594,7 @@ body {
 
 .things-block-caption,
 .things-block-subtitle {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: var(--font-serif);
     font-size: 9px;
     color: #aaa;
     line-height: 1.3;
@@ -597,7 +605,7 @@ body {
 }
 
 .things-block-time {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: var(--font-serif);
     font-size: 9px;
     color: #aaa;
     line-height: 1.3;
@@ -680,7 +688,7 @@ body {
     cursor: pointer;
     padding: 0;
     line-height: 1;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: var(--font-serif);
 }
 
 .things-modal-close:hover {
@@ -688,7 +696,7 @@ body {
 }
 
 .things-modal p {
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
     font-size: 16px;
     line-height: 1.55;
     color: #333;
@@ -714,7 +722,7 @@ body {
 }
 
 .things-empty {
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
     font-size: 14px;
     color: #bbb;
     padding: 2rem 0;
@@ -748,7 +756,7 @@ body {
 }
 
 .things-art-subtitle {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: var(--font-serif);
     font-size: 11px;
     color: #999;
     line-height: 1.5;
@@ -756,7 +764,7 @@ body {
 }
 
 .things-art-commentary {
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
     font-size: 15px;
     line-height: 1.55;
     color: #333;
@@ -764,7 +772,7 @@ body {
 }
 
 .things-art-date {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: var(--font-serif);
     font-size: 9px;
     color: #bbb;
     margin-top: auto !important;
@@ -780,7 +788,7 @@ body {
 }
 
 .things-art-nav-link {
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
     font-size: 14px;
     color: var(--text-color);
     text-decoration: none;
@@ -799,7 +807,7 @@ body {
 }
 
 .things-subscribe-desc {
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
     font-size: 16px !important;
     color: #999;
     line-height: 1.4;
@@ -812,7 +820,7 @@ body {
 }
 
 .things-subscribe-input {
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
     font-size: 15px;
     color: #333;
     border: 1px solid #e8e8e8;
@@ -834,7 +842,7 @@ body {
 }
 
 .things-subscribe-btn {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: var(--font-serif);
     font-size: 12px;
     color: #fff;
     background: #333;
@@ -857,7 +865,7 @@ body {
 }
 
 .things-subscribe-msg {
-    font-family: 'ABCMarist', sans-serif;
+    font-family: var(--font-serif);
     font-size: 11px;
     line-height: 1.4;
     margin-top: 0.4rem;
@@ -874,13 +882,170 @@ body {
     font-size: 12px;
 }
 
+
+/* ---------------------------------------------------------------
+   Type system after haggi.info
+   Voice: light grotesk, large, tight leading, soft black.
+   Chrome (nav, links, metadata): small serif, underlined.
+   --------------------------------------------------------------- */
+
+body {
+    color: var(--ink);
+}
+
+.container {
+    max-width: 680px;
+}
+
+/* Nav: small serif, underlined like an index */
+.name-text,
+.header-links {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    line-height: 1.2;
+}
+
+.header-links {
+    gap: 1.1rem;
+}
+
+.header-link,
+.home-link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+.header-link:hover,
+.home-link:hover {
+    color: var(--electric-blue);
+    opacity: 1;
+}
+
+.header-link.active {
+    color: #000;
+    text-decoration: none;
+}
+
+.home-link {
+    color: var(--ink) !important;
+}
+
+/* Voice */
+.content p,
+.description-text,
+.content strong,
+.highlight-link,
+.description-link,
+.investing-link,
+.content sub,
+.things-channel-title {
+    font-family: var(--font-sans);
+}
+
+.content p {
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+}
+
+.name-text + p {
+    margin-top: 2.2rem;
+}
+
+.content p:not(.name-text) ~ p {
+    margin-top: 0.9rem;
+}
+
+.content strong {
+    font-weight: 400;
+}
+
+.highlight-link,
+.description-link {
+    font-weight: 300;
+}
+
+.description-text {
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink-soft);
+}
+
+.investing-link {
+    color: var(--ink);
+}
+
+/* Contact: small serif links, no all-caps mono */
+.contact-links {
+    font-size: 13px;
+    color: var(--ink);
+    gap: 1.1rem;
+    margin-top: 2.2rem;
+}
+
+.contact-link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+.separator {
+    display: none;
+}
+
+/* Small serif metadata */
+.asterisk-label {
+    font-size: 12px;
+    letter-spacing: 0;
+    color: var(--ink);
+}
+
+.asterisk-desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+}
+
+.things-subscribe-desc {
+    font-family: var(--font-sans);
+    font-size: 22px !important;
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink) !important;
+}
+
+.things-channel-title {
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--ink);
+}
+
+.things-card-title {
+    font-weight: normal;
+    color: var(--ink);
+}
+
+.things-block-caption,
+.things-block-subtitle,
+.things-block-time,
+.things-art-subtitle,
+.things-art-date {
+    font-size: 11px;
+    letter-spacing: 0;
+}
+
 @media (max-width: 768px) {
     .container {
         padding: 4rem 1.5rem;
     }
 
     .name-text {
-        font-size: 17px;
+        font-size: 13px;
     }
 
     .content {
@@ -889,13 +1054,13 @@ body {
     }
 
     .content p {
-        font-size: 17px;
-        line-height: 1.155;
+        font-size: 20px;
+        line-height: 1.1;
     }
 
     .description-text {
-        font-size: 17px;
-        line-height: 1.155;
+        font-size: 20px;
+        line-height: 1.1;
     }
 
     .description-text.active {
@@ -965,7 +1130,7 @@ body {
     }
 
     .name-text {
-        font-size: 16px;
+        font-size: 13px;
     }
 
     .content {
@@ -973,13 +1138,13 @@ body {
     }
 
     .content p {
-        font-size: 16px;
-        line-height: 1.2;
+        font-size: 19px;
+        line-height: 1.12;
     }
 
     .description-text {
-        font-size: 16px;
-        line-height: 1.2;
+        font-size: 19px;
+        line-height: 1.12;
     }
 
     .description-text.active {
