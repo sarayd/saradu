@@ -41,6 +41,7 @@ html {
     --font-serif: 'ABCMarist', Georgia, 'Times New Roman', serif;
     --ink: rgba(0, 0, 0, 0.75);
     --ink-soft: rgba(0, 0, 0, 0.45);
+    --rule: #ebebeb;
     --electric-blue: #002FA7;
     --text-color: #666;
     --bg-color: #ffffff;
@@ -1039,9 +1040,121 @@ body {
     letter-spacing: 0;
 }
 
+/* Homepage index into Things: a ruled list, after ash.cv */
+.interest-index {
+    margin-top: 2.2rem;
+    font-family: var(--font-serif);
+    font-size: 13px;
+    line-height: 1.2;
+}
+
+.content .interest-label {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    font-weight: normal;
+    line-height: 1.2;
+    color: var(--ink-soft);
+    margin: 0 0 0.6rem;
+}
+
+.interest-index ul {
+    list-style: none;
+    border-top: 1px solid var(--rule);
+}
+
+.interest-index li {
+    border-bottom: 1px solid var(--rule);
+}
+
+.interest-index a {
+    display: grid;
+    grid-template-columns: 11rem 1fr auto;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    color: var(--ink);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.interest-note {
+    color: var(--ink-soft);
+}
+
+.interest-arrow {
+    color: var(--ink-soft);
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.interest-index a:hover,
+.interest-index a:hover .interest-note,
+.interest-index a:hover .interest-arrow {
+    color: var(--electric-blue);
+}
+
+.interest-index a:hover .interest-arrow {
+    transform: translateX(2px);
+}
+
+.interest-index + .contact-links {
+    margin-top: 1.4rem;
+}
+
+/* Architectural frame: soft grey hairlines, after ash.cv */
+.container {
+    border-left: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+    padding-left: 2.25rem;
+    padding-right: 2.25rem;
+}
+
+.name-text {
+    padding-bottom: 1.1rem;
+    margin-left: -2.25rem;
+    margin-right: -2.25rem;
+    padding-left: 2.25rem;
+    padding-right: 2.25rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+.things-card,
+.things-block,
+.things-pinned,
+.things-modal,
+.things-subscribe-input {
+    border-color: var(--rule);
+}
+
+.asterisk-grid,
+.asterisk-grid .asterisk-card:nth-child(1),
+.asterisk-grid .asterisk-card:nth-child(2),
+.asterisk-grid .asterisk-card:nth-child(3) {
+    border-color: var(--rule);
+}
+
+.things-art-nav {
+    border-top-color: var(--rule);
+}
+
+.footer-video {
+    background-color: #f6f6f6;
+}
+
 @media (max-width: 768px) {
     .container {
         padding: 4rem 1.5rem;
+    }
+
+    .interest-index,
+    .interest-index + .contact-links {
+        margin-top: 0.5rem;
+    }
+
+    .name-text {
+        margin-left: -1.5rem;
+        margin-right: -1.5rem;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
     }
 
     .name-text {
@@ -1123,6 +1236,21 @@ body {
 @media (max-width: 480px) {
     .container {
         padding: 3rem 1rem;
+    }
+
+    .name-text {
+        margin-left: -1rem;
+        margin-right: -1rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .interest-index a {
+        grid-template-columns: 1fr auto;
+    }
+
+    .interest-note {
+        display: none;
     }
 
     body {

@@ -109,6 +109,30 @@ const CHANNELS = [
             { type: "text", content: "atopy (ατοπία)", description: "The ineffability of things or emotions that are seldom experienced, that are outstanding and that are original in the strict sense. A certain quality of experience that can be observed within oneself or within others, differing from the ideal quality that is conceptualized, not experienced.", added: "2026-02-05" },
         ]
     },
+    {
+        slug: "literature",
+        title: "literature",
+        updated: "2026-12-19",
+        blocks: [
+            { type: "text", content: "Ernest Hemingway", added: "2026-12-19" },
+            { type: "text", content: "Haruki Murakami", added: "2026-12-19" },
+        ]
+    },
+    // Hidden until they have blocks: remove `hidden: true` to show them.
+    {
+        slug: "movies",
+        title: "movies",
+        updated: "2026-12-19",
+        hidden: true,
+        blocks: []
+    },
+    {
+        slug: "ideas",
+        title: "ideas",
+        updated: "2026-12-19",
+        hidden: true,
+        blocks: []
+    },
     // {
     //     slug: "places",
     //     title: "places",
