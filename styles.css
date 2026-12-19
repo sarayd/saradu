@@ -946,19 +946,19 @@ body {
 }
 
 .content p {
-    font-size: 22px;
+    font-size: 17px;
     font-weight: 300;
-    line-height: 1.1;
-    letter-spacing: -0.005em;
+    line-height: 1.35;
+    letter-spacing: 0;
     color: var(--ink);
 }
 
 .name-text + p {
-    margin-top: 2.2rem;
+    margin-top: 2rem;
 }
 
 .content p:not(.name-text) ~ p {
-    margin-top: 0.9rem;
+    margin-top: 0.8rem;
 }
 
 .content strong {
@@ -971,9 +971,9 @@ body {
 }
 
 .description-text {
-    font-size: 22px;
+    font-size: 17px;
     font-weight: 300;
-    line-height: 1.1;
+    line-height: 1.35;
     color: var(--ink-soft);
 }
 
@@ -1014,14 +1014,14 @@ body {
 
 .things-subscribe-desc {
     font-family: var(--font-sans);
-    font-size: 22px !important;
+    font-size: 17px !important;
     font-weight: 300;
-    line-height: 1.1;
+    line-height: 1.35;
     color: var(--ink) !important;
 }
 
 .things-channel-title {
-    font-size: 22px;
+    font-size: 18px;
     font-weight: 300;
     color: var(--ink);
 }
@@ -1167,13 +1167,13 @@ body {
     }
 
     .content p {
-        font-size: 20px;
-        line-height: 1.1;
+        font-size: 16px;
+        line-height: 1.35;
     }
 
     .description-text {
-        font-size: 20px;
-        line-height: 1.1;
+        font-size: 16px;
+        line-height: 1.35;
     }
 
     .description-text.active {
@@ -1266,13 +1266,13 @@ body {
     }
 
     .content p {
-        font-size: 19px;
-        line-height: 1.12;
+        font-size: 16px;
+        line-height: 1.35;
     }
 
     .description-text {
-        font-size: 19px;
-        line-height: 1.12;
+        font-size: 16px;
+        line-height: 1.35;
     }
 
     .description-text.active {
