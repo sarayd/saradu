@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Variant M · Sara Du</title>
+<link rel="stylesheet" href="_base.css"><style>
+body{font-family:var(--serif)}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:20px 24px;font:15px var(--serif);z-index:3;background:linear-gradient(#fff 70%,rgba(255,255,255,0))}
+header nav{display:flex;gap:16px}header a{text-decoration:underline;text-decoration-color:#ccc;text-underline-offset:3px}
+.page{max-width:1000px;margin-left:64px;margin-right:24px}
+.essay{max-width:430px;padding:13vh 0 18vh}
+.essay p{font-family:var(--serif);font-size:12px;font-weight:400;line-height:1.6;margin-bottom:1.1em;color:#1a1a1a;font-variant-numeric:oldstyle-nums;hanging-punctuation:first;text-wrap:pretty}
+.essay p:nth-child(2){clear:left}
+.essay p:first-child::first-letter{float:left;font-size:50px;line-height:.78;padding:.06em .1em 0 0;color:#111}
+@media(max-width:800px){.essay p{font-size:14px}.essay p:first-child::first-letter{font-size:58px}}
+.essay p:nth-child(5) a{color:var(--blue)}
+.cue{padding-bottom:10vh}
+.arrow{position:fixed;left:50px;bottom:18px;background:#fff;padding:8px 14px;line-height:0;z-index:3;transition:opacity .5s;animation:bob 2.6s ease-in-out infinite}
+.arrow.gone{opacity:0;pointer-events:none}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 4px}}
+@media(prefers-reduced-motion:reduce){.arrow{animation:none}}
+/* are.na cards */
+.mx{display:flex;flex-direction:column;gap:36px;padding-bottom:12vh}
+.card{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:16px;border:1px solid #e2e2e2;padding:16px;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s,border-color .3s}
+.card.on{opacity:1;transform:none}
+.card .lab{display:flex;flex-direction:column;gap:3px;padding:4px 4px}
+.card .lab b{font-weight:400;font-size:22px;line-height:1.1;margin-bottom:6px;transition:color .3s}
+.card .lab span{font-size:13px;color:var(--mute)}
+.c{aspect-ratio:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.c img,.c video{max-width:100%;max-height:100%;object-fit:contain}
+.c.txt{border:1px solid #ececec;align-items:flex-start;justify-content:flex-start;flex-direction:column;padding:10px 12px;text-align:left}
+.c .t{font-size:14px;line-height:1.4}.c .d{font-size:12px;color:var(--mute);margin-top:6px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.card:hover{border-color:#cfcfcf}
+.ov{position:fixed;inset:0;background:rgba(255,255,255,.86);backdrop-filter:blur(2px);z-index:8;opacity:0;pointer-events:none;transition:opacity .3s}
+.ov.open{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1000px,86vw);max-height:80vh;overflow:auto;background:#fff;border:1px solid var(--rule)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:#fff;z-index:1}
+.sh b{font-weight:300;font-size:22px}.sh span{font:13px var(--serif);color:var(--mute)}.sh button{font:14px var(--serif);background:none;border:0;cursor:pointer;text-decoration:underline;text-decoration-color:#ccc;text-underline-offset:3px}
+.blocks{display:grid;grid-template-columns:repeat(4,1fr)}
+.blk{aspect-ratio:1;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 14px 28px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden}
+.blk:nth-child(4n){border-right:0}.blk img,.blk video{max-width:100%;max-height:100%;object-fit:contain}
+.blk .t{font:15px var(--serif);text-align:left;align-self:stretch}.blk .d{font:12px var(--serif);color:var(--mute);margin-top:8px;text-align:left;line-height:1.4;align-self:stretch}
+.blk .cap{position:absolute;left:10px;right:10px;bottom:8px;font:11px var(--serif);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+footer{display:flex;gap:40px;padding:28px 64px;font:14px var(--serif);color:var(--mute)}
+@media(max-width:800px){.page{margin-left:20px;margin-right:20px}.card{grid-template-columns:1fr 1fr}.card .c:nth-of-type(n+2){display:none}.arrow{left:12px}}
+.pv{position:relative;text-decoration:underline dotted #b5b5b5;text-decoration-thickness:1px;text-underline-offset:5px}
+.pv:hover{text-decoration-color:var(--blue);color:var(--blue)}
+.pv .card{position:absolute;left:50%;top:calc(100% + 12px);width:280px;transform:translate(-50%,4px);background:#fff;border:1px solid var(--rule);padding:6px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.05)}
+.pv:hover .card{opacity:1;transform:translate(-50%,0)}
+.pv .card img{display:block;width:100%}.pv .card em{display:block;font:12px var(--serif);font-style:normal;color:var(--mute);padding:6px 2px 0}
+@media(hover:none){.pv .card{display:none}}
+.intro{padding:14px 18px;font:15px var(--serif);color:var(--mute);border-bottom:1px solid var(--rule)}
+.blk .day{font:12px var(--serif);color:#c4c4c4;margin-top:8px;align-self:stretch}
+.blk .map{position:absolute;left:14px;right:14px;bottom:10px;text-align:left;font:12px var(--serif);color:var(--mute)}
+.blk .map a{color:var(--blue);text-decoration:none}
+.lock{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--rule);padding:12px 18px;display:flex;align-items:center;gap:12px;font:14px var(--serif)}
+.lock span{color:var(--mute);flex:1}
+.lock input{font:14px var(--serif);border:0;border-bottom:1px solid #ccc;padding:4px 2px;width:150px;outline:none;background:transparent}
+.lock input:focus{border-color:var(--ink)}
+.lock button{font:14px var(--serif);background:none;border:0;cursor:pointer;text-decoration:underline;text-decoration-color:#ccc;text-underline-offset:3px}
+.lock.bad input{border-color:#c33}.lock.ok span{color:var(--ink)}
+.mx .c img,.mx .c video{filter:grayscale(1) contrast(.92);opacity:.55;transition:filter .5s,opacity .5s}
+.mx .card.hot .c img,.mx .card.hot .c video{filter:none;opacity:1}
+.mx .c.lab b{transition:color .3s}.mx .card.hot .lab b{color:var(--blue)}
+.mx .card .c .t{transition:color .4s}.mx .card:not(.hot) .c .t{color:#9a9a9a}
+
+.inl,.sig,.rail{display:none}
+.essay .inl,.essay .sig{font-family:var(--serif);font-size:12px;line-height:1.6;color:var(--mute)}
+.inl a{color:var(--ink);text-decoration:underline;text-decoration-color:#ccc;text-underline-offset:3px}
+body[class*="v"] .nm{opacity:0;transition:opacity .5s}body.named .nm{opacity:1}
+/* v1: wide top-left, links inline after essay */
+body.v1 .hl-links{display:none}body.v1 .essay{max-width:640px;padding-top:56px}body.v1 .essay p{font-size:13px}body.v1 .inl{display:block;margin-top:2em}
+/* v2: two columns */
+body.v2 .hl-links{display:none}body.v2 .essay{max-width:880px;columns:2;column-gap:48px;padding-top:56px}body.v2 .essay p{break-inside:avoid}body.v2 .inl{display:block}
+body.v2 .arrow{left:64px}
+/* v3: left rail */
+body.v3 header{display:none}body.v3 .rail{display:flex;flex-direction:column;justify-content:space-between;position:fixed;left:0;top:0;bottom:0;width:200px;padding:22px 24px;border-right:1px solid var(--rule);font-size:14px;background:#fff;z-index:4}
+body.v3 .rail nav{display:flex;flex-direction:column;gap:4px}body.v3 .rail a{text-decoration:underline;text-decoration-color:#ccc;text-underline-offset:3px}
+body.v3 .page{margin-left:248px}body.v3 .essay{max-width:600px;padding-top:56px}body.v3 .essay p{font-size:13px}body.v3 .arrow{left:262px}body.v3 footer{padding-left:248px}
+/* v4: letter, signed */
+body.v4 header{display:none}body.v4 .essay{max-width:600px;padding-top:56px}body.v4 .essay p{font-size:13px}body.v4 .inl{display:block;margin-top:2em}
+body.v4 .essay .sig{display:block;font-size:30px!important;line-height:1;color:var(--ink);margin-top:.7em;letter-spacing:-.01em}
+body.v4 .stick{position:fixed;left:64px;bottom:18px;font-size:13px;opacity:0;transition:opacity .5s;z-index:4}body.v4.named .stick{opacity:1}
+</style></head><body>
+<header><span class="nm">Sara Du</span><nav class="hl-links"><a href="https://x.com/saradu">X</a><a href="https://www.linkedin.com/in/saradu">LinkedIn</a><a href="https://saradu.substack.com">Substack</a></nav></header>
+<div class="stick" style="display:none">Sara Du</div><div class="arrow" id="arrow" aria-hidden="true"><svg width="11" height="22" viewBox="0 0 11 22" fill="none" stroke="#b5b5b5" stroke-width="1"><path d="M5.5 0v20.5M1 16l4.5 4.5L10 16"/></svg></div><div class="page"><section class="essay"><p>These days I am completely focused on building <a class="pv" href="https://www.ando.so" target="_blank" rel="noopener">Ando<span class="card"><img src="ando-preview.jpg" alt="ando.so homepage"><em>ando.so &#8599;</em></span></a>, a platform designed to protect and scale human attention.</p><p>The internet gave us more information than we were biologically equipped to process. Agents are now compounding that problem by orders of magnitude.</p><p>I often wonder how much of the decline of religion, contemplation, and other forms of intellectual and spiritual life can be attributed to the erosion of our capacity for sustained attention.</p><p>I believe the great promise of AI is to expand what we can accomplish with our finite attention, while preserving our minds in the process. At Ando, we see this as both a technological challenge and a moral obligation.</p><p>In the spirit of practicing what I preach, I am fairly singular in how I allocate my attention these days. If you use Ando, want to build with us, work with us, or have something interesting to share about Ando, I would love to hear from you. Otherwise, I am not particularly available.</p><p>I was born &amp; raised in Atlanta, Georgia, and was lucky to find my way to software at 15. At the time, I thought I was late to programming, but it turns out you're never too late to anything you become sufficiently obsessed with.</p><p>I went to Harvard, left to become a Thiel Fellow, and spent the next five years building Alloy Automation before starting Ando. Along the way, I've called LA, NYC, and now San Francisco home.</p><p class="inl">Elsewhere: <a href="https://x.com/saradu">X</a>, <a href="https://www.linkedin.com/in/saradu">LinkedIn</a>, <a href="https://saradu.substack.com">Substack</a>.</p><p class="sig">Sara</p></section>
+<aside class="rail"><span class="nm">Sara Du</span><nav><a href="https://x.com/saradu">X</a><a href="https://www.linkedin.com/in/saradu">LinkedIn</a><a href="https://saradu.substack.com">Substack</a></nav></aside>
+<div class="cue"><svg width="11" height="22" viewBox="0 0 11 22" fill="none" stroke="#b5b5b5" stroke-width="1"><path d="M5.5 0v20.5M1 16l4.5 4.5L10 16"/></svg></div>
+<section class="mx" id="mx"></section></div>
+<footer><span>Sara Du, San Francisco</span><span>Updated December 2026</span></footer>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function ago(d){if(!d)return'';const m=Math.round((Date.now()-new Date(d))/2.6e9);return m<1?'this month':m<12?m+' mo ago':Math.round(m/12)+' yr ago'}
+const inner=b=>b.type==='image'?'<img loading="lazy" src="../'+esc(b.src)+'" alt="'+esc(b.alt)+'">':b.type==='video'?'<video muted autoplay loop playsinline src="../'+esc(b.src)+'"></video>':'<div class="t">'+esc(b.content)+'</div>'+(b.description?'<div class="d">'+esc(b.description)+'</div>':'');
+let CH=[];
+fetch('../things.js').then(r=>r.text()).then(t=>{CH=new Function(t.split('const SUBCHANNELS')[0]+';return CHANNELS')().filter(c=>!c.hidden&&c.blocks.length);build()});
+function build(){const mx=document.getElementById('mx');let h='';
+ CH.forEach(c=>{const show=c.blocks.slice(0,3);const more=c.blocks.length-show.length;
+  h+='<div class="card row" data-s="'+esc(c.slug)+'"><div class="lab"><b>'+esc(c.title)+'</b><span>'+c.blocks.length+' blocks</span><span>'+ago(c.updated)+'</span>'+'</div>'+
+  show.map(b=>'<div class="c'+(b.type==='text'?' txt':'')+'">'+inner(b)+'</div>').join('')+'</div>'});
+ mx.innerHTML=h;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+ mx.querySelectorAll('.card').forEach(r=>{io.observe(r);r.addEventListener('click',()=>open(r.dataset.s));r.addEventListener('mouseenter',()=>{r.classList.add('hov');heat()});r.addEventListener('mouseleave',()=>{r.classList.remove('hov');heat()})});
+ mx.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause()});addEventListener('scroll',heat,{passive:true});heat();
+}
+const arw=()=>document.getElementById('arrow').classList.toggle('gone',scrollY>80||document.querySelector('.cue').getBoundingClientRect().top<innerHeight);addEventListener('scroll',arw,{passive:true});addEventListener('resize',arw);arw();
+const VAULT={"salt":"Pu4TyReykpbg6sI7USRcTw==","iv":"699dbZq4SiDHiquX","ct":"dj/Fgu3fXkDClB5ExyDbAhPckttz08x3+zvrF6yq6rxASrd1NdEoQkR/ITLeqyV0byHBOCFRtlqzOyh2jt+FT7eRNwwpRHiQDVMdcG+rkQATsDGRxjFRZyTT0ZDifuxZS1z2oxWV9OeATne+YwIVzTIvGgsYYRFVei29NQBRCRdJu3OSQ+sT96TXAG+ApCm51I7HJv+IK+S//3KBejdPNnZmvUi4grtXf7V1I3X/vaOQi8WSUdoyD+yhRdgbfpdGdFpnQmJ3MzSwOl6ixDK+xMC5QJGNjBYH+KQmSO7LJrqP+2Rw0nWUNPNVzUfv7BySKl0Ld/kxeRCSeZJimYEBBgk/suofD93JWPhpbOPIx+LFXqjYbtcF1dc+h4cOy+lYP8PxdHbPG6myG6OHZWoKZ28vbzIMnIhDwT09PK5KRaPLKcXwHG6P7EdmFuGkj3ShQXS2zkJX9uqBGkHR08afed8egWGbwppJhKsUjQ58OdtEKPRpPC6FRW/Z3Weuu4oYHJR5IVC0Jtbh4Xqj0CZYEWbwe0U3wzMaiMHlM6zrbGxDTQzhM7dWkKotJpEQa3FyTYlRWtYZR3Umheghn7mdYKNG4tZSe4YufglCcu490swIWhZUgVSTgr6FaW/12nDHROrsgN4HrhbuiLGkU+4cdVB76iagbNv/yMoZUopQaosDbiFWBgukzzObIrvXwbvRdZBn9nC9Lch+Khygp8QhZrssDr/6XEmnkJGVSPgaxLvcAj6mhLFDCu6wnJ/xgsMHJPbkzHlHxsJer1aJ+gnB4A/cvR6KarS0S29RwBF+z0c7vwlhHbz4J4v/WJECtPVfZLr4hNeur48QeeeLKssLhboB03C5E6pl0h8mn9BzjvutsWlslw=="};let MAPS=JSON.parse(sessionStorage.getItem('maps')||'null');
+const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+async function unlock(pw){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(VAULT.salt),iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(VAULT.iv)},k,b64(VAULT.ct))))}
+function travel(c){return (c.intro?'<div class="intro">'+esc(c.intro)+'</div>':'')+'<div class="blocks">'+c.blocks.map(b=>'<div class="blk"><div class="t">'+esc(b.content)+'</div><div class="day">'+(b.description?esc(b.description):'A perfect day, coming soon')+'</div><div class="map">'+(MAPS&&MAPS[b.content]?'<a href="'+esc(MAPS[b.content])+'" target="_blank" rel="noopener">Open map &#8599;</a>':'Map &middot; locked')+'</div></div>').join('')+'</div>'+
+ (MAPS?'<div class="lock ok"><span>Unlocked. Maps open in Google Maps.</span></div>':'<form class="lock" id="lk"><span>My Google Maps lists are for friends.</span><input type="password" placeholder="Password" aria-label="Password" id="pw"><button>Unlock</button></form>')}
+
+function heat(){const rows=[...document.querySelectorAll('.mx .row')];let hov=document.querySelector('.mx .row.hov');let best=hov;
+ if(!best){let d=1e9;const mid=innerHeight/2;rows.forEach(r=>{const c=r.getBoundingClientRect();const dd=Math.abs(c.top+c.height/2-mid);if(c.bottom>0&&c.top<innerHeight&&dd<d){d=dd;best=r}})}
+ rows.forEach(r=>{const on=r===best;if(on!==r.classList.contains('hot')){r.classList.toggle('hot',on);r.querySelectorAll('video').forEach(v=>on?v.play().catch(()=>{}):v.pause())}})}
+const LV=new URLSearchParams(location.search).get('v');if(LV){document.body.classList.add('v'+LV);if(LV==='4')document.querySelector('.stick').style.display='block'}
+const nmf=()=>{const e=document.querySelector('.essay').getBoundingClientRect();document.body.classList.toggle('named',!LV||e.bottom<innerHeight*.5)};addEventListener('scroll',nmf,{passive:true});nmf();
+const ov=document.getElementById('ov'),sheet=document.getElementById('sheet');
+function open(s){const c=CH.find(x=>x.slug===s);sheet.innerHTML='<div class="sh"><b>'+esc(c.title)+'</b><span>'+c.blocks.length+' blocks · updated '+ago(c.updated)+'</span><button id="x">Close</button></div>'+(c.slug==='travel'?travel(c):'<div class="blocks">'+c.blocks.map(b=>'<div class="blk">'+inner(b)+(b.caption||b.subtitle?'<div class="cap">'+esc(b.caption||b.subtitle)+'</div>':'')+'</div>').join('')+'</div>');
+ const lk=document.getElementById('lk');if(lk)lk.onsubmit=async e=>{e.preventDefault();try{MAPS=await unlock(document.getElementById('pw').value);sessionStorage.setItem('maps',JSON.stringify(MAPS));open(s)}catch(_){lk.classList.add('bad')}};ov.classList.add('open');document.getElementById('x').onclick=close}
+function close(){ov.classList.remove('open')}
+ov.addEventListener('click',e=>{if(e.target===ov)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+</script>
+<nav class="vnav"><a href="a.html">A</a><a href="d.html">D</a><a href="j.html">J</a><a href="k.html">K</a><a href="l.html">L</a><a href="m.html" class="on">M</a></nav>
+</body></html>

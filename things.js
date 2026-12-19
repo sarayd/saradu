@@ -118,6 +118,25 @@ const CHANNELS = [
             { type: "text", content: "Haruki Murakami", added: "2026-12-19" },
         ]
     },
+    {
+        slug: "travel",
+        title: "travel guides",
+        updated: "2026-12-19",
+        intro: "What a perfect day looks like for me in each city. Not meant to be comprehensive.",
+        blocks: [
+            { type: "text", content: "San Francisco", description: "", mapLocked: true, added: "2026-12-19" },
+            { type: "text", content: "Miami", description: "", mapLocked: true, added: "2026-12-19" },
+            { type: "text", content: "London", description: "", mapLocked: true, added: "2026-12-19" },
+            { type: "text", content: "Berkeley", description: "", mapLocked: true, added: "2026-12-19" },
+            { type: "text", content: "Shanghai", description: "", mapLocked: true, added: "2026-12-19" },
+            { type: "text", content: "São Paulo", description: "", mapLocked: true, added: "2026-12-19" },
+            { type: "text", content: "Mexico City", description: "", mapLocked: true, added: "2026-12-19" },
+            { type: "text", content: "Tokyo", description: "", mapLocked: true, added: "2026-12-19" },
+            { type: "text", content: "Kyoto", description: "", mapLocked: true, added: "2026-12-19" },
+            { type: "text", content: "Los Angeles", description: "", mapLocked: true, added: "2026-12-19" },
+            { type: "text", content: "NYC", description: "", mapLocked: true, added: "2026-12-19" },
+        ]
+    },
     // Hidden until they have blocks: remove `hidden: true` to show them.
     {
         slug: "movies",
