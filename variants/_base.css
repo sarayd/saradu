@@ -1,0 +1,10 @@
+@font-face{font-family:'ABCMarist';src:url('../fonts/ABCMarist-Book.woff') format('woff');font-weight:400;font-display:swap}
+:root{--sans:'ABC Monument Grotesk','Inter Tight','Helvetica Neue',Arial,sans-serif;--serif:'ABCMarist',Georgia,serif;--ink:#111;--mute:#9a9a9a;--rule:#ebebeb;--blue:#002FA7}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{background:#fff;color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.4}
+a{color:inherit}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+.vnav{position:fixed;bottom:12px;right:12px;font:11px var(--sans);color:var(--mute);display:flex;gap:8px;background:#fff;padding:4px 8px;border:1px solid var(--rule);z-index:9}
+.vnav a{color:var(--mute);text-decoration:none}.vnav a.on{color:var(--ink)}

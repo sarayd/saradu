@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Variant C · Sara Du</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_base.css">
+<style>
+body{font-size:13px;line-height:1.3;padding:0 28px}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--rule);padding:12px 0 56px}
+.row:first-child{border-top:1px solid #dcdcdc;margin-top:20px;padding-bottom:30vh}
+.row h2,.row h3{font-size:inherit;font-weight:400}
+.m{color:var(--mute)}
+.m a{color:var(--ink);text-decoration:none}.m a:hover{color:var(--blue)}
+.r{text-align:right}
+details.row{display:block;padding-bottom:12px}
+details.row>summary{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+details.row>summary h2::after{content:' +';color:var(--mute)}
+details.row[open]>summary h2::after{content:' –'}
+details.row .body{margin-left:calc(25% + 6px);display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:18px 0 40px}
+.thumbs{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.thumbs div{aspect-ratio:1;border:1px solid var(--rule);padding:8px;font-family:var(--serif);color:#444}
+@media(max-width:800px){.row,details.row>summary{grid-template-columns:1fr 1fr}details.row .body{margin-left:0}.row:first-child{padding-bottom:16vh}details.row .body{grid-template-columns:1fr}.thumbs{grid-template-columns:repeat(3,1fr)}.r{text-align:left}}
+</style></head><body>
+<div class="row"><h1 style="font-size:inherit;font-weight:400">Sara Du</h1><p class="m">Founder of <a href="#">Ando</a>, a messaging platform for agent-pilled teams. Previously cofounded <a href="#">Alloy</a>.</p><p class="m">Harvard, Thiel Fellow. San Francisco.</p><p class="m r">X &nbsp; LinkedIn &nbsp; Substack</p></div>
+<details class="row" open><summary><h2>Information</h2><span class="m">About, work, contact</span><span></span><span></span></summary>
+<div class="body"><div><h3>About</h3><p class="m">I grew up in Atlanta and have lived across LA, NYC and SF. My favorite color is the electric <a href="#" style="color:var(--blue)">#002FA7</a>; my favorite authors are Hemingway and Murakami.</p></div>
+<div><h3>Work</h3><p class="m"><a href="#">Ando</a> 2025–now<br><a href="#">Alloy</a> 2019–2025<br>Backed by a16z, Bain Capital Ventures, Shopify, YC</p></div>
+<div><h3>Investing</h3><p class="m">I angel invest through <a href="#">*Asterisk</a>. Juicebox, Flora, Weights, Doss, Bobyard, Silna, Paradigm and others.</p></div></div></details>
+<details class="row"><summary><h2>Literature</h2><span class="m">Authors &amp; books</span><span class="m">2 blocks</span><span class="m r">Dec 2026</span></summary><div class="body"><div class="thumbs"><div>Ernest Hemingway</div><div>Haruki Murakami</div></div></div></details>
+<details class="row"><summary><h2>Art</h2><span class="m">Paintings, photographs</span><span class="m">13 blocks</span><span class="m r">Apr 2026</span></summary><div class="body"><div class="thumbs"><div>Sugimoto</div><div>Hopper</div><div>Park Jiyoung</div></div></div></details>
+<details class="row"><summary><h2>Words</h2><span class="m">Favorite words</span><span class="m">14 blocks</span><span class="m r">Apr 2026</span></summary><div class="body"><div class="thumbs"><div>koan</div><div>autotelic</div><div>yūgen</div></div></div></details>
+<details class="row"><summary><h2>Beliefs</h2><span class="m">Things I hold true</span><span class="m">5 blocks</span><span class="m r">May 2026</span></summary><div class="body"><div class="thumbs"><div>incentives are human physics</div></div></div></details>
+<details class="row"><summary><h2>Dishes</h2><span class="m">Meals I remember</span><span class="m">23 blocks</span><span class="m r">Jun 2026</span></summary><div class="body"></div></details>
+<details class="row"><summary><h2>Life in SF</h2><span class="m">Photos</span><span class="m">29 blocks</span><span class="m r">Nov 2026</span></summary><div class="body"></div></details>
+<div class="row" style="padding-bottom:20px"><span>Sara Du</span><span class="m">Founder, investor, collector of words.</span><span></span><span class="m r">© 2026</span></div>
+<nav class="vnav"><a href="a.html">A</a><a href="b.html">B</a><a href="c.html" class="on">C</a><a href="d.html">D</a></nav>
+</body></html>
