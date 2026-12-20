@@ -134,7 +134,8 @@ footer{display:flex;gap:40px;padding:28px 64px;font:14px var(--serif);color:var(
 .pv .pvcard img{display:block;width:100%}.pv .pvcard em{display:block;font:12px var(--serif);font-style:normal;color:var(--mute);padding:6px 2px 0}
 @media(hover:none){.pv .pvcard{display:none}}
 .intro{padding:14px 18px;font:15px var(--serif);color:var(--mute);border-bottom:1px solid var(--rule)}
-.blk .day{font:12px var(--serif);color:#c4c4c4;margin-top:8px;align-self:stretch}
+.blk .day{font:12px/1.45 var(--serif);color:#c4c4c4;margin-top:8px;align-self:stretch;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.blk .day.has{color:var(--mute)}
+.dv .med .txw{max-width:520px;align-self:center}.dv .med .txd{font:15px/1.6 var(--serif);color:#555;white-space:pre-line;margin-top:18px}
 .blk .map{position:absolute;left:14px;right:14px;bottom:10px;text-align:left;font:12px var(--serif);color:var(--mute)}
 .blk .map a{color:var(--blue);text-decoration:none}
 .lock{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--rule);padding:12px 18px;display:flex;align-items:center;gap:12px;font:14px var(--serif)}
@@ -230,7 +231,7 @@ const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
 async function unlock(pw){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(VAULT.salt),iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(VAULT.iv)},k,b64(VAULT.ct))))}
-function travel(c){return (c.intro?'<div class="intro">'+esc(c.intro)+'</div>':'')+'<div class="blocks">'+c.blocks.map(b=>'<div class="blk"><div class="t">'+esc(b.content)+'</div><div class="day">'+(b.description?esc(b.description):'A perfect day, coming soon')+'</div><div class="map">'+(MAPS&&MAPS[b.content]?'<a href="'+esc(MAPS[b.content])+'" target="_blank" rel="noopener">Open map &#8599;</a>':'Map &middot; locked')+'</div></div>').join('')+'</div>'+
+function travel(c){return (c.intro?'<div class="intro">'+esc(c.intro)+'</div>':'')+'<div class="blocks">'+c.blocks.map((b,i)=>'<div class="blk" data-i="'+i+'"><div class="t">'+esc(b.content)+'</div><div class="day'+(b.description?' has':'')+'">'+(b.description?esc(b.description):'A perfect day, coming soon')+'</div><div class="map">'+(MAPS&&MAPS[b.content]?'<a href="'+esc(MAPS[b.content])+'" target="_blank" rel="noopener">Open map &#8599;</a>':'Map &middot; locked')+'</div></div>').join('')+'</div>'+
  (!VAULT?'<div class="lock"><span>My Google Maps lists are for friends. Coming soon.</span></div>':MAPS?'<div class="lock ok"><span>Unlocked. Maps open in Google Maps.</span></div>':'<form class="lock" id="lk"><span>My Google Maps lists are for friends.</span><input type="password" placeholder="Password" aria-label="Password" id="pw"><button>Unlock</button></form>')}
 
 function heat(){const rows=[...document.querySelectorAll('.mx .row')];let hov=document.querySelector('.mx .row.hov');let best=hov;
@@ -240,15 +241,15 @@ const LV='3';if(LV){document.body.classList.add('v'+LV);if(LV==='4')document.que
 const nmf=()=>{const e=document.querySelector('.essay').getBoundingClientRect();document.body.classList.toggle('named',!LV||e.bottom<innerHeight*.5)};addEventListener('scroll',nmf,{passive:true});nmf();
 const ov=document.getElementById('ov'),sheet=document.getElementById('sheet');
 function open(s){const c=findCh(s);sheet.innerHTML='<div class="sh"><b>'+esc(c.title)+'</b><span>'+c.blocks.length+' blocks · updated '+ago(c.updated)+'</span><button id="x">Close</button></div>'+(c.slug==='travel'?travel(c):'<div class="blocks">'+c.blocks.map((b,i)=>'<div class="blk'+(b.link?' lnk':'')+'" data-i="'+i+'">'+inner(b)+(b.link?'<span class="ar">'+(/^https?:/.test(b.link)?'&#8599;':'&rarr;')+'</span>':'')+(b.caption||b.subtitle?'<div class="cap">'+esc(b.caption||b.subtitle)+'</div>':'')+'</div>').join('')+'</div>');
- const lk=document.getElementById('lk');if(lk)lk.onsubmit=async e=>{e.preventDefault();try{MAPS=await unlock(document.getElementById('pw').value);sessionStorage.setItem('maps',JSON.stringify(MAPS));open(s)}catch(_){lk.classList.add('bad')}};if(c.slug!=='travel')sheet.querySelectorAll('.blk').forEach(el=>el.onclick=()=>{const b=c.blocks[+el.dataset.i];if(b.link&&/^https?:/.test(b.link))window.open(b.link,'_blank','noopener');else if(b.link&&findCh(b.link))open(b.link);else detail(s,+el.dataset.i)});CUR={s,i:null};ov.classList.add('open');document.getElementById('x').onclick=close}
+ const lk=document.getElementById('lk');if(lk)lk.onsubmit=async e=>{e.preventDefault();try{MAPS=await unlock(document.getElementById('pw').value);sessionStorage.setItem('maps',JSON.stringify(MAPS));open(s)}catch(_){lk.classList.add('bad')}};sheet.querySelectorAll('.blk[data-i]').forEach(el=>el.onclick=()=>{const b=c.blocks[+el.dataset.i];if(b.link&&/^https?:/.test(b.link))window.open(b.link,'_blank','noopener');else if(b.link&&findCh(b.link))open(b.link);else detail(s,+el.dataset.i)});CUR={s,i:null};ov.classList.add('open');document.getElementById('x').onclick=close}
 let CUR=null;
 const fmt=d=>{if(!d)return'';const t=new Date(d+'T12:00:00');return t.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
 function detail(s,i){const c=findCh(s),n=c.blocks.length;i=(i+n)%n;const b=c.blocks[i];CUR={s,i};
- const med=b.type==='image'?'<img src="/'+esc(b.src)+'" alt="'+esc(b.alt||'')+'">':b.type==='video'?'<video controls autoplay muted loop playsinline poster="'+esc(thumb(b.src))+'" src="/'+esc(b.src)+'"></video>':'<div class="tx'+sz(b.content)+'">'+esc(b.content)+'</div>';
- const title=b.type==='text'?(String(b.content).length>80?'':b.content):(b.subtitle||b.caption||b.alt||'');
+ const med=b.type==='image'?'<img src="/'+esc(b.src)+'" alt="'+esc(b.alt||'')+'">':b.type==='video'?'<video controls autoplay muted loop playsinline poster="'+esc(thumb(b.src))+'" src="/'+esc(b.src)+'"></video>':'<div class="txw"><div class="tx'+sz(b.content)+'">'+esc(b.content)+'</div>'+(b.description?'<div class="txd">'+esc(b.description)+'</div>':'')+'</div>';
+ const title=b.type==='text'?((String(b.content).length>80||b.description)?'':b.content):(b.subtitle||b.caption||b.alt||'');
  const ext=b.link&&/^https?:/.test(b.link);
  sheet.innerHTML='<div class="sh"><button class="bk" id="bk">&larr; '+esc(c.title)+'</button><span class="nav"><button id="pv" aria-label="Previous">&larr;</button><span>'+(i+1)+' / '+n+'</span><button id="nx" aria-label="Next">&rarr;</button></span><button id="x">Close</button></div>'+
- '<div class="dv"><div class="med">'+med+'</div><div class="meta">'+(title?'<h3>'+esc(title)+'</h3>':'')+(b.description&&b.type!=='text'?'<p>'+esc(b.description)+'</p>':'')+(b.description&&b.type==='text'?'<p>'+esc(b.description)+'</p>':'')+
+ '<div class="dv"><div class="med">'+med+'</div><div class="meta">'+(title?'<h3>'+esc(title)+'</h3>':'')+(b.description&&b.type!=='text'?'<p>'+esc(b.description)+'</p>':'')+
  (b.added?'<div><div class="k">Added</div>'+fmt(b.added)+'</div>':'')+'<div><div class="k">Channel</div>'+esc(c.title)+'</div>'+(ext?'<div><div class="k">Source</div><a href="'+esc(b.link)+'" target="_blank" rel="noopener">'+esc(new URL(b.link).hostname.replace(/^www\./,''))+' &#8599;</a></div>':'')+'</div></div>';
  document.getElementById('x').onclick=close;document.getElementById('bk').onclick=()=>open(s);document.getElementById('pv').onclick=()=>detail(s,i-1);document.getElementById('nx').onclick=()=>detail(s,i+1)}
 function close(){ov.classList.remove('open')}

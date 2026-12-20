@@ -142,7 +142,7 @@ const CHANNELS = [
             { type: "text", content: "Mexico City", description: "", mapLocked: true, added: "2026-12-19" },
             { type: "text", content: "Tokyo", description: "", mapLocked: true, added: "2026-12-19" },
             { type: "text", content: "Kyoto", description: "", mapLocked: true, added: "2026-12-19" },
-            { type: "text", content: "Los Angeles", description: "", mapLocked: true, added: "2026-12-19" },
+            { type: "text", content: "Los Angeles", description: "· Ysabel is the type of place with bad reviews where you still go to because it’s just a good vibe. It’s like Restoration Hardware but with slightly better food. Dinner or drinks\n· Maxfield for shopping\n· Architecture Books\n· Great White in Larchmont & in Venice\n· Rustic Canyon\n· Kappo Miyabi\n· Bestia\n· Damian\n· Tartine Sycamore\n· Messob Ethiopian", mapLocked: true, added: "2026-12-19" },
             { type: "text", content: "NYC", description: "", mapLocked: true, added: "2026-12-19" },
         ]
     },
