@@ -22,12 +22,15 @@ const clip = (s, n) => { s = String(s || '').split(/\n+/).map(l => l.trim().repl
 const thumb = src => 'media/things/thumbs/' + src.split('/').pop().replace(/\.[^.]+$/, '') + '.webp';
 
 module.exports = async (req, res) => {
+  // Static files may not be bundled with the function, so fall back to fetching them from this site.
+  const origin = 'https://' + (req.headers['x-forwarded-host'] || req.headers.host || 'saradu.com');
+  const get = async f => { try { return read(f); } catch (e) { const r = await fetch(origin + '/' + f); if (!r.ok) throw new Error(f + ' ' + r.status); return r.text(); } };
   let html;
-  try { html = read('index.html'); } catch (e) { res.statusCode = 302; res.setHeader('Location', '/'); return res.end(); }
+  try { html = await get('index.html'); } catch (e) { res.statusCode = 302; res.setHeader('Location', '/'); return res.end(); }
   const q = req.query || {};
   const cs = String(q.c || ''), bk = String(q.b || '');
   try {
-    const t = read('things.js');
+    const t = await get('things.js');
     const pre = t.split('// =============================================================\n// Helpers')[0];
     const [CH, SUB] = new Function(pre + ';return [CHANNELS,typeof SUBCHANNELS!=="undefined"?SUBCHANNELS:[]]')();
     const c = [...CH, ...SUB].find(x => x.slug === cs && !x.hidden && x.blocks && x.blocks.length);
