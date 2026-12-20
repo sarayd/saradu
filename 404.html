@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Not found — Sara Du</title>
+<style>
+@font-face{font-family:'ABCMarist';src:url('/fonts/ABCMarist-Book.woff') format('woff');font-weight:400;font-display:swap}
+:root{--serif:'ABCMarist',Georgia,serif;--ink:#111;--mute:#9a9a9a;--rule:#ebebeb;--blue:#002FA7}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{background:#fff;color:var(--ink);font-family:var(--serif);font-size:14px;line-height:1.4}
+a{color:inherit;text-decoration:underline;text-decoration-color:#ccc;text-underline-offset:3px}
+a:hover{text-decoration-color:currentColor}
+.rail{display:flex;flex-direction:column;justify-content:space-between;position:fixed;left:0;top:0;bottom:0;width:200px;padding:22px 24px;border-right:1px solid var(--rule);background:#fff}
+.rail nav{display:flex;flex-direction:column;gap:4px}
+.rail .nm{margin-bottom:10px;text-decoration:none}
+.page{margin-left:264px;margin-right:24px}
+.essay{max-width:430px;padding:13vh 0 12vh}
+.essay p{font-size:12px;line-height:1.6;margin-bottom:1.1em;color:#1a1a1a;text-wrap:pretty}
+.essay p:first-child::first-letter{float:left;font-size:58px;line-height:.78;padding:.06em .1em 0 0;color:#111}
+.essay p:nth-child(2){clear:left}
+.essay .mute{color:var(--mute)}
+.blk{display:block;width:240px;aspect-ratio:1;border:1px solid #e2e2e2;margin:22px 0 10px;padding:14px;text-decoration:none;position:relative;overflow:hidden;opacity:0;transform:translateY(8px);transition:opacity .8s,transform .8s,border-color .3s}
+.blk.on{opacity:1;transform:none}
+.blk:hover{border-color:#cfcfcf}
+.blk.img{display:flex;align-items:center;justify-content:center}
+.blk img,.blk video{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.blk .t{font-size:14px;line-height:1.4;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
+.blk .d{font-size:11px;color:var(--mute);margin-top:8px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.from{font-size:12px;color:var(--mute)}
+.from button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:underline;text-decoration-color:#ccc;text-underline-offset:3px;margin-left:6px}
+.from button:hover{color:var(--ink)}
+.inl{display:none}
+@media(max-width:800px){.rail{display:none}.page{margin:0 22px}.essay{padding-top:10vh}.essay p{font-size:14px}.inl{display:block;margin-top:1.6em}}
+@media(prefers-reduced-motion:reduce){.blk{transition:none}}
+</style>
+</head>
+<body>
+<aside class="rail"><nav><a class="nm" href="/">Sara Du</a><a href="/investing">Investing</a><a href="/#mx">Random</a></nav><nav><a href="https://x.com/saradu">X</a><a href="https://www.linkedin.com/in/saradu">LinkedIn</a><a href="https://saradu.substack.com">Substack</a></nav></aside>
+<div class="page"><section class="essay">
+<p>This page doesn't exist. Maybe it moved, maybe it never was. Either way, you've wandered somewhere quiet.</p>
+<p class="mute">While you're here, something from my things:</p>
+<a class="blk" id="blk" href="/#mx" aria-label="A random thing"></a>
+<div class="from" id="from"></div>
+<p style="margin-top:2.4em">You can head <a href="/">home</a>, or browse <a href="/#mx">everything</a>.</p>
+<p class="inl"><a href="/">Home</a>, <a href="/investing">Investing</a>, <a href="/#mx">Random</a>.</p>
+</section></div>
+<script>
+const $b = document.getElementById('blk'), $f = document.getElementById('from');
+const thumb = s => '/media/things/thumbs/' + s.split('/').pop().replace(/\.[^.]+$/, '') + '.webp';
+let pool = [];
+function show() {
+  if (!pool.length) return;
+  const { b, c } = pool[Math.floor(Math.random() * pool.length)];
+  $b.classList.remove('on'); $b.replaceChildren();
+  $b.className = 'blk' + (b.type === 'text' ? '' : ' img');
+  if (b.type === 'image' || b.type === 'video') {
+    const i = new Image(); i.alt = b.alt || b.caption || ''; i.src = b.type === 'video' ? thumb(b.src) : '/' + b.src; $b.append(i);
+  } else {
+    const t = document.createElement('div'); t.className = 't'; t.textContent = b.content; $b.append(t);
+    if (b.description) { const d = document.createElement('div'); d.className = 'd'; d.textContent = b.description; $b.append(d); }
+  }
+  $b.href = b.link && /^https?:/.test(b.link) ? b.link : '/#mx';
+  if ($b.href.startsWith('http') && !$b.href.includes(location.host)) { $b.target = '_blank'; $b.rel = 'noopener'; } else { $b.removeAttribute('target'); }
+  $f.textContent = 'from ' + c.title;
+  const again = document.createElement('button'); again.textContent = 'another'; again.addEventListener('click', show); $f.append(again);
+  requestAnimationFrame(() => requestAnimationFrame(() => $b.classList.add('on')));
+}
+fetch('/things.js').then(r => r.text()).then(t => {
+  const pre = t.split('// =============================================================\n// Helpers')[0];
+  const ch = new Function(pre + ';return CHANNELS')();
+  ch.filter(c => !c.hidden && c.slug !== 'travel').forEach(c => c.blocks.forEach(b => {
+    if ((b.type === 'text' && b.content && !/^\[click me\]/.test(b.content)) || ((b.type === 'image' || b.type === 'video') && b.src)) pool.push({ b, c });
+  }));
+  show();
+}).catch(() => { $b.style.display = 'none'; document.querySelector('.mute').style.display = 'none'; });
+</script>
+</body>
+</html>
