@@ -166,8 +166,10 @@ const CHANNELS = [
     {
         slug: "products",
         title: "products",
-        updated: "2026-11-04",
+        updated: "2026-12-20",
         blocks: [
+            { type: "text", content: "korean ginseng", added: "2026-12-20" },
+            { type: "text", content: "manta eye mask", added: "2026-12-20" },
             { type: "text", content: "rohto cooling eyedrops", added: "2026-11-04" },
             { type: "text", content: "ibgard", added: "2026-11-04" },
             { type: "text", content: "dyson", added: "2025-09-03" },
