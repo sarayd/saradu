@@ -2,12 +2,20 @@
 const crypto = require('crypto');
 
 const REPO = process.env.GITHUB_REPO || 'sarayd/saradu';
-const env = k => process.env[k] || '';
-const configured = () => !!(env('GITHUB_TOKEN') && env('GOOGLE_CLIENT_ID') && env('ALLOWED_EMAIL') && env('SESSION_SECRET'));
+// Public values with defaults; override with Vercel env vars.
+const DEFAULTS = { GOOGLE_CLIENT_ID: '40294166340-knov8ns98ce0m8rkmkip79gn3kkmadub.apps.googleusercontent.com' };
+const env = k => process.env[k] || DEFAULTS[k] || '';
+// The owner's address is stored only as a SHA-256 hash; ALLOWED_EMAIL (comma-separated) overrides it.
+const OWNER_HASH = '0f1ab933699630edfd7169500165aef23f50776452efbcff6e4d907ee5550733';
+const sha = s => crypto.createHash('sha256').update(s).digest('hex');
+const configured = () => !!(env('GITHUB_TOKEN') && env('GOOGLE_CLIENT_ID'));
 const allowed = () => env('ALLOWED_EMAIL').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+const isAllowed = email => { email = String(email || '').toLowerCase(); const list = allowed(); return list.length ? list.includes(email) : sha(email) === OWNER_HASH; };
+// Session key: SESSION_SECRET if set, otherwise derived from the GitHub token (also secret, server-only).
+const secret = () => env('SESSION_SECRET') || sha('edit-session:' + env('GITHUB_TOKEN'));
 
 const b64u = b => Buffer.from(b).toString('base64url');
-const sign = s => crypto.createHmac('sha256', env('SESSION_SECRET')).update(s).digest('base64url');
+const sign = s => crypto.createHmac('sha256', secret()).update(s).digest('base64url');
 const DAYS = 30;
 
 function makeSession(email) {
@@ -16,14 +24,14 @@ function makeSession(email) {
 }
 function readSession(req) {
   const m = (req.headers.cookie || '').match(/(?:^|;\s*)edit_sess=([^;]+)/);
-  if (!m || !env('SESSION_SECRET')) return null;
+  if (!m || !secret()) return null;
   const [body, sig] = m[1].split('.');
   if (!body || !sig) return null;
   const good = sign(body);
   if (sig.length !== good.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(good))) return null;
   try {
     const p = JSON.parse(Buffer.from(body, 'base64url').toString());
-    if (p.x < Date.now() || !allowed().includes(String(p.e).toLowerCase())) return null;
+    if (p.x < Date.now() || !isAllowed(p.e)) return null;
     return p.e;
   } catch (e) { return null; }
 }
@@ -66,4 +74,4 @@ async function gh(path, opts = {}) {
 const BRANCH_RE = /^[A-Za-z0-9._\/-]{1,100}$/;
 const branchOf = q => { const b = (q && q.branch) || env('GITHUB_BRANCH') || 'main'; if (!BRANCH_RE.test(b) || b.includes('..')) throw Object.assign(new Error('bad branch'), { status: 400 }); return b; };
 
-module.exports = { REPO, env, configured, allowed, makeSession, readSession, cookie, send, body, guard, gh, branchOf, DAYS };
+module.exports = { REPO, env, configured, allowed, isAllowed, makeSession, readSession, cookie, send, body, guard, gh, branchOf, DAYS };
