@@ -40,7 +40,7 @@ const CHANNELS = [
         slug: "dishes",
         title: "dishes",
         updated: "2026-06-13",
-        // pinned: "I mostly keep track of favorite dishes over favorite restaurants.",
+        pinnedDraft: "I mostly keep track of favorite dishes over favorite restaurants.",
         blocks: [
             { type: "image", src: "media/things/turkish-pancakes-aziza.webp", alt: "turkish pancakes at aziza (sf)", subtitle: "turkish pancakes at aziza (sf)", noModal: true, added: "2026-06-06" },
             { type: "image", src: "media/things/crudite-bear.webp", alt: "crudite from bear (napa)", subtitle: "crudite from bear (napa)", noModal: true, added: "2026-06-13" },
@@ -52,7 +52,7 @@ const CHANNELS = [
             { type: "text", content: "octopus pizzaiolo and spicy rig at Carbone", noModal: true, added: "2023-01-11" },
             { type: "text", content: "duck carnitas from Damian (LA)", noModal: true, added: "2024-04-02" },
             { type: "text", content: "cold niku udon at Yume (cambridge)", noModal: true, added: "2019-10-23" },
-            { type: "image", src: "media/things/ruleofthirds.avif", alt: "souffle pancakes from Rule of Thirds (brooklyn)",  subtitle: "souffle pancakes from Rule of Thirds (brooklyn)", noModal: true, added: "2021-02-14" },
+            { type: "image", src: "media/things/ruleofthirds.avif", alt: "souffle pancakes from Rule of Thirds (brooklyn)", subtitle: "souffle pancakes from Rule of Thirds (brooklyn)", noModal: true, added: "2021-02-14" },
             { type: "image", src: "media/things/lilia.webp", alt: "agnolotti filled w sheep's milk cheese & covered in honey from lilia (brooklyn)", subtitle: "agnolotti filled w sheep's milk cheese & covered in honey from lilia (brooklyn)", noModal: true, added: "2021-02-14" },
             { type: "text", content: "affogato from Caffe Panna (nyc)", noModal: true, added: "2025-11-30" },
             { type: "text", content: "crab noodles at 人和馆 (shanghai)", noModal: true, added: "2024-12-30" },
@@ -146,7 +146,6 @@ const CHANNELS = [
             { type: "text", content: "NYC", description: "", mapLocked: true, added: "2026-12-19" },
         ]
     },
-    // Hidden until they have blocks: remove `hidden: true` to show them.
     {
         slug: "movies",
         title: "films",
@@ -165,30 +164,9 @@ const CHANNELS = [
         title: "ideas",
         updated: "2026-12-19",
         hidden: true,
-        blocks: []
+        blocks: [
+        ]
     },
-    // {
-    //     slug: "places",
-    //     title: "places",
-    //     updated: "2026-04-24",
-    //     blocks: [
-    //         { type: "image", src: "media/things/janeiro-hotel.jpg", alt: "Janeiro Hotel, Leblon, Rio de Janeiro" },
-    //     ]
-    // },
-    // {
-    //     slug: "books",
-    //     title: "books",
-    //     updated: "2025-04-24",
-    //     blocks: []
-    // },
-    // {
-    //     slug: "fish",
-    //     title: "fish",
-    //     updated: "2025-04-24",
-    //     blocks: [
-    //         { type: "text", content: "nodoguro" },
-    //     ]
-    // },
     {
         slug: "beliefs",
         title: "beliefs",
@@ -201,19 +179,9 @@ const CHANNELS = [
             { type: "text", content: "incentives are human physics", added: "2026-04-22" },
             { type: "text", content: "talk is cheap", added: "2026-04-03" },
             { type: "text", content: "Award-winning painter, Georgia O'Keefe, suggests optimizing for your interests rather than your happiness: \"I do not like the idea of happiness — it is too momentary. I would say that I was always busy and interested in something — interest has more meaning to me than the idea of happiness.\"", added: "2026-03-28" },
-            { type: "text", content: "The point is, not to resist the flow. You go up when you're supposed to go up and down when you're supposed to go down. When you're supposed to go up, find the highest tower and climb to the top. When you're supposed to go down, find the deepest well and go down to the bottom. When there's no flow, stay still.", added: "2026-03-15" }
+            { type: "text", content: "The point is, not to resist the flow. You go up when you're supposed to go up and down when you're supposed to go down. When you're supposed to go up, find the highest tower and climb to the top. When you're supposed to go down, find the deepest well and go down to the bottom. When there's no flow, stay still.", added: "2026-03-15" },
         ]
     },
-    // {
-    //     slug: "buildings",
-    //     title: "buildings",
-    //     updated: "2025-04-24",
-    //     blocks: [
-    //         { type: "text", content: "temples" },
-    //         { type: "text", content: "churches" },
-    //         { type: "text", content: "lina bo bardi" },
-    //     ]
-    // },
     {
         slug: "products",
         title: "products",
@@ -273,7 +241,7 @@ const CHANNELS = [
         title: "thoughts on language",
         updated: "2026-04-24",
         blocks: [
-            { type: "text", content: "\“All language is a set of symbols whose use among its speakers assumes a shared past. How, then, can I translate into words the limitless Aleph, which my floundering mind can scarcely encompass?\” — Jorge Luis Borges, El Aleph", added: "2026-04-22" },
+            { type: "text", content: "“All language is a set of symbols whose use among its speakers assumes a shared past. How, then, can I translate into words the limitless Aleph, which my floundering mind can scarcely encompass?” — Jorge Luis Borges, El Aleph", added: "2026-04-22" },
             { type: "text", content: "We often think of language as a means to an end, but rarely take the time to consider whether language itself is influencing our thoughts.  Words and ideas matter. They shape how we see the world, the stories we tell, and how we relate to one another.  There are so many worlds that we do not have language for.  Interrogate the meaning of words like apartheid, genocide, or ethnic cleansing before you use them.  New conditions demand a new way of thinking. New thinking demands new forms of expression. Expand the lexicon. Force your brain to think in new ways.", added: "2026-04-01" },
             { type: "image", src: "media/things/words-1.png", added: "2026-04-01" },
             { type: "text", content: "Think of language as a mirror that reflects the structure of reality. The mirror can show the image (the structure), but it cannot describe itself as a mirror without reflecting the image of itself again.", added: "2026-04-01" },
@@ -282,20 +250,58 @@ const CHANNELS = [
             { type: "text", content: "A more technical way of saying this is that our (non-verbal) thoughts seem to behave as vectors; when a cluster of neurons fire together, that pattern is like an address pointing toward a point in a high dimensional space. But when we convert our thoughts to words, we convert that vector into a scalar. I’m not sure if this is true, but here is a paper laying out the argument for why it might be.", added: "2026-04-01" },
         ]
     },
-    // {
-    //     slug: "uncategorizable",
-    //     title: "uncategorizable",
-    //     updated: "2025-04-24",
-    //     blocks: [
-    //         { type: "text", content: "massages" },
-    //         { type: "text", content: "ppl watching" },
-    //         { type: "text", content: "amateur surfing" },
-    //         { type: "text", content: "driving range but not the course" },
-    //         { type: "text", content: "driving in LA" },
-    //         { type: "text", content: "fever dreams" },
-    //         { type: "text", content: "nostalgia" },
-    //     ]
-    // },
+    {
+        slug: "places",
+        title: "places",
+        updated: "2026-04-24",
+        hidden: true,
+        blocks: [
+            { type: "image", src: "media/things/janeiro-hotel.jpg", alt: "Janeiro Hotel, Leblon, Rio de Janeiro" },
+        ]
+    },
+    {
+        slug: "books",
+        title: "books",
+        updated: "2025-04-24",
+        hidden: true,
+        blocks: [
+        ]
+    },
+    {
+        slug: "fish",
+        title: "fish",
+        updated: "2025-04-24",
+        hidden: true,
+        blocks: [
+            { type: "text", content: "nodoguro" },
+        ]
+    },
+    {
+        slug: "buildings",
+        title: "buildings",
+        updated: "2025-04-24",
+        hidden: true,
+        blocks: [
+            { type: "text", content: "temples" },
+            { type: "text", content: "churches" },
+            { type: "text", content: "lina bo bardi" },
+        ]
+    },
+    {
+        slug: "uncategorizable",
+        title: "uncategorizable",
+        updated: "2025-04-24",
+        hidden: true,
+        blocks: [
+            { type: "text", content: "massages" },
+            { type: "text", content: "ppl watching" },
+            { type: "text", content: "amateur surfing" },
+            { type: "text", content: "driving range but not the course" },
+            { type: "text", content: "driving in LA" },
+            { type: "text", content: "fever dreams" },
+            { type: "text", content: "nostalgia" },
+        ]
+    },
 ];
 
 // Sub-channels — accessible from within a parent channel block

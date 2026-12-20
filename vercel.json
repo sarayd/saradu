@@ -27,6 +27,10 @@
     {
       "source": "/fathers-day-2026",
       "destination": "/fathers-day-2026.html"
+    },
+    {
+      "source": "/edit",
+      "destination": "/edit.html"
     }
   ],
   "redirects": [
@@ -93,6 +97,11 @@
     {
       "source": "/color-002fa7.html",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/edit.html",
+      "destination": "/edit",
       "permanent": true
     }
   ]
