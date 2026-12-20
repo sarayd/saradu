@@ -127,6 +127,7 @@ const CHANNELS = [
         title: "beliefs",
         updated: "2026-12-20",
         blocks: [
+            { type: "text", content: "The trouble with really big ambitions is that they almost always require you to spend time working in solitude, in obscurity, in the quiet of your own mind. They require you to be brave enough to forgo external validation, at least for a while; to trust your inner compass instead of trends, your long-term vision instead of the (often false) promise of immediate results.", added: "2026-12-20" },
             { type: "text", content: "In his view, education tends to ruin talent, not enhance it. Students are dulled by repetitive, moribund lessons that leave them frightful of failure and devoid of creativity. It is for this reason that Johnstone “began to think of children not as immature adults, but of adults as atrophied children.”", added: "2026-12-20" },
             { type: "image", src: "media/things/tradeoffs-j0nj.png", alt: "", added: "2026-12-20" },
             { type: "image", src: "media/things/screenshot-2026-12-20-at-2-03-11-pm-26pa.webp", alt: "", added: "2026-12-20" },
