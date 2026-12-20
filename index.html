@@ -23,7 +23,11 @@
     <meta property="og:title" content="Sara Du — Founder of Ando">
     <meta property="og:description" content="Sara Du is the founder of Ando, a messaging platform for agent-pilled teams. She previously cofounded Alloy (backed by a16z and YC), went to Harvard, and is a Thiel Fellow based in SF.">
     <meta property="og:url" content="https://saradu.com/">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://saradu.com/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://saradu.com/og.png">
     <meta name="twitter:site" content="@saradu">
     <script type="application/ld+json">
     {
@@ -238,9 +242,9 @@ function open(s){const c=findCh(s);sheet.innerHTML='<div class="sh"><b>'+esc(c.t
 let CUR=null;
 const slug=x=>String(x||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');const slugW=x=>{const t=slug(x);if(t.length<=40)return t;const c=t.slice(0,41);return c.slice(0,c.lastIndexOf('-'))||t.slice(0,40)};
 function keys(c){const seen={};return c.blocks.map((b,i)=>{let k=slugW(b.type==='text'&&String(b.content).length>60?'':(b.type==='text'?b.content:(b.subtitle||b.caption||b.alt)))||String(i+1);if(seen[k]){seen[k]++;k+='-'+seen[k]}else seen[k]=1;return k})}
-const setHash=h=>{try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}};
-function route(){const h=decodeURIComponent(location.hash.slice(1));if(!h||h==='mx')return;const [cs,bk]=h.split('/');const c=findCh(cs);if(!c||!c.blocks.length)return;if(bk){const ks=keys(c);let i=ks.indexOf(bk);if(i<0&&/^\d+$/.test(bk))i=+bk-1;if(i>=0&&i<c.blocks.length){detail(c.slug,i);ov.classList.add('open');return}}open(c.slug)}
-addEventListener('hashchange',()=>{if(!location.hash||location.hash==='#mx'){close();return}route()});
+const setHash=h=>{try{history.replaceState(null,'',h?'/things/'+h:'/')}catch(e){}};
+function route(){const pm=location.pathname.match(/^\/things\/(.+?)\/?$/);const h=pm?decodeURIComponent(pm[1]):decodeURIComponent(location.hash.slice(1));if(!h||h==='mx')return;const [cs,bk]=h.split('/');const c=findCh(cs);if(!c||!c.blocks.length)return;if(bk){const ks=keys(c);let i=ks.indexOf(bk);if(i<0&&/^\d+$/.test(bk))i=+bk-1;if(i>=0&&i<c.blocks.length){detail(c.slug,i);ov.classList.add('open');return}}open(c.slug)}
+addEventListener('hashchange',()=>{if(location.hash==='#mx'){close();document.getElementById('mx').scrollIntoView();return}if(!location.hash){close();return}route()});
 const fmt=d=>{if(!d)return'';const t=new Date(d+'T12:00:00');return t.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
 function detail(s,i){const c=findCh(s),n=c.blocks.length;i=(i+n)%n;const b=c.blocks[i];CUR={s,i};
  const med=b.type==='image'?'<img src="/'+esc(b.src)+'" alt="'+esc(b.alt||'')+'">':b.type==='video'?'<video controls autoplay muted loop playsinline poster="'+esc(thumb(b.src))+'" src="/'+esc(b.src)+'"></video>':'<div class="txw"><div class="tx'+sz(b.content)+'">'+esc(b.content)+'</div>'+(b.description?'<div class="txd">'+esc(b.description)+'</div>':'')+'</div>';

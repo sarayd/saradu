@@ -31,6 +31,14 @@
     {
       "source": "/edit",
       "destination": "/edit.html"
+    },
+    {
+      "source": "/things/:c/:b",
+      "destination": "/api/share?c=:c&b=:b"
+    },
+    {
+      "source": "/things/:c",
+      "destination": "/api/share?c=:c"
     }
   ],
   "redirects": [
