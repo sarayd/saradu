@@ -21,19 +21,16 @@ const CHANNELS = [
         ]
     },
     {
-        slug: "linguistics",
-        title: "thoughts on language",
+        slug: "living-well",
+        title: "living well",
         updated: "2026-12-20",
         blocks: [
-            { type: "text", content: "Reasoning from my experience, I suspect it is because words are laborious. When we put words to a thought, we have to compress something that is like a web in our mind, filled with connections and associations going in all directions, turning that web into a sequential string of words; we have to compress what is high-dimensional into something low-dimensional. This has all sorts of advantages, which I will return to, but the point I want to emphasize here is that compression is effortful. It takes intense concentration to find the right words (rather than the sloppy ones that first come to mind), and then to put them in the proper order. As James Joyce said to his friend when he was asked why he looked so gloomy, “I’ve only written seven words today…” “But why then are you in despair—seven words is a lot for you!” “I don’t know in which order to put them…”", added: "2026-12-20" },
-            { type: "text", content: "So writing—and reading, seriously, the writings of others—is a way to collect stepping stones: ideas that have been stabilized enough that they can carry us as we walk deeper into the thought space.", added: "2026-12-20" },
-            { type: "text", content: "“All language is a set of symbols whose use among its speakers assumes a shared past. How, then, can I translate into words the limitless Aleph, which my floundering mind can scarcely encompass?” — Jorge Luis Borges, El Aleph", added: "2026-04-22" },
-            { type: "text", content: "We often think of language as a means to an end, but rarely take the time to consider whether language itself is influencing our thoughts.  Words and ideas matter. They shape how we see the world, the stories we tell, and how we relate to one another.  There are so many worlds that we do not have language for.  Interrogate the meaning of words like apartheid, genocide, or ethnic cleansing before you use them.  New conditions demand a new way of thinking. New thinking demands new forms of expression. Expand the lexicon. Force your brain to think in new ways.", added: "2026-04-01" },
-            { type: "image", src: "media/things/words-1.png", added: "2026-04-01" },
-            { type: "text", content: "Think of language as a mirror that reflects the structure of reality. The mirror can show the image (the structure), but it cannot describe itself as a mirror without reflecting the image of itself again.", added: "2026-04-01" },
-            { type: "text", content: "In order to understand Mr Wittgenstein's book, it is necessary to realize what is the problem with which he is concerned. In the part of his theory which deals with Symbolism he is concerned with the conditions which would have to be fulfilled by a logically perfect language", added: "2026-04-01" },
-            { type: "text", content: "There’s a corollary for each kind of work. For instance, writing is thinking made legible. Outsourcing it all outsources thinking itself. You get results without the cognitive muscle-building that creates them. The neural pathways you would have formed now belong to the large language models that helped you.", added: "2026-04-01" },
-            { type: "text", content: "A more technical way of saying this is that our (non-verbal) thoughts seem to behave as vectors; when a cluster of neurons fire together, that pattern is like an address pointing toward a point in a high dimensional space. But when we convert our thoughts to words, we convert that vector into a scalar. I’m not sure if this is true, but here is a paper laying out the argument for why it might be.", added: "2026-04-01" },
+            { type: "text", content: "Annie Dillard, on the difference between good days and good lives -  “There is no shortage of good days. It is good lives that are hard to come by. A life of good days lived in the senses is not enough. The life of sensation is the life of greed; it requires more and more. The life of the spirit requires less and less; time is ample and its passage sweet. Who would call a day spent reading a good day? But a life spent reading — that is a good life.”  When I think of good days, I think of pasta and wine in Tuscany with good friends. I don’t think of difficult moments with my kids, pushing through a creative rut, being on the nth recruiting call because you have a nagging sense you haven’t landed on the right candidate. But a good life? A good life is a life of commitment.\"", added: "2026-12-20" },
+            { type: "image", src: "media/things/screenshot-2026-12-20-at-2-05-54-pm-48cc.webp", alt: "", added: "2026-12-20" },
+            { type: "text", content: "The point is, not to resist the flow. You go up when you're supposed to go up and down when you're supposed to go down. When you're supposed to go up, find the highest tower and climb to the top. When you're supposed to go down, find the deepest well and go down to the bottom. When there's no flow, stay still. ― Haruki Murakami, The Wind-Up Bird Chronicle\n\n", added: "2026-12-20" },
+            { type: "text", content: "Award-winning painter, Georgia O'Keefe, suggests optimizing for your interests rather than your happiness: \"I do not like the idea of happiness — it is too momentary. I would say that I was always busy and interested in something — interest has more meaning to me than the idea of happiness.\"", added: "2026-12-20" },
+            { type: "text", content: "die with zero", added: "2026-12-20" },
+            { type: "text", content: "happiness is the delta between expectations and reality", added: "2026-12-20" },
         ]
     },
     {
@@ -60,37 +57,19 @@ const CHANNELS = [
         ]
     },
     {
-        slug: "living-well",
-        title: "living well",
+        slug: "linguistics",
+        title: "thoughts on language",
         updated: "2026-12-20",
         blocks: [
-            { type: "text", content: "Annie Dillard, on the difference between good days and good lives -  “There is no shortage of good days. It is good lives that are hard to come by. A life of good days lived in the senses is not enough. The life of sensation is the life of greed; it requires more and more. The life of the spirit requires less and less; time is ample and its passage sweet. Who would call a day spent reading a good day? But a life spent reading — that is a good life.”  When I think of good days, I think of pasta and wine in Tuscany with good friends. I don’t think of difficult moments with my kids, pushing through a creative rut, being on the nth recruiting call because you have a nagging sense you haven’t landed on the right candidate. But a good life? A good life is a life of commitment.\"", added: "2026-12-20" },
-            { type: "image", src: "media/things/screenshot-2026-12-20-at-2-05-54-pm-48cc.webp", alt: "", added: "2026-12-20" },
-            { type: "text", content: "The point is, not to resist the flow. You go up when you're supposed to go up and down when you're supposed to go down. When you're supposed to go up, find the highest tower and climb to the top. When you're supposed to go down, find the deepest well and go down to the bottom. When there's no flow, stay still. ― Haruki Murakami, The Wind-Up Bird Chronicle\n\n", added: "2026-12-20" },
-            { type: "text", content: "Award-winning painter, Georgia O'Keefe, suggests optimizing for your interests rather than your happiness: \"I do not like the idea of happiness — it is too momentary. I would say that I was always busy and interested in something — interest has more meaning to me than the idea of happiness.\"", added: "2026-12-20" },
-            { type: "text", content: "die with zero", added: "2026-12-20" },
-            { type: "text", content: "happiness is the delta between expectations and reality", added: "2026-12-20" },
-        ]
-    },
-    {
-        slug: "words",
-        title: "words",
-        updated: "2026-04-24",
-        blocks: [
-            { type: "text", content: "koan", description: "A koan is a paradoxical anecdote, riddle, or dialogue used in Zen Buddhism to force students to abandon ultimate dependence on logic and reasoning, forcing them toward direct insight or sudden enlightenment", added: "2026-04-22" },
-            { type: "text", content: "autotelic", description: "Autotelic describes an activity or personality driven by internal rewards rather than external goals, derived from Greek auto (self) and telos (goal). An autotelic person does things for their own sake—enjoying the process rather than just the outcome. This state is key to achieving \"flow,\" fostering autonomy, curiosity, and intrinsic motivation.", added: "2026-03-08" },
-            { type: "text", content: "atavism", description: "Atavism is the reappearance of lost ancestral traits in an individual organism, acting as an evolutionary 'throwback'", added: "2026-01-14" },
-            { type: "text", content: "insouciant", description: "A casual lack of concern; carefree indifference. From French insouciant — not troubling oneself.", added: "2025-12-03" },
-            { type: "text", content: "solastalgia", description: "The distress caused by environmental change in a place you still live in — a form of homesickness you feel while still at home.", added: "2026-04-11" },
-            { type: "text", content: "unalloyed", description: "Complete and unreserved. Unalloyed joy, unalloyed grief — emotions without dilution or qualification.", added: "2025-10-19" },
-            { type: "text", content: "proustian", description: "A sensory experience — a taste, a smell — that involuntarily triggers a vivid, emotionally rich memory. After Marcel Proust's madeleine dipped in tea.", added: "2026-02-21" },
-            { type: "text", content: "apophenia", description: "The tendency to perceive meaningful connections between unrelated things — seeing patterns where none exist.", added: "2025-11-07" },
-            { type: "text", content: "yūgen (幽玄)", description: "A mysterious sense of the beauty of the universe — an awareness of things that triggers an emotional response too deep for words.", added: "2025-09-15" },
-            { type: "text", content: "nominal determinism", description: "The concept that people are subconsciously drawn to careers or hobbies that match their names, like a Gardner becoming a gardener, explained by psychological ideas such as implicit egotism (preferring things similar to oneself).", added: "2026-03-29" },
-            { type: "text", content: "Schnapsidee", description: "Ideas so ludicrous that they must have been conceived while drunk.", added: "2025-10-02" },
-            { type: "text", content: "satori (悟り)", description: "Refers to a range of concepts, most notably the Buddhist term for spiritual enlightenment or awakening.", added: "2026-01-26" },
-            { type: "text", content: "tsundoku (積ん読)", description: "Acquiring books and letting them pile up, often without reading them immediately.", added: "2025-11-22" },
-            { type: "text", content: "atopy (ατοπία)", description: "The ineffability of things or emotions that are seldom experienced, that are outstanding and that are original in the strict sense. A certain quality of experience that can be observed within oneself or within others, differing from the ideal quality that is conceptualized, not experienced.", added: "2026-02-05" },
+            { type: "text", content: "Reasoning from my experience, I suspect it is because words are laborious. When we put words to a thought, we have to compress something that is like a web in our mind, filled with connections and associations going in all directions, turning that web into a sequential string of words; we have to compress what is high-dimensional into something low-dimensional. This has all sorts of advantages, which I will return to, but the point I want to emphasize here is that compression is effortful. It takes intense concentration to find the right words (rather than the sloppy ones that first come to mind), and then to put them in the proper order. As James Joyce said to his friend when he was asked why he looked so gloomy, “I’ve only written seven words today…” “But why then are you in despair—seven words is a lot for you!” “I don’t know in which order to put them…”", added: "2026-12-20" },
+            { type: "text", content: "So writing—and reading, seriously, the writings of others—is a way to collect stepping stones: ideas that have been stabilized enough that they can carry us as we walk deeper into the thought space.", added: "2026-12-20" },
+            { type: "text", content: "“All language is a set of symbols whose use among its speakers assumes a shared past. How, then, can I translate into words the limitless Aleph, which my floundering mind can scarcely encompass?” — Jorge Luis Borges, El Aleph", added: "2026-04-22" },
+            { type: "text", content: "We often think of language as a means to an end, but rarely take the time to consider whether language itself is influencing our thoughts.  Words and ideas matter. They shape how we see the world, the stories we tell, and how we relate to one another.  There are so many worlds that we do not have language for.  Interrogate the meaning of words like apartheid, genocide, or ethnic cleansing before you use them.  New conditions demand a new way of thinking. New thinking demands new forms of expression. Expand the lexicon. Force your brain to think in new ways.", added: "2026-04-01" },
+            { type: "image", src: "media/things/words-1.png", added: "2026-04-01" },
+            { type: "text", content: "Think of language as a mirror that reflects the structure of reality. The mirror can show the image (the structure), but it cannot describe itself as a mirror without reflecting the image of itself again.", added: "2026-04-01" },
+            { type: "text", content: "In order to understand Mr Wittgenstein's book, it is necessary to realize what is the problem with which he is concerned. In the part of his theory which deals with Symbolism he is concerned with the conditions which would have to be fulfilled by a logically perfect language", added: "2026-04-01" },
+            { type: "text", content: "There’s a corollary for each kind of work. For instance, writing is thinking made legible. Outsourcing it all outsources thinking itself. You get results without the cognitive muscle-building that creates them. The neural pathways you would have formed now belong to the large language models that helped you.", added: "2026-04-01" },
+            { type: "text", content: "A more technical way of saying this is that our (non-verbal) thoughts seem to behave as vectors; when a cluster of neurons fire together, that pattern is like an address pointing toward a point in a high dimensional space. But when we convert our thoughts to words, we convert that vector into a scalar. I’m not sure if this is true, but here is a paper laying out the argument for why it might be.", added: "2026-04-01" },
         ]
     },
     {
@@ -147,6 +126,7 @@ const CHANNELS = [
         title: "beliefs",
         updated: "2026-12-20",
         blocks: [
+            { type: "image", src: "media/things/tradeoffs-j0nj.png", alt: "", added: "2026-12-20" },
             { type: "image", src: "media/things/screenshot-2026-12-20-at-2-03-11-pm-26pa.webp", alt: "", added: "2026-12-20" },
             { type: "text", content: "Nominal determinism is the concept that people are subconsciously drawn to careers or hobbies that match their names, like a Gardner becoming a gardener, explained by psychological ideas such as implicit egotism (preferring things similar to oneself).", added: "2026-12-20" },
             { type: "text", content: "revealed preferences > stated", added: "2026-12-19" },
@@ -154,6 +134,27 @@ const CHANNELS = [
             { type: "text", content: "karma", added: "2026-12-19" },
             { type: "text", content: "incentives are human physics", added: "2026-04-22" },
             { type: "text", content: "talk is cheap", added: "2026-04-03" },
+        ]
+    },
+    {
+        slug: "words",
+        title: "words",
+        updated: "2026-04-24",
+        blocks: [
+            { type: "text", content: "koan", description: "A koan is a paradoxical anecdote, riddle, or dialogue used in Zen Buddhism to force students to abandon ultimate dependence on logic and reasoning, forcing them toward direct insight or sudden enlightenment", added: "2026-04-22" },
+            { type: "text", content: "autotelic", description: "Autotelic describes an activity or personality driven by internal rewards rather than external goals, derived from Greek auto (self) and telos (goal). An autotelic person does things for their own sake—enjoying the process rather than just the outcome. This state is key to achieving \"flow,\" fostering autonomy, curiosity, and intrinsic motivation.", added: "2026-03-08" },
+            { type: "text", content: "atavism", description: "Atavism is the reappearance of lost ancestral traits in an individual organism, acting as an evolutionary 'throwback'", added: "2026-01-14" },
+            { type: "text", content: "insouciant", description: "A casual lack of concern; carefree indifference. From French insouciant — not troubling oneself.", added: "2025-12-03" },
+            { type: "text", content: "solastalgia", description: "The distress caused by environmental change in a place you still live in — a form of homesickness you feel while still at home.", added: "2026-04-11" },
+            { type: "text", content: "unalloyed", description: "Complete and unreserved. Unalloyed joy, unalloyed grief — emotions without dilution or qualification.", added: "2025-10-19" },
+            { type: "text", content: "proustian", description: "A sensory experience — a taste, a smell — that involuntarily triggers a vivid, emotionally rich memory. After Marcel Proust's madeleine dipped in tea.", added: "2026-02-21" },
+            { type: "text", content: "apophenia", description: "The tendency to perceive meaningful connections between unrelated things — seeing patterns where none exist.", added: "2025-11-07" },
+            { type: "text", content: "yūgen (幽玄)", description: "A mysterious sense of the beauty of the universe — an awareness of things that triggers an emotional response too deep for words.", added: "2025-09-15" },
+            { type: "text", content: "nominal determinism", description: "The concept that people are subconsciously drawn to careers or hobbies that match their names, like a Gardner becoming a gardener, explained by psychological ideas such as implicit egotism (preferring things similar to oneself).", added: "2026-03-29" },
+            { type: "text", content: "Schnapsidee", description: "Ideas so ludicrous that they must have been conceived while drunk.", added: "2025-10-02" },
+            { type: "text", content: "satori (悟り)", description: "Refers to a range of concepts, most notably the Buddhist term for spiritual enlightenment or awakening.", added: "2026-01-26" },
+            { type: "text", content: "tsundoku (積ん読)", description: "Acquiring books and letting them pile up, often without reading them immediately.", added: "2025-11-22" },
+            { type: "text", content: "atopy (ατοπία)", description: "The ineffability of things or emotions that are seldom experienced, that are outstanding and that are original in the strict sense. A certain quality of experience that can be observed within oneself or within others, differing from the ideal quality that is conceptualized, not experienced.", added: "2026-02-05" },
         ]
     },
     {
