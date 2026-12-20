@@ -4,5 +4,6 @@ User-agent: *
 Allow: /
 Disallow: /edit
 Disallow: /admin/
+Disallow: /api/
 
 Sitemap: https://saradu.com/sitemap.xml
