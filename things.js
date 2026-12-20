@@ -60,6 +60,17 @@ const CHANNELS = [
         ]
     },
     {
+        slug: "living-well",
+        title: "living well",
+        updated: "2026-12-20",
+        blocks: [
+            { type: "text", content: "The point is, not to resist the flow. You go up when you're supposed to go up and down when you're supposed to go down. When you're supposed to go up, find the highest tower and climb to the top. When you're supposed to go down, find the deepest well and go down to the bottom. When there's no flow, stay still.", added: "2026-12-20" },
+            { type: "text", content: "Award-winning painter, Georgia O'Keefe, suggests optimizing for your interests rather than your happiness: \"I do not like the idea of happiness — it is too momentary. I would say that I was always busy and interested in something — interest has more meaning to me than the idea of happiness.\"", added: "2026-12-20" },
+            { type: "text", content: "die with zero", added: "2026-12-20" },
+            { type: "text", content: "happiness is the delta between expectations and reality", added: "2026-12-20" },
+        ]
+    },
+    {
         slug: "words",
         title: "words",
         updated: "2026-04-24",
@@ -138,11 +149,8 @@ const CHANNELS = [
             { type: "text", content: "revealed preferences > stated", added: "2026-12-19" },
             { type: "text", content: "imagine a jar containing eight billion marbles, each representing a human life, including your own.\n\nyou’re given one opportunity to put your marble back, shake the jar & draw another at random. whatever life you draw, you must live.\nwould you?\n\nif the answer is no, perhaps you have far more to be grateful for than you realize", added: "2026-12-19" },
             { type: "text", content: "karma", added: "2026-12-19" },
-            { type: "text", content: "happiness is the delta between expectations and reality", added: "2026-05-07" },
             { type: "text", content: "incentives are human physics", added: "2026-04-22" },
             { type: "text", content: "talk is cheap", added: "2026-04-03" },
-            { type: "text", content: "Award-winning painter, Georgia O'Keefe, suggests optimizing for your interests rather than your happiness: \"I do not like the idea of happiness — it is too momentary. I would say that I was always busy and interested in something — interest has more meaning to me than the idea of happiness.\"", added: "2026-03-28" },
-            { type: "text", content: "The point is, not to resist the flow. You go up when you're supposed to go up and down when you're supposed to go down. When you're supposed to go up, find the highest tower and climb to the top. When you're supposed to go down, find the deepest well and go down to the bottom. When there's no flow, stay still.", added: "2026-03-15" },
         ]
     },
     {
