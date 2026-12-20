@@ -118,7 +118,7 @@ header nav{display:flex;gap:16px}header a{text-decoration:underline;text-decorat
 .ov{position:fixed;inset:0;background:rgba(20,20,20,.22);backdrop-filter:blur(3px);z-index:8;opacity:0;pointer-events:none;transition:opacity .3s}
 .ov.open{opacity:1;pointer-events:auto}
 .sheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1000px,86vw);max-height:80vh;overflow:auto;background:#fff;border:1px solid var(--rule);box-shadow:0 12px 40px rgba(0,0,0,.12)}
-.sh{display:flex;justify-content:space-between;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:#fff;z-index:1}
+.sh{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 18px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:#fff;z-index:1}
 .sh b{font-weight:300;font-size:22px}.sh span{font:13px var(--serif);color:var(--mute)}.sh button{font:14px var(--serif);background:none;border:0;cursor:pointer;text-decoration:underline;text-decoration-color:#ccc;text-underline-offset:3px}
 .blocks{display:grid;grid-template-columns:repeat(4,1fr)}
 .blk{aspect-ratio:1;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 14px 28px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden}
@@ -136,14 +136,6 @@ footer{display:flex;gap:40px;padding:28px 64px;font:14px var(--serif);color:var(
 .intro{padding:14px 18px;font:15px var(--serif);color:var(--mute);border-bottom:1px solid var(--rule)}
 .blk .day{font:12px/1.45 var(--serif);color:#c4c4c4;margin-top:8px;align-self:stretch;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.blk .day.has{color:var(--mute)}
 .dv .med .txw{max-width:520px;align-self:center}.dv .med .txd{font:15px/1.6 var(--serif);color:#555;white-space:pre-line;margin-top:18px}
-.blk .map{position:absolute;left:14px;right:14px;bottom:10px;text-align:left;font:12px var(--serif);color:var(--mute)}
-.blk .map a{color:var(--blue);text-decoration:none}
-.lock{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--rule);padding:12px 18px;display:flex;align-items:center;gap:12px;font:14px var(--serif)}
-.lock span{color:var(--mute);flex:1}
-.lock input{font:14px var(--serif);border:0;border-bottom:1px solid #ccc;padding:4px 2px;width:150px;outline:none;background:transparent}
-.lock input:focus{border-color:var(--ink)}
-.lock button{font:14px var(--serif);background:none;border:0;cursor:pointer;text-decoration:underline;text-decoration-color:#ccc;text-underline-offset:3px}
-.lock.bad input{border-color:#c33}.lock.ok span{color:var(--ink)}
 .mx .c img,.mx .c video{filter:grayscale(1);opacity:.6;transition:opacity .35s}
 .mx .card.hot .c img,.mx .card.hot .c video{transition:opacity .35s,filter .2s}
 .mx .card.hot .c img,.mx .card.hot .c video{filter:none;opacity:1}
@@ -174,7 +166,7 @@ body.v3 .page{margin-left:20px;margin-right:20px}body.v3 .essay{padding-top:32px
 body.v3 .arrow{left:14px}body.v3 footer{padding-left:20px}
 .card{grid-template-columns:repeat(3,1fr);gap:8px}.card .lab{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:10px}.card .c:nth-of-type(n+5){display:none}.card .c{display:flex}
 .blocks{grid-template-columns:1fr 1fr}.blk:nth-child(4n){border-right:1px solid var(--rule)}.blk:nth-child(2n){border-right:0}
-.sheet{width:94vw;max-height:86vh}.lock{flex-wrap:wrap}
+.sheet{width:94vw;max-height:86vh}
 }
 footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
 .rail .top a{display:block}.rail .nm{margin-bottom:10px;text-decoration:none!important}.rail a[aria-current]{text-decoration-color:var(--ink)}html{scroll-behavior:smooth}#mx{scroll-margin-top:24px}
@@ -195,6 +187,7 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
 .dv .meta .k{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#b0b0b0;margin-bottom:2px}
 .sh .nav{display:flex;gap:14px;align-items:baseline}.sh .nav button{text-decoration:none;font-size:15px;color:var(--mute)}.sh .nav button:hover{color:var(--ink)}
 .sh .bk{text-decoration:none!important;color:var(--mute)}.sh .bk:hover{color:var(--ink)}
+.sh>:first-child{justify-self:start}.sh>:last-child{justify-self:end}.sh #x{font-size:26px;line-height:1;font-weight:300;text-decoration:none;color:var(--mute);padding:0 2px}.sh #x:hover{color:var(--ink)}
 @media(max-width:800px){.dv{grid-template-columns:1fr;height:auto}.dv .med{border-right:0;border-bottom:1px solid var(--rule);height:56vh}}
 </style>
 </head>
@@ -225,14 +218,8 @@ function build(){const mx=document.getElementById('mx');let h='';
  let hq=0;addEventListener('scroll',()=>{if(!hq){hq=1;requestAnimationFrame(()=>{hq=0;heat()})}},{passive:true});heat();
 }
 const arw=()=>document.getElementById('arrow').classList.toggle('gone',scrollY>80||document.querySelector('.cue').getBoundingClientRect().top<innerHeight);addEventListener('scroll',arw,{passive:true});addEventListener('resize',arw);arw();
-const VAULT=null; // set to encrypted {salt,iv,ct} once maps + password are ready
-let MAPS=JSON.parse(sessionStorage.getItem('maps')||'null');
 const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
-async function unlock(pw){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
- const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(VAULT.salt),iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
- return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(VAULT.iv)},k,b64(VAULT.ct))))}
-function travel(c){return (c.intro?'<div class="intro">'+esc(c.intro)+'</div>':'')+'<div class="blocks">'+c.blocks.map((b,i)=>'<div class="blk" data-i="'+i+'"><div class="t">'+esc(b.content)+'</div><div class="day'+(b.description?' has':'')+'">'+(b.description?esc(b.description):'A perfect day, coming soon')+'</div><div class="map">'+(MAPS&&MAPS[b.content]?'<a href="'+esc(MAPS[b.content])+'" target="_blank" rel="noopener">Open map &#8599;</a>':'Map &middot; locked')+'</div></div>').join('')+'</div>'+
- (!VAULT?'<div class="lock"><span>My Google Maps lists are for friends. Coming soon.</span></div>':MAPS?'<div class="lock ok"><span>Unlocked. Maps open in Google Maps.</span></div>':'<form class="lock" id="lk"><span>My Google Maps lists are for friends.</span><input type="password" placeholder="Password" aria-label="Password" id="pw"><button>Unlock</button></form>')}
+function travel(c){return (c.intro?'<div class="intro">'+esc(c.intro)+'</div>':'')+'<div class="blocks">'+c.blocks.map((b,i)=>'<div class="blk" data-i="'+i+'"><div class="t">'+esc(b.content)+'</div><div class="day'+(b.description?' has':'')+'">'+(b.description?esc(b.description):'A perfect day, coming soon')+'</div></div>').join('')+'</div>'}
 
 function heat(){const rows=[...document.querySelectorAll('.mx .row')];let hov=document.querySelector('.mx .row.hov');let best=hov;
  if(!best){let d=1e9;const mid=innerHeight/2;rows.forEach(r=>{const c=r.getBoundingClientRect();const dd=Math.abs(c.top+c.height/2-mid);if(c.bottom>0&&c.top<innerHeight&&dd<d){d=dd;best=r}})}
@@ -240,15 +227,15 @@ function heat(){const rows=[...document.querySelectorAll('.mx .row')];let hov=do
 const LV='3';if(LV){document.body.classList.add('v'+LV);if(LV==='4')document.querySelector('.stick').style.display='block'}
 const nmf=()=>{const e=document.querySelector('.essay').getBoundingClientRect();document.body.classList.toggle('named',!LV||e.bottom<innerHeight*.5)};addEventListener('scroll',nmf,{passive:true});nmf();
 const ov=document.getElementById('ov'),sheet=document.getElementById('sheet');
-function open(s){const c=findCh(s);sheet.innerHTML='<div class="sh"><b>'+esc(c.title)+'</b><span>'+c.blocks.length+' blocks · updated '+ago(c.updated)+'</span><button id="x">Close</button></div>'+(c.slug==='travel'?travel(c):'<div class="blocks">'+c.blocks.map((b,i)=>'<div class="blk'+(b.link?' lnk':'')+'" data-i="'+i+'">'+inner(b)+(b.link?'<span class="ar">'+(/^https?:/.test(b.link)?'&#8599;':'&rarr;')+'</span>':'')+(b.caption||b.subtitle?'<div class="cap">'+esc(b.caption||b.subtitle)+'</div>':'')+'</div>').join('')+'</div>');
- const lk=document.getElementById('lk');if(lk)lk.onsubmit=async e=>{e.preventDefault();try{MAPS=await unlock(document.getElementById('pw').value);sessionStorage.setItem('maps',JSON.stringify(MAPS));open(s)}catch(_){lk.classList.add('bad')}};sheet.querySelectorAll('.blk[data-i]').forEach(el=>el.onclick=()=>{const b=c.blocks[+el.dataset.i];if(b.link&&/^https?:/.test(b.link))window.open(b.link,'_blank','noopener');else if(b.link&&findCh(b.link))open(b.link);else detail(s,+el.dataset.i)});CUR={s,i:null};ov.classList.add('open');document.getElementById('x').onclick=close}
+function open(s){const c=findCh(s);sheet.innerHTML='<div class="sh"><b>'+esc(c.title)+'</b><span>'+c.blocks.length+' blocks · updated '+ago(c.updated)+'</span><button id="x" aria-label="Close">&times;</button></div>'+(c.slug==='travel'?travel(c):'<div class="blocks">'+c.blocks.map((b,i)=>'<div class="blk'+(b.link?' lnk':'')+'" data-i="'+i+'">'+inner(b)+(b.link?'<span class="ar">'+(/^https?:/.test(b.link)?'&#8599;':'&rarr;')+'</span>':'')+(b.caption||b.subtitle?'<div class="cap">'+esc(b.caption||b.subtitle)+'</div>':'')+'</div>').join('')+'</div>');
+ sheet.querySelectorAll('.blk[data-i]').forEach(el=>el.onclick=()=>{const b=c.blocks[+el.dataset.i];if(b.link&&/^https?:/.test(b.link))window.open(b.link,'_blank','noopener');else if(b.link&&findCh(b.link))open(b.link);else detail(s,+el.dataset.i)});CUR={s,i:null};ov.classList.add('open');document.getElementById('x').onclick=close}
 let CUR=null;
 const fmt=d=>{if(!d)return'';const t=new Date(d+'T12:00:00');return t.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
 function detail(s,i){const c=findCh(s),n=c.blocks.length;i=(i+n)%n;const b=c.blocks[i];CUR={s,i};
  const med=b.type==='image'?'<img src="/'+esc(b.src)+'" alt="'+esc(b.alt||'')+'">':b.type==='video'?'<video controls autoplay muted loop playsinline poster="'+esc(thumb(b.src))+'" src="/'+esc(b.src)+'"></video>':'<div class="txw"><div class="tx'+sz(b.content)+'">'+esc(b.content)+'</div>'+(b.description?'<div class="txd">'+esc(b.description)+'</div>':'')+'</div>';
  const title=b.type==='text'?((String(b.content).length>80||b.description)?'':b.content):(b.subtitle||b.caption||b.alt||'');
  const ext=b.link&&/^https?:/.test(b.link);
- sheet.innerHTML='<div class="sh"><button class="bk" id="bk">&larr; '+esc(c.title)+'</button><span class="nav"><button id="pv" aria-label="Previous">&larr;</button><span>'+(i+1)+' / '+n+'</span><button id="nx" aria-label="Next">&rarr;</button></span><button id="x">Close</button></div>'+
+ sheet.innerHTML='<div class="sh"><button class="bk" id="bk">&larr; '+esc(c.title)+'</button><span class="nav"><button id="pv" aria-label="Previous">&larr;</button><span>'+(i+1)+' / '+n+'</span><button id="nx" aria-label="Next">&rarr;</button></span><button id="x" aria-label="Close">&times;</button></div>'+
  '<div class="dv"><div class="med">'+med+'</div><div class="meta">'+(title?'<h3>'+esc(title)+'</h3>':'')+(b.description&&b.type!=='text'?'<p>'+esc(b.description)+'</p>':'')+
  (b.added?'<div><div class="k">Added</div>'+fmt(b.added)+'</div>':'')+'<div><div class="k">Channel</div>'+esc(c.title)+'</div>'+(ext?'<div><div class="k">Source</div><a href="'+esc(b.link)+'" target="_blank" rel="noopener">'+esc(new URL(b.link).hostname.replace(/^www\./,''))+' &#8599;</a></div>':'')+'</div></div>';
  document.getElementById('x').onclick=close;document.getElementById('bk').onclick=()=>open(s);document.getElementById('pv').onclick=()=>detail(s,i-1);document.getElementById('nx').onclick=()=>detail(s,i+1)}
