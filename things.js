@@ -114,8 +114,14 @@ const CHANNELS = [
         title: "literature",
         updated: "2026-12-19",
         blocks: [
-            { type: "text", content: "Ernest Hemingway", added: "2026-12-19" },
-            { type: "text", content: "Haruki Murakami", added: "2026-12-19" },
+            { type: "text", content: "Haruki Murakami", description: "literally everything, but Norwegian Wood and What I Talk About When I Talk About Running in particular", added: "2026-12-19" },
+            { type: "text", content: "Ernest Hemingway", description: "especially The Old Man and the Sea and The Sun Also Rises", added: "2026-12-19" },
+            { type: "text", content: "Just Kids", description: "Patti Smith", added: "2026-12-19" },
+            { type: "text", content: "The Catcher in the Rye", description: "J.D. Salinger", added: "2026-12-19" },
+            { type: "text", content: "Gone with the Wind", description: "Margaret Mitchell", added: "2026-12-19" },
+            { type: "text", content: "Softwar", description: "on Larry Ellison", added: "2026-12-19" },
+            { type: "text", content: "The Unbearable Lightness of Being", description: "Milan Kundera", added: "2026-12-19" },
+            { type: "text", content: "The Maverick", description: "George Weidenfeld and the Golden Age of Publishing", added: "2026-12-19" },
         ]
     },
     {
@@ -140,10 +146,15 @@ const CHANNELS = [
     // Hidden until they have blocks: remove `hidden: true` to show them.
     {
         slug: "movies",
-        title: "movies",
+        title: "films",
         updated: "2026-12-19",
-        hidden: true,
-        blocks: []
+        blocks: [
+            { type: "text", content: "Argo", added: "2026-12-19" },
+            { type: "text", content: "Moonlight", added: "2026-12-19" },
+            { type: "text", content: "Lost in Translation", added: "2026-12-19" },
+            { type: "text", content: "In the Mood for Love", added: "2026-12-19" },
+            { type: "text", content: "La Grande Bellezza", added: "2026-12-19" },
+        ]
     },
     {
         slug: "ideas",
