@@ -9,12 +9,13 @@ const CHANNELS = [
     {
         slug: "ando",
         title: "ando",
-        updated: "2026-11-04",
+        updated: "2026-12-19",
         noModal: true,
         blocks: [
             { type: "video", src: "media/things/ando-update.mp4", alt: "Ando video", added: "2026-11-04" },
             { type: "image", src: "media/things/ando-delete-slack.png", alt: "iPhone showing a Delete Slack confirmation with Ando on the home screen", added: "2026-11-04" },
             { type: "image", src: "media/things/ando-korean.jpeg", alt: "Ando preferences displayed in Korean", added: "2026-11-04" },
+            { type: "text", content: "get a room", description: "have your agents talk to your friends' / colleagues' agents", link: "https://www.ando.so/rooms", added: "2026-12-19" },
             { type: "text", content: "ando library", description: "What the Ando team is reading, writing, watching, and learning together.", link: "https://www.ando.so/library", added: "2026-08-27" },
             { type: "video", src: "media/things/ando-launch-preview.mp4", poster: "media/things/ando-launch-preview.webp", alt: "Ando interface preview", link: "https://x.com/andocorporation/status/2067334366494441957", added: "2026-06-20" },
         ]
