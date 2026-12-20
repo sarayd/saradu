@@ -64,6 +64,8 @@ const CHANNELS = [
         title: "living well",
         updated: "2026-12-20",
         blocks: [
+            { type: "text", content: "Annie Dillard, on the difference between good days and good lives -  “There is no shortage of good days. It is good lives that are hard to come by. A life of good days lived in the senses is not enough. The life of sensation is the life of greed; it requires more and more. The life of the spirit requires less and less; time is ample and its passage sweet. Who would call a day spent reading a good day? But a life spent reading — that is a good life.”  When I think of good days, I think of pasta and wine in Tuscany with good friends. I don’t think of difficult moments with my kids, pushing through a creative rut, being on the nth recruiting call because you have a nagging sense you haven’t landed on the right candidate. But a good life? A good life is a life of commitment.\"", added: "2026-12-20" },
+            { type: "image", src: "media/things/screenshot-2026-12-20-at-2-05-54-pm-48cc.webp", alt: "", added: "2026-12-20" },
             { type: "text", content: "The point is, not to resist the flow. You go up when you're supposed to go up and down when you're supposed to go down. When you're supposed to go up, find the highest tower and climb to the top. When you're supposed to go down, find the deepest well and go down to the bottom. When there's no flow, stay still.", added: "2026-12-20" },
             { type: "text", content: "Award-winning painter, Georgia O'Keefe, suggests optimizing for your interests rather than your happiness: \"I do not like the idea of happiness — it is too momentary. I would say that I was always busy and interested in something — interest has more meaning to me than the idea of happiness.\"", added: "2026-12-20" },
             { type: "text", content: "die with zero", added: "2026-12-20" },
@@ -145,6 +147,7 @@ const CHANNELS = [
         title: "beliefs",
         updated: "2026-12-20",
         blocks: [
+            { type: "image", src: "media/things/screenshot-2026-12-20-at-2-03-11-pm-26pa.webp", alt: "", added: "2026-12-20" },
             { type: "text", content: "Nominal determinism is the concept that people are subconsciously drawn to careers or hobbies that match their names, like a Gardner becoming a gardener, explained by psychological ideas such as implicit egotism (preferring things similar to oneself).", added: "2026-12-20" },
             { type: "text", content: "revealed preferences > stated", added: "2026-12-19" },
             { type: "text", content: "imagine a jar containing eight billion marbles, each representing a human life, including your own.\n\nyou’re given one opportunity to put your marble back, shake the jar & draw another at random. whatever life you draw, you must live.\nwould you?\n\nif the answer is no, perhaps you have far more to be grateful for than you realize", added: "2026-12-19" },
@@ -156,10 +159,11 @@ const CHANNELS = [
     {
         slug: "literature",
         title: "literature",
-        updated: "2026-12-19",
+        updated: "2026-12-20",
         blocks: [
-            { type: "text", content: "The Little Prince", description: "Antoine de Saint-Exupéry — \"All grown-ups were once children... but only few of them remember it.\"", added: "2026-12-19" },
             { type: "text", content: "Haruki Murakami", description: "literally everything, but Norwegian Wood and What I Talk About When I Talk About Running in particular", added: "2026-12-19" },
+            { type: "text", content: "The Little Prince", description: "Antoine de Saint-Exupéry — \"All grown-ups were once children... but only few of them remember it.\"", added: "2026-12-19" },
+            { type: "text", content: "庄周梦蝶 (Zhuangzi's butterfly dream)", added: "2026-12-20" },
             { type: "text", content: "Ernest Hemingway", description: "especially The Old Man and the Sea and The Sun Also Rises", added: "2026-12-19" },
             { type: "text", content: "Just Kids", description: "Patti Smith", added: "2026-12-19" },
             { type: "text", content: "The Catcher in the Rye", description: "J.D. Salinger — \"I like it when somebody gets excited about something. It's nice.\"", added: "2026-12-19" },
