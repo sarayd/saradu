@@ -126,6 +126,7 @@ const CHANNELS = [
         title: "beliefs",
         updated: "2026-12-20",
         blocks: [
+            { type: "text", content: "In his view, education tends to ruin talent, not enhance it. Students are dulled by repetitive, moribund lessons that leave them frightful of failure and devoid of creativity. It is for this reason that Johnstone “began to think of children not as immature adults, but of adults as atrophied children.”", added: "2026-12-20" },
             { type: "image", src: "media/things/tradeoffs-j0nj.png", alt: "", added: "2026-12-20" },
             { type: "image", src: "media/things/screenshot-2026-12-20-at-2-03-11-pm-26pa.webp", alt: "", added: "2026-12-20" },
             { type: "text", content: "Nominal determinism is the concept that people are subconsciously drawn to careers or hobbies that match their names, like a Gardner becoming a gardener, explained by psychological ideas such as implicit egotism (preferring things similar to oneself).", added: "2026-12-20" },
