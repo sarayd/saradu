@@ -107,8 +107,13 @@ function bytesToB64(bytes) { let s = ''; for (let i = 0; i < bytes.length; i += 
 
 async function load() {
   setStatus('Loading…');
-  const f = await gh('/contents/' + PATH + '?ref=' + encodeURIComponent(S.branch));
-  S.text = b64ToText(f.content); S.sha = f.sha;
+  if (S.mode === 'server') {
+    const f = await api('/api/things?branch=' + encodeURIComponent(S.branch));
+    S.text = f.text; S.sha = f.sha;
+  } else {
+    const f = await gh('/contents/' + PATH + '?ref=' + encodeURIComponent(S.branch));
+    S.text = b64ToText(f.content); S.sha = f.sha;
+  }
   const d = ThingsIO.parseThings(S.text);
   S.channels = d.channels; S.subs = d.subchannels; S.uploads = []; S.dirty = false;
   if (!S.cur || !all().includes(S.cur)) S.cur = S.channels[0];
@@ -119,6 +124,8 @@ async function load() {
 async function save() {
   if (!S.dirty) return;
   setStatus('Saving…');
+  all().forEach(c => (c.blocks || []).forEach(b => { if ((b.type === 'image' || b.type === 'video') && !b.alt && b.caption) b.alt = b.caption; }));
+  if (S.mode === 'server') return saveServer();
   try {
     const ref = await gh('/git/ref/heads/' + encodeURIComponent(S.branch));
     const head = ref.object.sha;
@@ -130,7 +137,6 @@ async function save() {
       const blob = await gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content: u.b64, encoding: 'base64' }) });
       tree.push({ path: u.path, mode: '100644', type: 'blob', sha: blob.sha });
     }
-    all().forEach(c => (c.blocks || []).forEach(b => { if ((b.type === 'image' || b.type === 'video') && !b.alt && b.caption) b.alt = b.caption; }));
     const out = ThingsIO.serializeThings(S.text, S.channels, S.subs);
     ThingsIO.parseThings(out); // sanity check before writing
     const tb = await gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content: textToB64(out), encoding: 'base64' }) });
@@ -140,6 +146,32 @@ async function save() {
     const nc = await gh('/git/commits', { method: 'POST', body: JSON.stringify({ message: 'Edit things' + (names ? ': ' + names : '') + ' (via /edit)', tree: nt.sha, parents: [head] }) });
     await gh('/git/refs/heads/' + encodeURIComponent(S.branch), { method: 'PATCH', body: JSON.stringify({ sha: nc.sha }) });
     S.text = out; S.sha = tb.sha; S.uploads = []; S.dirty = false; S.changed = [];
+    all().forEach(c => (c.blocks || []).forEach(b => delete b._new));
+    setStatus('Saved. Live in about a minute.');
+    render();
+  } catch (e) { setStatus(e.message, true); }
+}
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, { credentials: 'same-origin', ...opts, headers: { 'X-Edit': '1', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) } });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401) { googleView(); throw new Error('Signed out. Sign in again.'); }
+  if (!r.ok) throw new Error(j.message || j.error || ('Error ' + r.status));
+  return j;
+}
+async function saveServer() {
+  try {
+    const files = [];
+    for (const u of S.uploads) {
+      if (u.b64.length > 4.2e6) throw new Error(u.path.split('/').pop() + ' is too big to upload here (about 3 MB max). Compress it and try again.');
+      setStatus('Uploading ' + u.path.split('/').pop() + '…');
+      files.push(await api('/api/blob', { method: 'POST', body: JSON.stringify({ path: u.path, b64: u.b64 }) }));
+    }
+    const out = ThingsIO.serializeThings(S.text, S.channels, S.subs);
+    ThingsIO.parseThings(out);
+    const names = [...new Set(S.changed || [])].join(', ');
+    const r = await api('/api/things', { method: 'POST', body: JSON.stringify({ branch: S.branch, sha: S.sha, text: out, files: files.map(f => ({ path: f.path, sha: f.sha })), message: 'Edit things' + (names ? ': ' + names : '') + ' (via /edit)' }) });
+    S.text = out; S.sha = r.sha; S.uploads = []; S.dirty = false; S.changed = [];
     all().forEach(c => (c.blocks || []).forEach(b => delete b._new));
     setStatus('Saved. Live in about a minute.');
     render();
@@ -190,8 +222,8 @@ async function addMedia(file) {
 // ---------- views ----------
 function paintHeader() {
   const hd = document.querySelector('header'); if (!hd) return;
-  hd.querySelector('.st').textContent = (S.dirty ? 'Unsaved changes. ' : '') + (S.status || '');
-  hd.querySelector('.st').className = 'st' + (S.err ? ' err' : '');
+  hd.querySelector('.msg').textContent = (S.dirty ? 'Unsaved changes. ' : '') + (S.status || '');
+  hd.querySelector('.msg').className = 'st msg' + (S.err ? ' err' : '');
   const sv = hd.querySelector('.save'); if (sv) sv.disabled = !S.dirty;
 }
 
@@ -218,11 +250,11 @@ function loginView() {
 function render() {
   const prev = window.scrollY;
   app.replaceChildren(
-    h('header', null, h('a', { class: 'nm', href: '/', target: '_blank' }, 'Sara Du'), h('span', null, '/ edit things'), h('span', { class: 'sp' }),
-      h('span', { class: 'st' }),
+    h('header', null, h('a', { class: 'nm', href: '/', target: '_blank' }, 'Sara Du'), h('span', null, '/ edit things'), h('span', { class: 'sp' }), S.email ? h('span', { class: 'st', style: 'margin-right:4px' }, S.email.split('@')[0] + ' · ' + S.branch) : null,
+      h('span', { class: 'st msg' }),
       h('button', { onclick: () => { if (!S.dirty || confirm('Discard unsaved changes?')) load().catch(e => setStatus(e.message, true)); } }, 'Reload'),
       h('button', { class: 'pri save', onclick: save }, 'Save'),
-      h('button', { class: 'x', title: 'Forget token', onclick: () => { if (confirm('Sign out of this editor?')) { localStorage.removeItem(LS.token); S.token = ''; loginView(); } } }, 'Sign out')),
+      h('button', { class: 'x', title: 'Forget token', onclick: async () => { if (!confirm('Sign out of this editor?')) return; if (S.mode === 'server') { await fetch('/api/auth', { method: 'DELETE' }); googleView(); } else { localStorage.removeItem(LS.token); S.token = ''; loginView(); } } }, 'Sign out')),
     h('div', { class: 'wrap' }, navView(), h('main', null, S.cur ? channelView(S.cur) : h('p', { class: 'empty' }, 'Pick a channel.'))));
   paintHeader();
   window.scrollTo(0, prev);
@@ -313,7 +345,42 @@ function extraView(c, b) {
 window.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); save(); } });
 window.addEventListener('beforeunload', e => { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });
 
-if (S.token) load().catch(e => { loginView(); }); else loginView();
+function googleView(clientId) {
+  clientId = clientId || S.gid;
+  if (!clientId) return loginView();
+  S.gid = clientId;
+  const msg = h('p', { class: 'st' });
+  const btn = h('div', { style: 'margin-top:18px;min-height:44px' });
+  app.replaceChildren(h('div', { class: 'login' },
+    h('h1', null, 'Edit things'),
+    h('p', null, 'Sign in with your Google account to edit.'),
+    btn, msg,
+    h('p', { style: 'margin-top:28px;font-size:12px' }, h('a', { href: '#', onclick: e => { e.preventDefault(); loginView(); } }, 'Use a GitHub token instead'))));
+  const go = () => {
+    google.accounts.id.initialize({ client_id: clientId, auto_select: true, callback: async r => {
+      try {
+        const res = await fetch('/api/auth', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Edit': '1' }, body: JSON.stringify({ credential: r.credential }) });
+        const j = await res.json().catch(() => ({}));
+        if (!res.ok) { msg.textContent = j.error === 'not_allowed' ? 'That Google account doesn\u2019t have access.' : 'Sign-in failed: ' + (j.message || j.error || res.status); return; }
+        S.mode = 'server'; S.email = j.email; S.branch = localStorage.getItem(LS.branch) || j.branch || 'main'; await load();
+      } catch (e) { msg.textContent = 'Sign-in failed: ' + e.message; }
+    } });
+    google.accounts.id.renderButton(btn, { theme: 'outline', size: 'large', text: 'signin_with', shape: 'rectangular' });
+  };
+  if (window.google && google.accounts) go();
+  else { const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true; sc.onload = go; sc.onerror = () => { msg.textContent = 'Couldn\u2019t load Google sign-in.'; }; document.head.append(sc); }
+}
+
+(async () => {
+  try {
+    const r = await fetch('/api/auth', { credentials: 'same-origin' });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.email) { S.mode = 'server'; S.email = j.email; S.branch = localStorage.getItem(LS.branch) || j.branch || 'main'; return await load(); }
+    if (r.status === 401 && j.googleClientId) return googleView(j.googleClientId);
+  } catch (e) {}
+  // No server sign-in set up: fall back to a personal GitHub token.
+  if (S.token) load().catch(() => loginView()); else loginView();
+})();
 </script>
 </body>
 </html>
