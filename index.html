@@ -186,6 +186,7 @@ a.blk{color:inherit;text-decoration:none}
 .dv .meta h3{font:300 17px/1.35 var(--serif);color:var(--ink);margin:0}
 .dv .meta p{margin:0}.dv .meta a{color:var(--blue);text-decoration:none}
 .dv .meta .k{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#b0b0b0;margin-bottom:2px}
+.dv .meta .cp{font:inherit;font-size:12px;color:var(--mute);background:none;border:0;border-bottom:1px dotted #bbb;padding:0;cursor:pointer}.dv .meta .cp:hover{color:var(--blue)}
 .sh .nav{display:flex;gap:14px;align-items:baseline}.sh .nav button{text-decoration:none;font-size:15px;color:var(--mute)}.sh .nav button:hover{color:var(--ink)}
 .sh .bk{text-decoration:none!important;color:var(--mute)}.sh .bk:hover{color:var(--ink)}
 .sh>:first-child{justify-self:start}.sh>:last-child{justify-self:end}.sh #x{font-size:26px;line-height:1;font-weight:300;text-decoration:none;color:var(--mute);padding:0 2px}.sh #x:hover{color:var(--ink)}
@@ -217,7 +218,7 @@ function build(){const mx=document.getElementById('mx');let h='';
  CH.forEach(c=>{const show=c.blocks.slice(0,6);const more=c.blocks.length-show.length;
   h+='<div class="card row" data-s="'+esc(c.slug)+'"><div class="lab"><b>'+esc(c.title)+'</b><span>'+c.blocks.length+' blocks</span><span>'+ago(c.updated)+'</span>'+'</div>'+
   show.map(b=>'<div class="c'+(b.type==='text'?' txt':'')+'">'+cardInner(b)+'</div>').join('')+'</div>'});
- mx.innerHTML=h;if(location.hash==='#mx')requestAnimationFrame(()=>mx.scrollIntoView());
+ mx.innerHTML=h;if(location.hash==='#mx')requestAnimationFrame(()=>mx.scrollIntoView());else route();
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
  mx.querySelectorAll('.card').forEach(r=>{io.observe(r);r.addEventListener('click',()=>open(r.dataset.s));r.addEventListener('mouseenter',()=>{r.classList.add('hov');heat();r.querySelectorAll('video').forEach(v=>{if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().catch(()=>{})})});r.addEventListener('mouseleave',()=>{r.classList.remove('hov');r.querySelectorAll('video').forEach(v=>v.pause());heat()})});
  let hq=0;addEventListener('scroll',()=>{if(!hq){hq=1;requestAnimationFrame(()=>{hq=0;heat()})}},{passive:true});heat();
@@ -233,8 +234,13 @@ const LV='3';if(LV){document.body.classList.add('v'+LV);if(LV==='4')document.que
 const nmf=()=>{const e=document.querySelector('.essay').getBoundingClientRect();document.body.classList.toggle('named',!LV||e.bottom<innerHeight*.5)};addEventListener('scroll',nmf,{passive:true});nmf();
 const ov=document.getElementById('ov'),sheet=document.getElementById('sheet');
 function open(s){const c=findCh(s);sheet.innerHTML='<div class="sh"><b>'+esc(c.title)+'</b><span>'+c.blocks.length+' blocks · updated '+ago(c.updated)+'</span><button id="x" aria-label="Close">&times;</button></div>'+(c.slug==='travel'?travel(c):'<div class="blocks">'+c.blocks.map((b,i)=>{const ext=b.link&&/^https?:/.test(b.link);return (ext?'<a class="blk lnk" href="'+esc(b.link)+'" target="_blank" rel="noopener" data-i="'+i+'">':'<div class="blk'+(b.link?' lnk':'')+'" data-i="'+i+'">')+inner(b)+(b.link?'<span class="ar">'+(ext?'&#8599;':'&rarr;')+'</span>':'')+(b.caption||b.subtitle?'<div class="cap">'+esc(b.caption||b.subtitle)+'</div>':'')+(ext?'</a>':'</div>')}).join('')+'</div>');
- sheet.querySelectorAll('.blk[data-i]').forEach(el=>el.onclick=()=>{const b=c.blocks[+el.dataset.i];if(b.link&&/^https?:/.test(b.link))return;else if(b.link&&findCh(b.link))open(b.link);else detail(s,+el.dataset.i)});CUR={s,i:null};ov.classList.add('open');document.getElementById('x').onclick=close}
+ sheet.querySelectorAll('.blk[data-i]').forEach(el=>el.onclick=()=>{const b=c.blocks[+el.dataset.i];if(b.link&&/^https?:/.test(b.link))return;else if(b.link&&findCh(b.link))open(b.link);else detail(s,+el.dataset.i)});CUR={s,i:null};ov.classList.add('open');setHash(c.slug);document.getElementById('x').onclick=close}
 let CUR=null;
+const slug=x=>String(x||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');const slugW=x=>{const t=slug(x);if(t.length<=40)return t;const c=t.slice(0,41);return c.slice(0,c.lastIndexOf('-'))||t.slice(0,40)};
+function keys(c){const seen={};return c.blocks.map((b,i)=>{let k=slugW(b.type==='text'&&String(b.content).length>60?'':(b.type==='text'?b.content:(b.subtitle||b.caption||b.alt)))||String(i+1);if(seen[k]){seen[k]++;k+='-'+seen[k]}else seen[k]=1;return k})}
+const setHash=h=>{try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}};
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(!h||h==='mx')return;const [cs,bk]=h.split('/');const c=findCh(cs);if(!c||!c.blocks.length)return;if(bk){const ks=keys(c);let i=ks.indexOf(bk);if(i<0&&/^\d+$/.test(bk))i=+bk-1;if(i>=0&&i<c.blocks.length){detail(c.slug,i);ov.classList.add('open');return}}open(c.slug)}
+addEventListener('hashchange',()=>{if(!location.hash||location.hash==='#mx'){close();return}route()});
 const fmt=d=>{if(!d)return'';const t=new Date(d+'T12:00:00');return t.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
 function detail(s,i){const c=findCh(s),n=c.blocks.length;i=(i+n)%n;const b=c.blocks[i];CUR={s,i};
  const med=b.type==='image'?'<img src="/'+esc(b.src)+'" alt="'+esc(b.alt||'')+'">':b.type==='video'?'<video controls autoplay muted loop playsinline poster="'+esc(thumb(b.src))+'" src="/'+esc(b.src)+'"></video>':'<div class="txw"><div class="tx'+sz(b.content)+'">'+esc(b.content)+'</div>'+(b.description?'<div class="txd">'+esc(b.description)+'</div>':'')+'</div>';
@@ -242,9 +248,10 @@ function detail(s,i){const c=findCh(s),n=c.blocks.length;i=(i+n)%n;const b=c.blo
  const ext=b.link&&/^https?:/.test(b.link);
  sheet.innerHTML='<div class="sh"><button class="bk" id="bk">&larr; '+esc(c.title)+'</button><span class="nav"><button id="pv" aria-label="Previous">&larr;</button><span>'+(i+1)+' / '+n+'</span><button id="nx" aria-label="Next">&rarr;</button></span><button id="x" aria-label="Close">&times;</button></div>'+
  '<div class="dv"><div class="med">'+med+'</div><div class="meta">'+(title?'<h3>'+esc(title)+'</h3>':'')+(b.description&&b.type!=='text'?'<p>'+esc(b.description)+'</p>':'')+
- (b.added?'<div><div class="k">Added</div>'+fmt(b.added)+'</div>':'')+'<div><div class="k">Channel</div>'+esc(c.title)+'</div>'+(ext?'<div><div class="k">Source</div><a href="'+esc(b.link)+'" target="_blank" rel="noopener">'+esc(new URL(b.link).hostname.replace(/^www\./,''))+' &#8599;</a></div>':'')+'</div></div>';
+ (b.added?'<div><div class="k">Added</div>'+fmt(b.added)+'</div>':'')+'<div><div class="k">Channel</div>'+esc(c.title)+'</div>'+(ext?'<div><div class="k">Source</div><a href="'+esc(b.link)+'" target="_blank" rel="noopener">'+esc(new URL(b.link).hostname.replace(/^www\./,''))+' &#8599;</a></div>':'')+'<div><button class="cp" id="cp">Copy link</button></div></div></div>';
+ setHash(c.slug+'/'+keys(c)[i]);document.getElementById('cp').onclick=e=>{const t=e.target;(navigator.clipboard?navigator.clipboard.writeText(location.href):Promise.reject()).then(()=>{t.textContent='Copied'},()=>{t.textContent=location.href}).finally(()=>setTimeout(()=>t.textContent='Copy link',1600))};
  document.getElementById('x').onclick=close;document.getElementById('bk').onclick=()=>open(s);document.getElementById('pv').onclick=()=>detail(s,i-1);document.getElementById('nx').onclick=()=>detail(s,i+1)}
-function close(){ov.classList.remove('open')}
+function close(){ov.classList.remove('open');CUR=null;setHash('')}
 ov.addEventListener('click',e=>{if(e.target===ov)close()});document.addEventListener('keydown',e=>{if(!ov.classList.contains('open'))return;if(e.key==='Escape'){CUR&&CUR.i!=null?open(CUR.s):close()}else if(CUR&&CUR.i!=null&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))detail(CUR.s,CUR.i+(e.key==='ArrowRight'?1:-1))});
 </script>
 
