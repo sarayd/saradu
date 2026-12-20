@@ -178,33 +178,16 @@ const CHANNELS = [
         ]
     },
     {
-        slug: "movies",
-        title: "films",
-        updated: "2026-12-19",
-        blocks: [
-            { type: "text", content: "Argo", added: "2026-12-19" },
-            { type: "text", content: "Moonlight", added: "2026-12-19" },
-            { type: "text", content: "Lost in Translation", added: "2026-12-19" },
-            { type: "text", content: "In the Mood for Love", added: "2026-12-19" },
-            { type: "text", content: "La Grande Bellezza", added: "2026-12-19" },
-            { type: "text", content: "Parthenope", description: "Paolo Sorrentino", added: "2026-12-19" },
-        ]
-    },
-    {
-        slug: "ideas",
-        title: "ideas",
-        updated: "2026-12-19",
-        hidden: true,
-        blocks: [
-        ]
-    },
-    {
         slug: "life-in-sf",
         title: "life in sf",
         updated: "2026-12-20",
         gridPinned: true,
         noModal: true,
         blocks: [
+            { type: "image", src: "media/things/img-1024-21bg.webp", alt: "fall dessert at nisei", added: "2026-12-20", caption: "fall dessert at nisei" },
+            { type: "image", src: "media/things/img-0913-hc59.webp", alt: "fall colors in healdsburg", added: "2026-12-20", caption: "fall colors in healdsburg" },
+            { type: "image", src: "media/things/img-0904-nwe3.webp", alt: "", added: "2026-12-20" },
+            { type: "image", src: "media/things/img-0889-v8ws.webp", alt: "", added: "2026-12-20" },
             { type: "image", src: "media/things/sf-img_0791.jpg", alt: "plates of pasta on a softly lit restaurant table", added: "2026-11-04", caption: "cotogna" },
             { type: "image", src: "media/things/sf-img_9076.webp", alt: "pink-and-blue evening sky framed by high-rise buildings", added: "2026-07-12" },
             { type: "image", src: "media/things/sf-img_9072.webp", alt: "grilled octopus, wine, and a book at a restaurant table", added: "2026-07-12" },
@@ -234,6 +217,27 @@ const CHANNELS = [
             { type: "image", src: "media/things/sf-img_4353.webp", alt: "outdoor patio at golden hour with teak furniture", added: "2025-11-01" },
             { type: "image", src: "media/things/sf-img_3277.webp", alt: "sake bottles at an omakase counter", added: "2025-09-18" },
             { type: "image", src: "media/things/sf-img_2962.webp", alt: "navy kitchen with marble backsplash and brass fixtures", added: "2025-09-02" },
+        ]
+    },
+    {
+        slug: "movies",
+        title: "films",
+        updated: "2026-12-19",
+        blocks: [
+            { type: "text", content: "Argo", added: "2026-12-19" },
+            { type: "text", content: "Moonlight", added: "2026-12-19" },
+            { type: "text", content: "Lost in Translation", added: "2026-12-19" },
+            { type: "text", content: "In the Mood for Love", added: "2026-12-19" },
+            { type: "text", content: "La Grande Bellezza", added: "2026-12-19" },
+            { type: "text", content: "Parthenope", description: "Paolo Sorrentino", added: "2026-12-19" },
+        ]
+    },
+    {
+        slug: "ideas",
+        title: "ideas",
+        updated: "2026-12-19",
+        hidden: true,
+        blocks: [
         ]
     },
     {
