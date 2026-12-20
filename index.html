@@ -92,10 +92,10 @@ body{font-family:var(--serif)}
 header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:20px 24px;font:15px var(--serif);z-index:3;background:linear-gradient(#fff 70%,rgba(255,255,255,0))}
 header nav{display:flex;gap:16px}header a{text-decoration:underline;text-decoration-color:#ccc;text-underline-offset:3px}
 .page{max-width:1000px;margin-left:64px;margin-right:24px}
-.essay{max-width:430px;padding:13vh 0 18vh}
-.essay p{font-family:var(--serif);font-size:12px;font-weight:400;line-height:1.6;margin-bottom:1.1em;color:#1a1a1a;font-variant-numeric:oldstyle-nums;hanging-punctuation:first;text-wrap:pretty}
+.essay{max-width:500px;padding:13vh 0 18vh}
+.essay p{font-family:var(--serif);font-size:14px;font-weight:400;line-height:1.6;margin-bottom:1.1em;color:#1a1a1a;font-variant-numeric:oldstyle-nums;hanging-punctuation:first;text-wrap:pretty}
 .essay p:nth-child(2){clear:left}
-.essay p:first-child::first-letter{float:left;font-size:50px;line-height:.78;padding:.06em .1em 0 0;color:#111}
+.essay p:first-child::first-letter{float:left;font-size:58px;line-height:.78;padding:.06em .1em 0 0;color:#111}
 @media(max-width:800px){.essay p{font-size:14px}.essay p:first-child::first-letter{font-size:58px}}
 .essay p:nth-child(5) a{color:var(--blue)}
 .cue{padding-bottom:10vh}
@@ -129,10 +129,10 @@ footer{display:flex;gap:40px;padding:28px 64px;font:14px var(--serif);color:var(
 
 .pv{position:relative;text-decoration:underline dotted #b5b5b5;text-decoration-thickness:1px;text-underline-offset:5px}
 .pv:hover{text-decoration-color:var(--blue);color:var(--blue)}
-.pv .card{position:absolute;left:50%;top:calc(100% + 12px);width:280px;transform:translate(-50%,4px);background:#fff;border:1px solid var(--rule);padding:6px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.05)}
-.pv:hover .card{opacity:1;transform:translate(-50%,0)}
-.pv .card img{display:block;width:100%}.pv .card em{display:block;font:12px var(--serif);font-style:normal;color:var(--mute);padding:6px 2px 0}
-@media(hover:none){.pv .card{display:none}}
+.pv .pvcard{position:absolute;left:50%;top:calc(100% + 12px);width:460px;transform:translate(-50%,4px);background:#fff;border:1px solid var(--rule);padding:6px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.05)}
+.pv:hover .pvcard{opacity:1;transform:translate(-50%,0)}
+.pv .pvcard img{display:block;width:100%}.pv .pvcard em{display:block;font:12px var(--serif);font-style:normal;color:var(--mute);padding:6px 2px 0}
+@media(hover:none){.pv .pvcard{display:none}}
 .intro{padding:14px 18px;font:15px var(--serif);color:var(--mute);border-bottom:1px solid var(--rule)}
 .blk .day{font:12px var(--serif);color:#c4c4c4;margin-top:8px;align-self:stretch}
 .blk .map{position:absolute;left:14px;right:14px;bottom:10px;text-align:left;font:12px var(--serif);color:var(--mute)}
@@ -143,7 +143,8 @@ footer{display:flex;gap:40px;padding:28px 64px;font:14px var(--serif);color:var(
 .lock input:focus{border-color:var(--ink)}
 .lock button{font:14px var(--serif);background:none;border:0;cursor:pointer;text-decoration:underline;text-decoration-color:#ccc;text-underline-offset:3px}
 .lock.bad input{border-color:#c33}.lock.ok span{color:var(--ink)}
-.mx .c img,.mx .c video{filter:grayscale(1) contrast(.92);opacity:.55;transition:filter .5s,opacity .5s}
+.mx .c img,.mx .c video{filter:grayscale(1);opacity:.6;transition:opacity .35s}
+.mx .card.hot .c img,.mx .card.hot .c video{transition:opacity .35s,filter .2s}
 .mx .card.hot .c img,.mx .card.hot .c video{filter:none;opacity:1}
 .mx .c.lab b{transition:color .3s}.mx .card.hot .lab b{color:var(--blue)}
 .mx .card .c .t{transition:color .4s}.mx .card:not(.hot) .c .t{color:#9a9a9a}
@@ -160,7 +161,7 @@ body.v2 .arrow{left:64px}
 /* v3: left rail */
 body.v3 header{display:none}body.v3 .rail{display:flex;flex-direction:column;justify-content:space-between;position:fixed;left:0;top:0;bottom:0;width:200px;padding:22px 24px;border-right:1px solid var(--rule);font-size:14px;background:#fff;z-index:4}
 body.v3 .rail nav{display:flex;flex-direction:column;gap:4px}body.v3 .rail a{text-decoration:underline;text-decoration-color:#ccc;text-underline-offset:3px}
-body.v3 .page{margin-left:248px}body.v3 .essay{max-width:600px;padding-top:56px}body.v3 .essay p{font-size:13px}body.v3 .arrow{left:262px}body.v3 footer{padding-left:248px}
+body.v3 .page{margin-left:248px}body.v3 .essay{max-width:640px;padding-top:56px}body.v3 .essay p{font-size:14px}body.v3 .arrow{left:262px}body.v3 footer{padding-left:248px}
 /* v4: letter, signed */
 body.v4 header{display:none}body.v4 .essay{max-width:600px;padding-top:56px}body.v4 .essay p{font-size:13px}body.v4 .inl{display:block;margin-top:2em}
 body.v4 .essay .sig{display:block;font-size:30px!important;line-height:1;color:var(--ink);margin-top:.7em;letter-spacing:-.01em}
@@ -175,30 +176,33 @@ body.v3 .arrow{left:14px}body.v3 footer{padding-left:20px}
 .sheet{width:94vw;max-height:86vh}.lock{flex-wrap:wrap}
 }
 footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
+.rail .inv{margin-bottom:14px}
 </style>
 </head>
 <body class="v3">
 <header><span class="nm">Sara Du</span><nav class="hl-links"><a href="https://x.com/saradu">X</a><a href="https://www.linkedin.com/in/saradu">LinkedIn</a><a href="https://saradu.substack.com">Substack</a></nav></header>
-<div class="stick" style="display:none">Sara Du</div><div class="arrow" id="arrow" aria-hidden="true"><svg width="11" height="22" viewBox="0 0 11 22" fill="none" stroke="#b5b5b5" stroke-width="1"><path d="M5.5 0v20.5M1 16l4.5 4.5L10 16"/></svg></div><div class="page"><section class="essay"><p>These days I'm completely focused on building <a class="pv" href="https://www.ando.so" target="_blank" rel="noopener">Ando<span class="card"><img src="/media/ando-preview.jpg" alt="ando.so homepage"><em>ando.so &#8599;</em></span></a>, a messaging platform designed to protect and scale human attention.</p><p>The internet gave us more information than we were biologically equipped to process, and agents are now compounding that problem by orders of magnitude. I often wonder how much of the decline of religion, contemplation, and other forms of spiritual and intellectual life can be attributed to the erosion of our capacity for sustained attention.</p><p>To me, the great promise of AI is to expand what we can accomplish with our finite attention without further compromising our minds. At Ando, we see this as both a technological challenge and a moral obligation.</p><p>A bit about how I got here: I was born &amp; raised in Atlanta, Georgia, and was lucky to find my way to software at 15. I thought I was late to programming, but it turns out you’re never too late to anything you become sufficiently obsessed with.</p><p>I went to Harvard, dropped out, become a Thiel Fellow, and founded a company called Alloy (raised from a16z, Bain, Shopify &amp; had customers like Best Buy and Amazon) before starting Ando. Along the way, I’ve called LA, NYC, and now San Francisco home.</p><p>In the spirit of practicing what I preach, I'm careful about where I direct my attention these days. If you use Ando, are interested in partnering with us or joining the team, or simply have something interesting to share about Ando, I’d love to hear from you. Otherwise, I'm not particularly available.</p><p class="inl">Elsewhere: <a href="https://x.com/saradu">X</a>, <a href="https://www.linkedin.com/in/saradu">LinkedIn</a>, <a href="https://saradu.substack.com">Substack</a>.</p><p class="sig">Sara</p></section>
-<aside class="rail"><span class="nm">Sara Du</span><nav><a href="https://x.com/saradu">X</a><a href="https://www.linkedin.com/in/saradu">LinkedIn</a><a href="https://saradu.substack.com">Substack</a></nav></aside>
+<div class="stick" style="display:none">Sara Du</div><div class="arrow" id="arrow" aria-hidden="true"><svg width="11" height="22" viewBox="0 0 11 22" fill="none" stroke="#b5b5b5" stroke-width="1"><path d="M5.5 0v20.5M1 16l4.5 4.5L10 16"/></svg></div><div class="page"><section class="essay"><p>These days I'm completely focused on building <a class="pv" href="https://www.ando.so" target="_blank" rel="noopener">Ando<span class="pvcard"><img src="/media/ando-preview.jpg" alt="ando.so homepage"><em>ando.so &#8599;</em></span></a>, a messaging platform designed to protect and scale human attention.</p><p>The internet gave us more information than we were biologically equipped to process, and agents are now compounding that problem by orders of magnitude. I often wonder how much of the decline of religion, contemplation, and other forms of spiritual and intellectual life can be attributed to the erosion of our capacity for sustained attention.</p><p>To me, the great promise of AI is to expand what we can accomplish with our finite attention without further compromising our minds. At Ando, we see this as both a technological challenge and a moral obligation.</p><p>A bit about how I got here: I was born &amp; raised in Atlanta, Georgia, and was lucky to find my way to software at 15. I thought I was late to programming, but it turns out you’re never too late to anything you become sufficiently obsessed with.</p><p>I went to Harvard, dropped out, become a Thiel Fellow, and founded a company called Alloy (raised from a16z, Bain, Shopify &amp; had customers like Best Buy and Amazon) before starting Ando. Along the way, I’ve called LA, NYC, and now San Francisco home.</p><p>In the spirit of practicing what I preach, I'm careful about where I direct my attention these days. If you use Ando, are interested in partnering with us or joining the team, or simply have something interesting to share about Ando, I’d love to hear from you. Otherwise, I'm not particularly available.</p><p class="inl"><a href="/investing">Investing</a>. Elsewhere: <a href="https://x.com/saradu">X</a>, <a href="https://www.linkedin.com/in/saradu">LinkedIn</a>, <a href="https://saradu.substack.com">Substack</a>.</p><p class="sig">Sara</p></section>
+<aside class="rail"><span class="nm">Sara Du</span><nav><a href="/investing" class="inv">Investing</a><a href="https://x.com/saradu">X</a><a href="https://www.linkedin.com/in/saradu">LinkedIn</a><a href="https://saradu.substack.com">Substack</a></nav></aside>
 <div class="cue"><svg width="11" height="22" viewBox="0 0 11 22" fill="none" stroke="#b5b5b5" stroke-width="1"><path d="M5.5 0v20.5M1 16l4.5 4.5L10 16"/></svg></div>
 <section class="mx" id="mx"></section></div>
-<footer><span>Sara Du, San Francisco</span><a href="/investing">Investing</a><a href="/colors">Colors</a></footer>
+
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function ago(d){if(!d)return'';const m=Math.round((Date.now()-new Date(d))/2.6e9);return m<1?'this month':m<12?m+' mo ago':Math.round(m/12)+' yr ago'}
-const inner=b=>b.type==='image'?'<img loading="lazy" src="/'+esc(b.src)+'" alt="'+esc(b.alt)+'">':b.type==='video'?'<video muted autoplay loop playsinline src="/'+esc(b.src)+'"></video>':'<div class="t">'+esc(b.content)+'</div>'+(b.description?'<div class="d">'+esc(b.description)+'</div>':'');
+const thumb=src=>'/media/things/thumbs/'+src.split('/').pop().replace(/\.[^.]+$/,'')+'.webp';
+const cardInner=b=>b.type==='image'?'<img loading="lazy" decoding="async" src="'+esc(thumb(b.src))+'" alt="'+esc(b.alt||'')+'">':b.type==='video'?'<video muted loop playsinline preload="none" poster="'+esc(thumb(b.src))+'" data-src="/'+esc(b.src)+'"></video>':'<div class="t">'+esc(b.content)+'</div>'+(b.description?'<div class="d">'+esc(b.description)+'</div>':'');
+const inner=b=>b.type==='image'?'<img loading="lazy" decoding="async" src="/'+esc(b.src)+'" alt="'+esc(b.alt)+'">':b.type==='video'?'<video muted autoplay loop playsinline preload="metadata" poster="'+esc(thumb(b.src))+'" src="/'+esc(b.src)+'"></video>':'<div class="t">'+esc(b.content)+'</div>'+(b.description?'<div class="d">'+esc(b.description)+'</div>':'');
 let CH=[];
 fetch('/things.js').then(r=>r.text()).then(t=>{CH=new Function(t.split('const SUBCHANNELS')[0]+';return CHANNELS')().filter(c=>!c.hidden&&c.blocks.length);build()});
 function build(){const mx=document.getElementById('mx');let h='';
  CH.forEach(c=>{const show=c.blocks.slice(0,6);const more=c.blocks.length-show.length;
   h+='<div class="card row" data-s="'+esc(c.slug)+'"><div class="lab"><b>'+esc(c.title)+'</b><span>'+c.blocks.length+' blocks</span><span>'+ago(c.updated)+'</span>'+'</div>'+
-  show.map(b=>'<div class="c'+(b.type==='text'?' txt':'')+'">'+inner(b)+'</div>').join('')+'</div>'});
+  show.map(b=>'<div class="c'+(b.type==='text'?' txt':'')+'">'+cardInner(b)+'</div>').join('')+'</div>'});
  mx.innerHTML=h;
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
- mx.querySelectorAll('.card').forEach(r=>{io.observe(r);r.addEventListener('click',()=>open(r.dataset.s));r.addEventListener('mouseenter',()=>{r.classList.add('hov');heat()});r.addEventListener('mouseleave',()=>{r.classList.remove('hov');heat()})});
- mx.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause()});addEventListener('scroll',heat,{passive:true});heat();
+ mx.querySelectorAll('.card').forEach(r=>{io.observe(r);r.addEventListener('click',()=>open(r.dataset.s));r.addEventListener('mouseenter',()=>{r.classList.add('hov');heat();r.querySelectorAll('video').forEach(v=>{if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().catch(()=>{})})});r.addEventListener('mouseleave',()=>{r.classList.remove('hov');r.querySelectorAll('video').forEach(v=>v.pause());heat()})});
+ let hq=0;addEventListener('scroll',()=>{if(!hq){hq=1;requestAnimationFrame(()=>{hq=0;heat()})}},{passive:true});heat();
 }
 const arw=()=>document.getElementById('arrow').classList.toggle('gone',scrollY>80||document.querySelector('.cue').getBoundingClientRect().top<innerHeight);addEventListener('scroll',arw,{passive:true});addEventListener('resize',arw);arw();
 const VAULT=null; // set to encrypted {salt,iv,ct} once maps + password are ready
@@ -212,7 +216,7 @@ function travel(c){return (c.intro?'<div class="intro">'+esc(c.intro)+'</div>':'
 
 function heat(){const rows=[...document.querySelectorAll('.mx .row')];let hov=document.querySelector('.mx .row.hov');let best=hov;
  if(!best){let d=1e9;const mid=innerHeight/2;rows.forEach(r=>{const c=r.getBoundingClientRect();const dd=Math.abs(c.top+c.height/2-mid);if(c.bottom>0&&c.top<innerHeight&&dd<d){d=dd;best=r}})}
- rows.forEach(r=>{const on=r===best;if(on!==r.classList.contains('hot')){r.classList.toggle('hot',on);r.querySelectorAll('video').forEach(v=>on?v.play().catch(()=>{}):v.pause())}})}
+ rows.forEach(r=>{const on=r===best;if(on!==r.classList.contains('hot')){r.classList.toggle('hot',on);r.querySelectorAll('video').forEach(v=>{if(on&&r.classList.contains('hov')){if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()})}})}
 const LV='3';if(LV){document.body.classList.add('v'+LV);if(LV==='4')document.querySelector('.stick').style.display='block'}
 const nmf=()=>{const e=document.querySelector('.essay').getBoundingClientRect();document.body.classList.toggle('named',!LV||e.bottom<innerHeight*.5)};addEventListener('scroll',nmf,{passive:true});nmf();
 const ov=document.getElementById('ov'),sheet=document.getElementById('sheet');

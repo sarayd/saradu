@@ -70,9 +70,11 @@ const CHANNELS = [
     {
         slug: "art",
         title: "art",
-        updated: "2026-04-24",
+        updated: "2026-12-19",
         detailView: true,
         blocks: [
+            { type: "image", src: "media/things/yves-klein-blue.png", alt: "A solid field of International Klein Blue", subtitle: "International Klein Blue (IKB), Yves Klein", added: "2026-12-19" },
+            { type: "text", content: "Open Field", description: "James Turrell", added: "2026-12-19" },
             { type: "image", src: "media/things/hiroshi-surface-of-revolution-2006.png", alt: "Hiroshi Sugimoto", subtitle: "Surface of Revolution with Constant Negative Curvature, 2006 by Hiroshi Sugimoto", added: "2026-04-25" },
             { type: "image", src: "media/things/hiroshi-hypersphere-2012.png", alt: "Hiroshi Sugimoto", subtitle: "Constant Curvature Surface Revolution, 2012 by Hiroshi Sugimoto", added: "2026-04-25" },
             { type: "image", src: "media/things/hiroshi-silivli-1991.png", alt: "Hiroshi Sugimoto", subtitle: "Marmara Sea, Silivli, 1991 by Hiroshi Sugimoto", added: "2026-04-25" },
@@ -154,6 +156,7 @@ const CHANNELS = [
             { type: "text", content: "Lost in Translation", added: "2026-12-19" },
             { type: "text", content: "In the Mood for Love", added: "2026-12-19" },
             { type: "text", content: "La Grande Bellezza", added: "2026-12-19" },
+            { type: "text", content: "Parthenope", description: "Paolo Sorrentino", added: "2026-12-19" },
         ]
     },
     {

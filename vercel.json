@@ -21,20 +21,12 @@
       "destination": "/alloy.html"
     },
     {
-      "source": "/colors",
-      "destination": "/colors.html"
-    },
-    {
       "source": "/things",
       "destination": "/things.html"
     },
     {
       "source": "/fathers-day-2026",
       "destination": "/fathers-day-2026.html"
-    },
-    {
-      "source": "/color-002fa7",
-      "destination": "/colors.html"
     }
   ],
   "redirects": [
@@ -74,16 +66,6 @@
       "permanent": true
     },
     {
-      "source": "/colors.html",
-      "destination": "/colors",
-      "permanent": true
-    },
-    {
-      "source": "/color-002fa7.html",
-      "destination": "/colors",
-      "permanent": true
-    },
-    {
       "source": "/things.html",
       "destination": "/things",
       "permanent": true
@@ -91,6 +73,26 @@
     {
       "source": "/fathers-day-2026.html",
       "destination": "/fathers-day-2026",
+      "permanent": true
+    },
+    {
+      "source": "/colors",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/colors.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/color-002fa7",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/color-002fa7.html",
+      "destination": "/",
       "permanent": true
     }
   ]
