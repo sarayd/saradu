@@ -204,14 +204,14 @@ async function addMedia(file) {
     await new Promise((res, rej) => { v.onloadeddata = res; v.onerror = () => rej(new Error('Could not read that video')); });
     v.currentTime = Math.min(0.5, v.duration / 2 || 0); await new Promise(r => v.onseeked = r);
     S.uploads.push({ path: 'media/things/' + base + ext, b64: await blobB64(file) });
-    S.uploads.push({ path: 'media/things/thumbs/' + base + '.webp', b64: await blobB64(await canvasBlob(v, 480, 0.8)) });
+    S.uploads.push({ path: 'media/things/thumbs/' + base + '.webp', b64: await blobB64(await canvasBlob(v, 800, 0.8)) });
     b = { type: 'video', src: 'media/things/' + base + ext, alt: '', added: today() };
   } else {
     const img = new Image(); img.src = url; await img.decode();
     const full = (file.type === 'image/gif' || file.size < 400000) && /\.(jpe?g|png|webp|gif|avif)$/i.test(file.name) ? null : await canvasBlob(img, 2000, 0.86);
     const path = full ? 'media/things/' + base + '.webp' : 'media/things/' + base + (file.name.match(/\.[^.]+$/)[0].toLowerCase());
     S.uploads.push({ path, b64: await blobB64(full || file) });
-    S.uploads.push({ path: 'media/things/thumbs/' + base + '.webp', b64: await blobB64(await canvasBlob(img, 480, 0.8)) });
+    S.uploads.push({ path: 'media/things/thumbs/' + base + '.webp', b64: await blobB64(await canvasBlob(img, 800, 0.8)) });
     b = { type: 'image', src: path, alt: '', added: today() };
   }
   Object.defineProperty(b, '_preview', { value: url, enumerable: false });
