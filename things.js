@@ -21,23 +21,6 @@ const CHANNELS = [
         ]
     },
     {
-        slug: "scents",
-        title: "scents",
-        updated: "2026-11-04",
-        noModal: true,
-        hideBlockDates: true,
-        blocks: [
-            { type: "text", content: "osmanthus nectar by 馥郁满铺", added: "2026-11-04" },
-            { type: "image", src: "media/things/pomelo-documents.png", alt: "Pomelo by DOCUMENTS (闻献) perfume bottle with a wooden cap", caption: "Pomelo by DOCUMENTS (闻献)", description: "tart pomelo, bitter orange, bamboo & willow", added: "2026-11-04" },
-            { type: "image", src: "media/things/ummo-xinu.png", alt: "Ummo by Xinú perfume bottle and scent materials", caption: "ummo (by xinú)", description: "tobacco / tonka, cedar, green-floral smoke" },
-            { type: "text", content: "mojave ghost (byredo)" },
-            { type: "image", src: "media/things/bibliotheque-byredo.png", alt: "Bibliothèque by Byredo perfume bottle", caption: "bibliothèque (byredo)", description: "a little plum and vanilla" },
-            { type: "text", content: "café society (carlos benaïm)" },
-            { type: "text", content: "dew on grass" },
-            { type: "text", content: "tobacco" },
-        ]
-    },
-    {
         slug: "dishes",
         title: "dishes",
         updated: "2026-06-13",
@@ -298,6 +281,23 @@ const CHANNELS = [
             { type: "text", content: "driving in LA" },
             { type: "text", content: "fever dreams" },
             { type: "text", content: "nostalgia" },
+        ]
+    },
+    {
+        slug: "scents",
+        title: "scents",
+        updated: "2026-11-04",
+        noModal: true,
+        hideBlockDates: true,
+        blocks: [
+            { type: "text", content: "osmanthus nectar by 馥郁满铺", added: "2026-11-04" },
+            { type: "image", src: "media/things/pomelo-documents.png", alt: "Pomelo by DOCUMENTS (闻献) perfume bottle with a wooden cap", caption: "Pomelo by DOCUMENTS (闻献)", description: "tart pomelo, bitter orange, bamboo & willow", added: "2026-11-04" },
+            { type: "image", src: "media/things/ummo-xinu.png", alt: "Ummo by Xinú perfume bottle and scent materials", caption: "ummo (by xinú)", description: "tobacco / tonka, cedar, green-floral smoke" },
+            { type: "text", content: "mojave ghost (byredo)" },
+            { type: "image", src: "media/things/bibliotheque-byredo.png", alt: "Bibliothèque by Byredo perfume bottle", caption: "bibliothèque (byredo)", description: "a little plum and vanilla" },
+            { type: "text", content: "café society (carlos benaïm)" },
+            { type: "text", content: "dew on grass" },
+            { type: "text", content: "tobacco" },
         ]
     },
 ];
