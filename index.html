@@ -182,7 +182,7 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
 .blk{cursor:zoom-in}.blk.lnk{cursor:pointer}.blk .ar{position:absolute;top:10px;right:12px;font:13px var(--serif);color:var(--mute)}.blk.lnk:hover .ar{color:var(--blue)}.blk:hover{background:#fafafa}
 a.blk{color:inherit;text-decoration:none}
 #sheet .blk .t,#sheet .blk .t.m,#sheet .blk .t.l,#sheet .blk .d,#sheet .blk .day{font-size:14px;line-height:1.45}#sheet .blk .d,#sheet .blk .day{margin-top:6px}#sheet .blk .day{display:block;-webkit-line-clamp:unset}
-#sheet .blk.cut{justify-content:flex-start}#sheet .blk.cut::after{content:'';position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(rgba(255,255,255,0),#fff 85%);pointer-events:none}#sheet .blk.cut:hover::after{background:linear-gradient(rgba(250,250,250,0),#fafafa 85%)}
+#sheet .blocks:not(.trv) .blk:not(:has(img,video)){justify-content:flex-start;align-items:flex-start}#sheet .blk.cut{justify-content:flex-start}#sheet .blk.cut::after{content:'';position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(rgba(255,255,255,0),#fff 85%);pointer-events:none}#sheet .blk.cut:hover::after{background:linear-gradient(rgba(250,250,250,0),#fafafa 85%)}
 .blk.nod{cursor:default}.blk.nod:hover{background:none}
 /* block detail */
 .dv{display:grid;grid-template-columns:1fr 280px;height:min(72vh,720px)}
