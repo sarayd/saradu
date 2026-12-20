@@ -10,10 +10,10 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 // Must match slug/slugW/keys in index.html.
 const slug = x => String(x || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const slugW = x => { const t = slug(x); if (t.length <= 40) return t; const c = t.slice(0, 41); return c.slice(0, c.lastIndexOf('-')) || t.slice(0, 40); };
-function keys(c) {
+function keys(c, byAlt) {
   const seen = {};
   return c.blocks.map((b, i) => {
-    let k = slugW(b.type === 'text' && String(b.content).length > 60 ? '' : (b.type === 'text' ? b.content : (b.subtitle || b.caption || b.alt))) || String(i + 1);
+    let k = slugW(b.type === 'text' && String(b.content).length > 60 ? '' : (b.type === 'text' ? b.content : (byAlt ? b.alt : (b.subtitle || b.caption || b.alt)))) || String(i + 1);
     if (seen[k]) { seen[k]++; k += '-' + seen[k]; } else seen[k] = 1;
     return k;
   });
@@ -36,10 +36,10 @@ module.exports = async (req, res) => {
     const c = [...CH, ...SUB].find(x => x.slug === cs && !x.hidden && x.blocks && x.blocks.length);
     if (c) {
       let title = c.title + ' · Sara Du', desc = c.intro || (c.blocks.length + ' things in ' + c.title + ', collected by Sara Du.'), img = '/og.png';
-      const url = 'https://saradu.com/things/' + c.slug + (bk ? '/' + bk : '');
       const ks = keys(c);
-      let i = ks.indexOf(bk); if (i < 0 && /^\d+$/.test(bk)) i = +bk - 1;
+      let i = ks.indexOf(bk); if (i < 0) i = keys(c, true).indexOf(bk); if (i < 0 && /^\d+$/.test(bk)) i = +bk - 1;
       const b = i >= 0 ? c.blocks[i] : null;
+      const url = 'https://saradu.com/things/' + c.slug + (b ? '/' + ks[i] : bk ? '/' + bk : '');
       if (b) {
         const name = b.type === 'text' ? (String(b.content).length > 60 ? '' : b.content) : (b.subtitle || b.caption || b.alt);
         title = (name ? name + ' · ' : '') + c.title + ' · Sara Du';
