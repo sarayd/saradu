@@ -138,7 +138,7 @@ footer{display:flex;gap:40px;padding:28px 64px;font:14px var(--serif);color:var(
 .inl,.sig,.rail{display:none}
 .essay .inl,.essay .sig{font-family:var(--serif);font-size:12px;line-height:1.6;color:var(--mute)}
 .inl a{color:var(--ink);text-decoration:underline;text-decoration-color:#ccc;text-underline-offset:3px}
-body[class*="v"] .nm{opacity:0;transition:opacity .5s}body.named .nm{opacity:1}
+
 /* v1: wide top-left, links inline after essay */
 body.v1 .hl-links{display:none}body.v1 .essay{max-width:640px;padding-top:56px}body.v1 .essay p{font-size:13px}body.v1 .inl{display:block;margin-top:2em}
 /* v2: two columns */
@@ -162,7 +162,7 @@ body.v3 .arrow{left:14px}body.v3 footer{padding-left:20px}
 .sheet{width:94vw;max-height:86vh}.lock{flex-wrap:wrap}
 }
 footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
-.rail .inv{margin-bottom:14px}
+.rail .top a{display:block}.rail .nm{margin-bottom:10px;text-decoration:none!important}.rail a[aria-current]{text-decoration-color:var(--ink)}html{scroll-behavior:smooth}#mx{scroll-margin-top:24px}
 </style><style>
 .card.static{cursor:default}.card.static .c.txt{aspect-ratio:auto;min-height:150px}
 .card.port{grid-template-columns:150px repeat(5,1fr)}.card.port .c.txt{min-height:80px;text-decoration:none;color:inherit;grid-column:auto}
@@ -174,17 +174,17 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
 </style>
 </head>
 <body class="v3 named">
-<aside class="rail" style="display:flex"><a class="nm" href="/">Sara Du</a><nav><a href="/investing" class="inv" aria-current="page">Investing</a><a href="https://x.com/saradu">X</a><a href="https://www.linkedin.com/in/saradu">LinkedIn</a><a href="https://saradu.substack.com">Substack</a></nav></aside>
+<aside class="rail" style="display:flex"><nav class="top"><a class="nm" href="/">Sara Du</a><a href="/investing" aria-current="page">Investing</a><a href="/#mx" class="rnd">Random</a></nav><nav><a href="https://x.com/saradu">X</a><a href="https://www.linkedin.com/in/saradu">LinkedIn</a><a href="https://saradu.substack.com">Substack</a></nav></aside>
 <div class="page"><section class="essay" style="padding-bottom:36px">
 <p>I angel invest via a small fund called *Asterisk. Below are some of my investing principles.</p>
 </section>
 <section class="mx" style="padding-bottom:0">
-<div class="card on hot static"><div class="lab"><b>*Asterisk</b><span>principles</span></div><div class="c txt"><div class="t">exceptions &amp; exceptional</div></div><div class="c txt"><div class="t">multiplicative</div></div><div class="c txt"><div class="t">risk maximizing</div><div class="d">the definition of risk has changed a lot in recent years; it&#39;s more than just dropping out or leaving a job</div></div></div>
+<div class="card on hot static"><div class="lab"><b>*Asterisk</b><span>principles</span></div><div class="c txt"><div class="t">exceptions &amp; exceptional</div></div><div class="c txt"><div class="t">multiplicative</div><div class="d">I look for founders who can identify hires that are force multipliers and not just team additions.</div></div><div class="c txt"><div class="t">risk maximizing</div><div class="d">the definition of risk has changed a lot in recent years; it&#39;s more than just dropping out or leaving a job</div></div></div>
 </section>
 <section class="essay" style="padding:44px 0 24px">
 <p>Since 2019, I've invested in a few dozen companies. I like to learn vicariously through my portfolio and help founders avoid the mistakes I made. I tend to be most helpful on marketing strategy, brand, and design.</p>
 <p>Here's a sampling of my investments: <a class="co" href="https://juicebox.ai/" target="_blank" rel="noopener">Juicebox</a>, <a class="co" href="https://www.florafauna.ai/" target="_blank" rel="noopener">Flora</a>, <a class="co" href="https://www.weights.com/" target="_blank" rel="noopener">Weights</a>, <a class="co" href="https://doss.com/" target="_blank" rel="noopener">Doss</a>, <a class="co" href="https://www.bobyard.com/" target="_blank" rel="noopener">Bobyard</a>, <a class="co" href="https://www.silnahealth.com/" target="_blank" rel="noopener">Silna</a>, <a class="co" href="https://www.paradigmai.com/" target="_blank" rel="noopener">Paradigm</a>, <a class="co" href="https://www.sunday.ai/" target="_blank" rel="noopener">Sunday Robotics</a>, and <a class="co" href="https://www.orchard.ai/" target="_blank" rel="noopener">Orchard Robotics</a>.</p>
-<p class="inl"><a href="/">Home</a>. Elsewhere: <a href="https://x.com/saradu">X</a>, <a href="https://www.linkedin.com/in/saradu">LinkedIn</a>, <a href="https://saradu.substack.com">Substack</a>.</p>
+<p class="inl"><a href="/">Home</a>, <a href="/#mx">Random</a>. Elsewhere: <a href="https://x.com/saradu">X</a>, <a href="https://www.linkedin.com/in/saradu">LinkedIn</a>, <a href="https://saradu.substack.com">Substack</a>.</p>
 </section>
 </div>
 </body>
