@@ -40,7 +40,7 @@ const CHANNELS = [
         slug: "dishes",
         title: "dishes",
         updated: "2026-06-13",
-        // pinned: "I mostly keep track of favorite dishes over favorite restaurants.",
+        pinnedDraft: "I mostly keep track of favorite dishes over favorite restaurants.",
         blocks: [
             { type: "image", src: "media/things/turkish-pancakes-aziza.webp", alt: "turkish pancakes at aziza (sf)", subtitle: "turkish pancakes at aziza (sf)", noModal: true, added: "2026-06-06" },
             { type: "image", src: "media/things/crudite-bear.webp", alt: "crudite from bear (napa)", subtitle: "crudite from bear (napa)", noModal: true, added: "2026-06-13" },
@@ -52,7 +52,7 @@ const CHANNELS = [
             { type: "text", content: "octopus pizzaiolo and spicy rig at Carbone", noModal: true, added: "2023-01-11" },
             { type: "text", content: "duck carnitas from Damian (LA)", noModal: true, added: "2024-04-02" },
             { type: "text", content: "cold niku udon at Yume (cambridge)", noModal: true, added: "2019-10-23" },
-            { type: "image", src: "media/things/ruleofthirds.avif", alt: "souffle pancakes from Rule of Thirds (brooklyn)",  subtitle: "souffle pancakes from Rule of Thirds (brooklyn)", noModal: true, added: "2021-02-14" },
+            { type: "image", src: "media/things/ruleofthirds.avif", alt: "souffle pancakes from Rule of Thirds (brooklyn)", subtitle: "souffle pancakes from Rule of Thirds (brooklyn)", noModal: true, added: "2021-02-14" },
             { type: "image", src: "media/things/lilia.webp", alt: "agnolotti filled w sheep's milk cheese & covered in honey from lilia (brooklyn)", subtitle: "agnolotti filled w sheep's milk cheese & covered in honey from lilia (brooklyn)", noModal: true, added: "2021-02-14" },
             { type: "text", content: "affogato from Caffe Panna (nyc)", noModal: true, added: "2025-11-30" },
             { type: "text", content: "crab noodles at 人和馆 (shanghai)", noModal: true, added: "2024-12-30" },
@@ -70,9 +70,11 @@ const CHANNELS = [
     {
         slug: "art",
         title: "art",
-        updated: "2026-04-24",
+        updated: "2026-12-19",
         detailView: true,
         blocks: [
+            { type: "image", src: "media/things/yves-klein-blue.png", alt: "A solid field of International Klein Blue", subtitle: "International Klein Blue (IKB), Yves Klein", added: "2026-12-19" },
+            { type: "text", content: "Open Field", description: "James Turrell", added: "2026-12-19" },
             { type: "image", src: "media/things/hiroshi-surface-of-revolution-2006.png", alt: "Hiroshi Sugimoto", subtitle: "Surface of Revolution with Constant Negative Curvature, 2006 by Hiroshi Sugimoto", added: "2026-04-25" },
             { type: "image", src: "media/things/hiroshi-hypersphere-2012.png", alt: "Hiroshi Sugimoto", subtitle: "Constant Curvature Surface Revolution, 2012 by Hiroshi Sugimoto", added: "2026-04-25" },
             { type: "image", src: "media/things/hiroshi-silivli-1991.png", alt: "Hiroshi Sugimoto", subtitle: "Marmara Sea, Silivli, 1991 by Hiroshi Sugimoto", added: "2026-04-25" },
@@ -109,50 +111,77 @@ const CHANNELS = [
             { type: "text", content: "atopy (ατοπία)", description: "The ineffability of things or emotions that are seldom experienced, that are outstanding and that are original in the strict sense. A certain quality of experience that can be observed within oneself or within others, differing from the ideal quality that is conceptualized, not experienced.", added: "2026-02-05" },
         ]
     },
-    // {
-    //     slug: "places",
-    //     title: "places",
-    //     updated: "2026-04-24",
-    //     blocks: [
-    //         { type: "image", src: "media/things/janeiro-hotel.jpg", alt: "Janeiro Hotel, Leblon, Rio de Janeiro" },
-    //     ]
-    // },
-    // {
-    //     slug: "books",
-    //     title: "books",
-    //     updated: "2025-04-24",
-    //     blocks: []
-    // },
-    // {
-    //     slug: "fish",
-    //     title: "fish",
-    //     updated: "2025-04-24",
-    //     blocks: [
-    //         { type: "text", content: "nodoguro" },
-    //     ]
-    // },
+    {
+        slug: "literature",
+        title: "literature",
+        updated: "2026-12-19",
+        blocks: [
+            { type: "text", content: "The Little Prince", description: "Antoine de Saint-Exupéry — \"All grown-ups were once children... but only few of them remember it.\"", added: "2026-12-19" },
+            { type: "text", content: "Haruki Murakami", description: "literally everything, but Norwegian Wood and What I Talk About When I Talk About Running in particular", added: "2026-12-19" },
+            { type: "text", content: "Ernest Hemingway", description: "especially The Old Man and the Sea and The Sun Also Rises", added: "2026-12-19" },
+            { type: "text", content: "Just Kids", description: "Patti Smith", added: "2026-12-19" },
+            { type: "text", content: "The Catcher in the Rye", description: "J.D. Salinger — \"I like it when somebody gets excited about something. It's nice.\"", added: "2026-12-19" },
+            { type: "text", content: "Gone with the Wind", description: "Margaret Mitchell", added: "2026-12-19" },
+            { type: "text", content: "Softwar", description: "on Larry Ellison", added: "2026-12-19" },
+            { type: "text", content: "The Unbearable Lightness of Being", description: "Milan Kundera", added: "2026-12-19" },
+            { type: "text", content: "The Maverick", description: "George Weidenfeld and the Golden Age of Publishing", added: "2026-12-19" },
+        ]
+    },
+    {
+        slug: "travel",
+        title: "travel guides",
+        updated: "2026-12-19",
+        intro: "What a perfect day looks like for me in each city. Not meant to be comprehensive.",
+        blocks: [
+            { type: "text", content: "San Francisco", description: "", mapLocked: true, added: "2026-12-19" },
+            { type: "text", content: "Miami", description: "", mapLocked: true, added: "2026-12-19" },
+            { type: "text", content: "London", description: "", mapLocked: true, added: "2026-12-19" },
+            { type: "text", content: "Berkeley", description: "", mapLocked: true, added: "2026-12-19" },
+            { type: "text", content: "Shanghai", description: "", mapLocked: true, added: "2026-12-19" },
+            { type: "text", content: "São Paulo", description: "", mapLocked: true, added: "2026-12-19" },
+            { type: "text", content: "Mexico City", description: "", mapLocked: true, added: "2026-12-19" },
+            { type: "text", content: "Tokyo", description: "", mapLocked: true, added: "2026-12-19" },
+            { type: "text", content: "Kyoto", description: "", mapLocked: true, added: "2026-12-19" },
+            { type: "text", content: "Los Angeles", description: "· Ysabel is the type of place with bad reviews where you still go to because it’s just a good vibe. It’s like Restoration Hardware but with slightly better food. Dinner or drinks\n· Maxfield for shopping\n· Architecture Books\n· Great White in Larchmont & in Venice\n· Rustic Canyon\n· Kappo Miyabi\n· Bestia\n· Damian\n· Tartine Sycamore\n· Messob Ethiopian", mapLocked: true, added: "2026-12-19" },
+            { type: "text", content: "NYC", description: "", mapLocked: true, added: "2026-12-19" },
+        ]
+    },
+    {
+        slug: "movies",
+        title: "films",
+        updated: "2026-12-19",
+        blocks: [
+            { type: "text", content: "Argo", added: "2026-12-19" },
+            { type: "text", content: "Moonlight", added: "2026-12-19" },
+            { type: "text", content: "Lost in Translation", added: "2026-12-19" },
+            { type: "text", content: "In the Mood for Love", added: "2026-12-19" },
+            { type: "text", content: "La Grande Bellezza", added: "2026-12-19" },
+            { type: "text", content: "Parthenope", description: "Paolo Sorrentino", added: "2026-12-19" },
+        ]
+    },
+    {
+        slug: "ideas",
+        title: "ideas",
+        updated: "2026-12-19",
+        hidden: true,
+        blocks: [
+        ]
+    },
     {
         slug: "beliefs",
         title: "beliefs",
-        updated: "2025-04-24",
+        updated: "2026-12-19",
         blocks: [
+            { type: "text", content: "revealed preferences > stated", added: "2026-12-19" },
+            { type: "text", content: "imagine a jar containing eight billion marbles, each representing a human life, including your own.\n\nyou’re given one opportunity to put your marble back, shake the jar & draw another at random. whatever life you draw, you must live.\nwould you?\n\nif the answer is no, perhaps you have far more to be grateful for than you realize", added: "2026-12-19" },
+            { type: "text", content: "karma", added: "2026-12-19" },
             { type: "text", content: "happiness is the delta between expectations and reality", added: "2026-05-07" },
             { type: "text", content: "incentives are human physics", added: "2026-04-22" },
             { type: "text", content: "talk is cheap", added: "2026-04-03" },
             { type: "text", content: "Award-winning painter, Georgia O'Keefe, suggests optimizing for your interests rather than your happiness: \"I do not like the idea of happiness — it is too momentary. I would say that I was always busy and interested in something — interest has more meaning to me than the idea of happiness.\"", added: "2026-03-28" },
-            { type: "text", content: "The point is, not to resist the flow. You go up when you're supposed to go up and down when you're supposed to go down. When you're supposed to go up, find the highest tower and climb to the top. When you're supposed to go down, find the deepest well and go down to the bottom. When there's no flow, stay still.", added: "2026-03-15" }
+            { type: "text", content: "The point is, not to resist the flow. You go up when you're supposed to go up and down when you're supposed to go down. When you're supposed to go up, find the highest tower and climb to the top. When you're supposed to go down, find the deepest well and go down to the bottom. When there's no flow, stay still.", added: "2026-03-15" },
         ]
     },
-    // {
-    //     slug: "buildings",
-    //     title: "buildings",
-    //     updated: "2025-04-24",
-    //     blocks: [
-    //         { type: "text", content: "temples" },
-    //         { type: "text", content: "churches" },
-    //         { type: "text", content: "lina bo bardi" },
-    //     ]
-    // },
     {
         slug: "products",
         title: "products",
@@ -212,7 +241,7 @@ const CHANNELS = [
         title: "thoughts on language",
         updated: "2026-04-24",
         blocks: [
-            { type: "text", content: "\“All language is a set of symbols whose use among its speakers assumes a shared past. How, then, can I translate into words the limitless Aleph, which my floundering mind can scarcely encompass?\” — Jorge Luis Borges, El Aleph", added: "2026-04-22" },
+            { type: "text", content: "“All language is a set of symbols whose use among its speakers assumes a shared past. How, then, can I translate into words the limitless Aleph, which my floundering mind can scarcely encompass?” — Jorge Luis Borges, El Aleph", added: "2026-04-22" },
             { type: "text", content: "We often think of language as a means to an end, but rarely take the time to consider whether language itself is influencing our thoughts.  Words and ideas matter. They shape how we see the world, the stories we tell, and how we relate to one another.  There are so many worlds that we do not have language for.  Interrogate the meaning of words like apartheid, genocide, or ethnic cleansing before you use them.  New conditions demand a new way of thinking. New thinking demands new forms of expression. Expand the lexicon. Force your brain to think in new ways.", added: "2026-04-01" },
             { type: "image", src: "media/things/words-1.png", added: "2026-04-01" },
             { type: "text", content: "Think of language as a mirror that reflects the structure of reality. The mirror can show the image (the structure), but it cannot describe itself as a mirror without reflecting the image of itself again.", added: "2026-04-01" },
@@ -221,20 +250,58 @@ const CHANNELS = [
             { type: "text", content: "A more technical way of saying this is that our (non-verbal) thoughts seem to behave as vectors; when a cluster of neurons fire together, that pattern is like an address pointing toward a point in a high dimensional space. But when we convert our thoughts to words, we convert that vector into a scalar. I’m not sure if this is true, but here is a paper laying out the argument for why it might be.", added: "2026-04-01" },
         ]
     },
-    // {
-    //     slug: "uncategorizable",
-    //     title: "uncategorizable",
-    //     updated: "2025-04-24",
-    //     blocks: [
-    //         { type: "text", content: "massages" },
-    //         { type: "text", content: "ppl watching" },
-    //         { type: "text", content: "amateur surfing" },
-    //         { type: "text", content: "driving range but not the course" },
-    //         { type: "text", content: "driving in LA" },
-    //         { type: "text", content: "fever dreams" },
-    //         { type: "text", content: "nostalgia" },
-    //     ]
-    // },
+    {
+        slug: "places",
+        title: "places",
+        updated: "2026-04-24",
+        hidden: true,
+        blocks: [
+            { type: "image", src: "media/things/janeiro-hotel.jpg", alt: "Janeiro Hotel, Leblon, Rio de Janeiro" },
+        ]
+    },
+    {
+        slug: "books",
+        title: "books",
+        updated: "2025-04-24",
+        hidden: true,
+        blocks: [
+        ]
+    },
+    {
+        slug: "fish",
+        title: "fish",
+        updated: "2025-04-24",
+        hidden: true,
+        blocks: [
+            { type: "text", content: "nodoguro" },
+        ]
+    },
+    {
+        slug: "buildings",
+        title: "buildings",
+        updated: "2025-04-24",
+        hidden: true,
+        blocks: [
+            { type: "text", content: "temples" },
+            { type: "text", content: "churches" },
+            { type: "text", content: "lina bo bardi" },
+        ]
+    },
+    {
+        slug: "uncategorizable",
+        title: "uncategorizable",
+        updated: "2025-04-24",
+        hidden: true,
+        blocks: [
+            { type: "text", content: "massages" },
+            { type: "text", content: "ppl watching" },
+            { type: "text", content: "amateur surfing" },
+            { type: "text", content: "driving range but not the course" },
+            { type: "text", content: "driving in LA" },
+            { type: "text", content: "fever dreams" },
+            { type: "text", content: "nostalgia" },
+        ]
+    },
 ];
 
 // Sub-channels — accessible from within a parent channel block

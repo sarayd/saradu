@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Variant F · Sara Du</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_base.css"><style>.blue{color:var(--blue);text-decoration:none}.u{text-decoration:underline;text-underline-offset:3px}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:20px 28px;font-family:var(--serif);font-size:13px;background:#fff;z-index:2;border-bottom:1px solid var(--rule)}
+header nav{display:flex;gap:18px}header a{text-decoration:none}header nav a{text-decoration:underline;text-decoration-color:#c8c8c8;text-underline-offset:2px}
+main{max-width:520px;margin:0 auto;padding:34vh 24px 30vh;scroll-margin-top:80px}
+.step{font-size:22px;font-weight:300;line-height:1.35;color:#000;margin-bottom:1.1em;opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s,color .5s}
+.step.on{opacity:1;transform:none}.step.past{color:#b5b5b5}
+.step[hidden]{display:none}
+#next{all:unset;cursor:pointer;font-family:var(--serif);font-size:13px;color:var(--mute);margin-top:12px}
+#next:hover{color:var(--blue)}#next[hidden]{display:none}
+.end{font-family:var(--serif);font-size:13px;display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:40px;padding-top:16px;border-top:1px solid var(--rule)}
+.end a{text-decoration:underline;text-decoration-color:#c8c8c8;text-underline-offset:2px}
+.end[hidden]{display:none}
+.counter{position:fixed;left:28px;bottom:20px;font-family:var(--serif);font-size:12px;color:var(--mute)}
+@media(max-width:640px){main{padding-top:22vh}.step{font-size:19px}}
+</style></head><body><header><a href="#">Sara Du</a><nav><a href="#">Things</a><a href="#">Investing</a></nav></header>
+<main><p class="step on">These days I am completely focused on building <a href="#" class="blue">Ando</a>, a platform designed to protect and scale human attention.</p><p class="step" hidden>The internet gave us more information than we were biologically equipped to process. Agents are now compounding that problem by orders of magnitude.</p><p class="step" hidden>I often wonder how much of the decline of religion, contemplation, and other forms of intellectual and spiritual life can be attributed to the erosion of our capacity for sustained attention.</p><p class="step" hidden>I believe the great promise of AI is to expand what we can accomplish with our finite attention, while preserving our minds in the process. At Ando, we see this as both a technological challenge and a moral obligation.</p><p class="step" hidden>In the spirit of practicing what I preach, I am fairly singular in how I allocate my attention these days. If you use Ando, want to build with us, work with us, or have something interesting to share about Ando, I would <a href="#" class="blue u">love to hear from you</a>. Otherwise, I am not particularly available.</p><p class="step" hidden>I was born &amp; raised in Atlanta, Georgia, and was lucky to find my way to software at 15. At the time, I thought I was late to programming, but it turns out you’re never too late to anything you become sufficiently obsessed with.</p><p class="step" hidden>I went to Harvard, left to become a Thiel Fellow, and spent the next five years building Alloy Automation before starting Ando. Along the way, I’ve called LA, NYC, and now San Francisco home.</p><button id="next">Continue ↓</button>
+<div class="end" hidden><span style="color:var(--mute);flex-basis:100%">Things I'm into</span><a href="#">literature</a><a href="#">art</a><a href="#">words</a><a href="#">beliefs</a><a href="#">thoughts on language</a><a href="#">dishes</a><a href="#">life in sf</a><span style="flex-basis:100%;height:8px"></span><a href="#">X</a><a href="#">LinkedIn</a><a href="#">Substack</a></div></main>
+<div class="counter"><span id="n">1</span> / 7</div><script>
+const steps=[...document.querySelectorAll('.step')],btn=document.getElementById('next');let i=0;
+function go(){if(i>=steps.length-1)return;steps[i].classList.add('past');i++;const s=steps[i];s.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add('on')));document.getElementById('n').textContent=i+1;s.scrollIntoView({behavior:'smooth',block:'center'});if(i===steps.length-1){btn.hidden=true;document.querySelector('.end').hidden=false;}}
+btn.addEventListener('click',go);document.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key===' '){e.preventDefault();go();}});
+</script><nav class="vnav"><a href="a.html">A</a><a href="b.html">B</a><a href="c.html">C</a><a href="d.html">D</a><a href="e.html">E</a><a href="f.html" class="on">F</a><a href="g.html">G</a><a href="h.html">H</a><a href="i.html">I</a></nav></body></html>

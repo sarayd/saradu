@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Variant A · Sara Du</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_base.css">
+<style>
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:18px 24px;font-size:13px}
+header .name{color:var(--mute);text-decoration:none}
+header nav{display:flex;gap:18px}header nav a{text-decoration:none}header nav a:hover{color:var(--blue)}
+main{min-height:100vh;display:grid;place-items:center;padding:96px 24px}
+.card{width:100%;max-width:330px}
+.card p{margin-bottom:.9em}
+.card .t{color:var(--ink);text-decoration:underline;text-decoration-color:#c8c8c8;text-underline-offset:3px;cursor:pointer}
+.card .t:hover,.card details[open] .t{color:var(--blue);text-decoration-color:currentColor}
+button.t{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:#c8c8c8;text-underline-offset:3px}
+button.t[aria-expanded=true],button.t:hover{color:var(--blue);text-decoration-color:currentColor}
+.disc{margin:-.3em 0 .9em;padding-left:10px;border-left:1px solid var(--rule);color:var(--mute)}
+.icons{display:flex;gap:14px;margin-top:4px;font-size:12px;color:var(--mute)}
+.icons a{text-decoration:none}.icons a:hover{color:var(--ink)}
+.more{margin-top:28px;font-size:12px;color:var(--mute)}
+.more summary{display:inline-flex;gap:6px;align-items:center}
+.more summary::after{content:'+';transition:transform .2s}.more[open] summary::after{transform:rotate(45deg)}
+.more ul{list-style:none;margin-top:10px;border-top:1px solid var(--rule)}
+.more li a{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.more li a span{color:var(--mute)}
+.more li a:hover{color:var(--blue)}
+</style></head><body>
+<header><a class="name" href="#">saradu</a><nav><a href="#">Things</a><a href="#">Investing</a><a href="#">Email</a></nav></header>
+<main><div class="card">
+<p>Hi, I'm Sara. I'm building <button class="t" aria-controls="d-ando" aria-expanded="false">Ando</button>. Previously I cofounded <button class="t" aria-controls="d-alloy" aria-expanded="false">Alloy</button>.</p>
+<div class="disc" id="d-ando" hidden>A messaging platform for teams that use a lot of agents. Like Slack, for agent-pilled teams.</div>
+<div class="disc" id="d-alloy" hidden>An iPaaS used by Amazon, Best Buy and Typeform. $27M from a16z, Bain Capital Ventures, Shopify and YC.</div>
+<p>Harvard, then Thiel Fellow. Grew up in Atlanta, now in SF.</p>
+<p>I love the color <span class="t" style="color:var(--blue);text-decoration-color:var(--blue)">#002FA7</span>, Hemingway and Murakami.</p>
+<div class="icons"><a href="#">X</a><a href="#">LinkedIn</a><a href="#">Substack</a></div>
+<details class="more"><summary>Things I'm into</summary><ul>
+<li><a href="#">literature <span>2</span></a></li><li><a href="#">art <span>13</span></a></li><li><a href="#">words <span>14</span></a></li><li><a href="#">beliefs <span>5</span></a></li><li><a href="#">dishes <span>23</span></a></li><li><a href="#">life in sf <span>29</span></a></li>
+</ul></details>
+</div></main>
+<nav class="vnav"><a href="a.html" class="on">A</a><a href="b.html">B</a><a href="c.html">C</a><a href="d.html">D</a><a href="e.html">E</a><a href="f.html">F</a><a href="g.html">G</a><a href="h.html">H</a><a href="i.html">I</a></nav>
+<script>
+document.querySelectorAll('button.t').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById(b.getAttribute('aria-controls'));const o=d.hidden;d.hidden=!o;b.setAttribute('aria-expanded',o);}));
+</script>
+</body></html>

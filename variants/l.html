@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Variant L · Sara Du</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400&family=JetBrains+Mono:wght@300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_base.css"><style>body{font-family:'Inter Tight';overflow-x:hidden}
+.field{position:relative;height:100vh;border-bottom:1px solid var(--rule)}
+.field::before,.field::after{content:"";position:absolute;background:var(--rule)}
+.field::before{left:50%;top:0;bottom:0;width:1px}.field::after{top:50%;left:0;right:0;height:1px}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:380px;background:#fff;padding:22px 24px;z-index:2;font-size:20px;font-weight:300;line-height:1.28;border:1px solid var(--rule)}
+.core a{color:var(--blue);text-decoration:none}
+.core .ln{display:flex;gap:14px;margin-top:16px;font:14px var(--serif)}.core .ln a{color:var(--ink);text-decoration:underline;text-decoration-color:#ccc;text-underline-offset:3px}
+.w{position:absolute;font:15px var(--serif);text-decoration:none;white-space:nowrap;transform:translate(-50%,-50%);background:#fff;padding:2px 6px}
+.w sup{font:10px 'JetBrains Mono';color:var(--mute);margin-left:3px}
+.w:hover{color:var(--blue)}
+.me{position:absolute;left:24px;top:20px;font-size:15px;font-family:var(--serif)}
+.essay{max-width:620px;margin:0 auto;padding:16vh 24px}
+.essay p{font-size:20px;font-weight:300;line-height:1.38;margin-bottom:1.2em}
+@media(max-width:800px){.field{height:auto;padding:80px 0}.core{position:relative;left:auto;top:auto;transform:none;margin:0 auto;width:auto;margin:0 16px}.w{position:static;transform:none;display:inline-block;margin:6px}.field::before,.field::after{display:none}}
+.w,.core{transition:opacity .35s}
+.field.open .w:not(.on),.field.open .core{opacity:.12}
+.w.on{color:var(--blue);z-index:4}
+.peek{position:absolute;z-index:5;width:132px;pointer-events:none;border:1px solid var(--rule);background:#fff;padding:6px;opacity:0;transition:opacity .2s}
+.peek img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.peek p{font:11px var(--serif);color:var(--mute);margin-top:5px;line-height:1.3}
+.peek.txt{width:180px;font:14px var(--serif);padding:10px}
+.sheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-48%);width:min(1000px,82vw);max-height:76vh;overflow:auto;background:#fff;border:1px solid var(--rule);z-index:6;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.field.open .sheet{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:#fff;z-index:1}
+.sh b{font-weight:300;font-size:22px}.sh span{font:13px 'JetBrains Mono';color:var(--mute)}.sh button{font:14px var(--serif);background:none;border:0;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:#ccc;text-underline-offset:3px}
+.blocks{display:grid;grid-template-columns:repeat(4,1fr)}
+.blk{aspect-ratio:1;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;position:relative}
+.blk:nth-child(4n){border-right:0}
+.blk img,.blk video{width:100%;height:100%;object-fit:contain}
+.blk .t{font:17px var(--serif);text-align:center}.blk .d{font:12px var(--serif);color:var(--mute);margin-top:8px;text-align:center;line-height:1.35;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.blk .cap{position:absolute;left:10px;right:10px;bottom:8px;font:11px var(--serif);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff}
+.blk.img{padding:14px 14px 28px}
+.empty{padding:60px 18px;text-align:center;font:15px var(--serif);color:var(--mute)}
+.things{border-top:1px solid var(--rule)}
+.things h2{font:12px 'JetBrains Mono';font-weight:300;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;padding:18px 24px;border-bottom:1px solid var(--rule)}
+.chs{display:grid;grid-template-columns:repeat(4,1fr)}
+.ch{aspect-ratio:1.25;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;gap:6px}
+.ch:nth-child(4n){border-right:0}.ch b{font-weight:300;font-size:22px}.ch span{font:13px var(--serif);color:var(--mute)}.ch:hover b{color:var(--blue)}
+</style></head><body><section class="field"><div class="me">Sara Du</div><a class="w" href="#" data-slug="ando" style="left:8%;top:14%">Ando<sup>Now</sup></a><a class="w" href="#" data-slug="" style="left:70%;top:10%">Alloy<sup>2019</sup></a><a class="w" href="#" data-slug="" style="left:84%;top:30%">*Asterisk<sup>Ongoing</sup></a><a class="w" href="#" data-slug="literature" style="left:12%;top:40%">Literature<sup>2026</sup></a><a class="w" href="#" data-slug="movies" style="left:30%;top:70%">Movies<sup>Soon</sup></a><a class="w" href="#" data-slug="ideas" style="left:60%;top:82%">Ideas<sup>Soon</sup></a><a class="w" href="#" data-slug="art" style="left:88%;top:62%">Art<sup>2026</sup></a><a class="w" href="#" data-slug="words" style="left:6%;top:78%">Words<sup>2026</sup></a><a class="w" href="#" data-slug="beliefs" style="left:44%;top:22%">Beliefs<sup>2026</sup></a><a class="w" href="#" data-slug="linguistics" style="left:78%;top:88%">Language<sup>2026</sup></a><a class="w" href="#" data-slug="dishes" style="left:22%;top:90%">Dishes<sup>Ongoing</sup></a><a class="w" href="#" data-slug="scents" style="left:92%;top:46%">Scents<sup>Ongoing</sup></a><a class="w" href="#" data-slug="life-in-sf" style="left:52%;top:64%">Life in SF<sup>Ongoing</sup></a><div class="peek" id="peek"></div><div class="sheet" id="sheet"></div><div class="core">Sara Du, b. Atlanta, is a founder and designer-at-heart based in San Francisco. She is building <a href="#">Ando</a>, a platform designed to protect and scale human attention, and previously cofounded <a href="#">Alloy</a>.<div class="ln"><a href="#">X</a><a href="#">LinkedIn</a><a href="#">Substack</a></div></div></section><section class="essay"><p>These days I am completely focused on building Ando, a platform designed to protect and scale human attention.</p><p>The internet gave us more information than we were biologically equipped to process. Agents are now compounding that problem by orders of magnitude.</p><p>I often wonder how much of the decline of religion, contemplation, and other forms of intellectual and spiritual life can be attributed to the erosion of our capacity for sustained attention.</p><p>I believe the great promise of AI is to expand what we can accomplish with our finite attention, while preserving our minds in the process. At Ando, we see this as both a technological challenge and a moral obligation.</p><p>In the spirit of practicing what I preach, I am fairly singular in how I allocate my attention these days. If you use Ando, want to build with us, work with us, or have something interesting to share about Ando, I would love to hear from you. Otherwise, I am not particularly available.</p><p>I was born &amp; raised in Atlanta, Georgia, and was lucky to find my way to software at 15. At the time, I thought I was late to programming, but it turns out you're never too late to anything you become sufficiently obsessed with.</p><p>I went to Harvard, left to become a Thiel Fellow, and spent the next five years building Alloy Automation before starting Ando. Along the way, I've called LA, NYC, and now San Francisco home.</p></section><section class="things"><h2>Things</h2><div class="chs" id="chs"></div></section>
+<script>
+let CH=[];
+fetch('../things.js').then(r=>r.text()).then(t=>{CH=new Function(t.split('const SUBCHANNELS')[0]+';return CHANNELS')();init()});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const find=s=>CH.find(c=>c.slug===s);
+function ago(d){if(!d)return'';const m=Math.round((Date.now()-new Date(d))/2.6e9);return m<1?'this month':m<12?m+' mo ago':Math.round(m/12)+' yr ago'}
+function blk(b){if(b.type==='image')return '<div class="blk img"><img loading="lazy" src="../'+esc(b.src)+'" alt="'+esc(b.alt)+'"><div class="cap">'+esc(b.caption||b.subtitle||'')+'</div></div>';
+ if(b.type==='video')return '<div class="blk img"><video muted autoplay loop playsinline src="../'+esc(b.src)+'"></video></div>';
+ return '<div class="blk"><div class="t">'+esc(b.content)+'</div>'+(b.description?'<div class="d">'+esc(b.description)+'</div>':'')+'</div>'}
+const field=document.querySelector('.field'),sheet=document.getElementById('sheet'),peek=document.getElementById('peek');
+function open(slug,el){peek.style.opacity=0;const c=find(slug);document.querySelectorAll('.w').forEach(w=>w.classList.toggle('on',w===el));
+ sheet.innerHTML='<div class="sh"><b>'+esc(el.firstChild.textContent)+'</b><span>'+(c?c.blocks.length+' blocks · updated '+ago(c.updated):'')+'</span><button id="x">Close</button></div>'+(c&&c.blocks.length?'<div class="blocks">'+c.blocks.map(blk).join('')+'</div>':'<div class="empty">Coming soon.</div>');
+ field.classList.add('open');document.getElementById('x').onclick=close}
+function close(){field.classList.remove('open');document.querySelectorAll('.w.on').forEach(w=>w.classList.remove('on'))}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+function init(){
+ document.querySelectorAll('.w').forEach(w=>{const s=w.dataset.slug;if(!s)return;
+  w.addEventListener('click',e=>{e.preventDefault();open(s,w)});
+  w.addEventListener('mouseenter',()=>{if(field.classList.contains('open'))return;const c=find(s);if(!c||!c.blocks.length)return;const im=c.blocks.find(b=>b.type==='image');
+   if(im){peek.className='peek';peek.innerHTML='<img src="../'+esc(im.src)+'"><p>'+c.blocks.length+' blocks</p>'}else{peek.className='peek txt';peek.innerHTML=esc(c.blocks[0].content)+'<p>'+c.blocks.length+' blocks</p>'}
+   const r=w.getBoundingClientRect(),f=field.getBoundingClientRect();peek.style.left=(r.left-f.left)+'px';peek.style.top=(r.bottom-f.top+8)+'px';peek.style.opacity=1});
+  w.addEventListener('mouseleave',()=>peek.style.opacity=0)});
+ document.getElementById('chs').innerHTML=CH.filter(c=>!c.hidden).map(c=>'<a class="ch" href="#" data-s="'+esc(c.slug)+'"><b>'+esc(c.title)+'</b><span>'+c.blocks.length+' blocks · '+ago(c.updated)+'</span></a>').join('');
+ document.querySelectorAll('.ch').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const w=document.querySelector('.w[data-slug="'+a.dataset.s+'"]');window.scrollTo({top:0,behavior:'smooth'});if(w)open(a.dataset.s,w)}));
+}
+</script><nav class="vnav"><a href="a.html">A</a><a href="b.html">B</a><a href="c.html">C</a><a href="d.html">D</a><a href="e.html">E</a><a href="f.html">F</a><a href="g.html">G</a><a href="h.html">H</a><a href="i.html">I</a><a href="j.html">J</a><a href="k.html">K</a><a href="l.html" class="on">L</a></nav></body></html>

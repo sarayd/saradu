@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Edit things</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'ABCMarist';src:url('/fonts/ABCMarist-Book.woff') format('woff');font-weight:400;font-display:swap}
+:root{--sans:'Inter Tight','Helvetica Neue',Arial,sans-serif;--serif:'ABCMarist',Georgia,serif;--ink:#111;--mute:#9a9a9a;--rule:#ebebeb;--blue:#002FA7}
+*{box-sizing:border-box}
+body{margin:0;font:13px/1.45 var(--serif);color:var(--ink);background:#fff}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:1px solid var(--rule);padding:4px 10px;cursor:pointer;border-radius:0}
+button:hover{border-color:#bbb}
+button.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.pri:disabled{background:#bbb;border-color:#bbb;cursor:default}
+button.x{border:0;padding:2px 6px;color:var(--mute)}
+button.x:hover{color:var(--ink)}
+input,textarea,select{width:100%;border:1px solid var(--rule);padding:6px 8px;background:#fff;border-radius:0}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#999}
+textarea{resize:vertical;min-height:34px;line-height:1.45}
+label{display:block;color:var(--mute);font-size:11px;margin:8px 0 3px}
+a{color:inherit}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--rule);background:#fff}
+header .nm{text-decoration:none}
+header .sp{flex:1}
+header .st{color:var(--mute)}
+header .st.err{color:#b00020}
+.wrap{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 49px)}
+nav.chs{border-right:1px solid var(--rule);padding:14px 0;overflow:auto;max-height:calc(100vh - 49px);position:sticky;top:49px}
+nav.chs h4{font-weight:400;color:var(--mute);font-size:11px;margin:14px 20px 4px}
+nav.chs a{display:flex;justify-content:space-between;padding:4px 20px;text-decoration:none;cursor:pointer}
+nav.chs a:hover{background:#fafafa}
+nav.chs a.on{background:#f3f3f3}
+nav.chs a .n{color:var(--mute)}
+nav.chs a.hid{color:var(--mute)}
+nav.chs .add{margin:12px 20px}
+main{padding:20px 28px 80px;max-width:920px}
+.chf{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.chf .full{grid-column:1/-1}
+.chf .row{display:flex;gap:16px;align-items:center;margin-top:10px;color:var(--mute)}
+.chf .row input{width:auto}
+.tools{display:flex;gap:8px;align-items:center;margin:16px 0 10px}
+.tools .sp{flex:1}
+.blk{display:grid;grid-template-columns:96px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.blk.new{background:linear-gradient(90deg,#f6f8ff,transparent 60%)}
+.blk .pv{width:96px;height:96px;border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fafafa;font-size:11px;color:var(--mute);text-align:center;padding:6px}
+.blk .pv img,.blk .pv video{width:100%;height:100%;object-fit:cover}
+.blk .fs{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.blk .fs .full{grid-column:1/-1}
+.blk .fs label:first-child{margin-top:0}
+.blk .ops{display:flex;flex-direction:column;gap:2px;align-items:flex-end}
+.blk .more{grid-column:1/-1;color:var(--mute);font-size:11px}
+.blk .more summary{cursor:pointer}
+.empty{color:var(--mute);padding:30px 0}
+.login{max-width:460px;margin:12vh auto;padding:0 20px}
+.login h1{font-weight:400;font-size:18px;margin:0 0 12px}
+.login p{color:#555}
+.login ol{color:#555;padding-left:18px}
+.login button{margin-top:14px}
+.drop{border:1px dashed #ccc;padding:18px;text-align:center;color:var(--mute);margin:10px 0}
+.drop.on{border-color:var(--blue);color:var(--blue)}
+@media (max-width:760px){.wrap{grid-template-columns:1fr}nav.chs{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--rule)}.blk{grid-template-columns:64px 1fr}.blk .pv{width:64px;height:64px}.blk .ops{grid-column:1/-1;flex-direction:row;justify-content:flex-end}.blk .fs,.chf{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="/admin/things-io.js"></script>
+<script>
+const REPO = 'sarayd/saradu';
+const PATH = 'things.js';
+const LS = { token: 'things-edit-token', branch: 'things-edit-branch' };
+const S = { token: localStorage.getItem(LS.token) || '', branch: localStorage.getItem(LS.branch) || 'main',
+  text: '', sha: '', channels: [], subs: [], cur: null, dirty: false, uploads: [], status: '' };
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const app = document.getElementById('app');
+
+// ---------- tiny DOM helper ----------
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const k in props || {}) {
+    const v = props[k];
+    if (v === undefined || v === null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'class') el.className = v;
+    else if (k === 'value') el.value = v;
+    else if (k === 'checked') el.checked = !!v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  kids.flat(Infinity).forEach(c => { if (c !== null && c !== undefined && c !== false) el.append(c.nodeType ? c : String(c)); });
+  return el;
+}
+
+// ---------- GitHub ----------
+async function gh(path, opts = {}) {
+  const r = await fetch('https://api.github.com/repos/' + REPO + path, {
+    ...opts, headers: { Authorization: 'Bearer ' + S.token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) }
+  });
+  if (!r.ok) { let m = r.status + ''; try { m += ' ' + (await r.json()).message; } catch (e) {} throw new Error(m); }
+  return r.json();
+}
+const b64ToText = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, '')), c => c.charCodeAt(0)));
+const textToB64 = t => bytesToB64(new TextEncoder().encode(t));
+function bytesToB64(bytes) { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); }
+
+async function load() {
+  setStatus('Loading…');
+  const f = await gh('/contents/' + PATH + '?ref=' + encodeURIComponent(S.branch));
+  S.text = b64ToText(f.content); S.sha = f.sha;
+  const d = ThingsIO.parseThings(S.text);
+  S.channels = d.channels; S.subs = d.subchannels; S.uploads = []; S.dirty = false;
+  if (!S.cur || !all().includes(S.cur)) S.cur = S.channels[0];
+  setStatus('Loaded from ' + S.branch);
+  render();
+}
+
+async function save() {
+  if (!S.dirty) return;
+  setStatus('Saving…');
+  try {
+    const ref = await gh('/git/ref/heads/' + encodeURIComponent(S.branch));
+    const head = ref.object.sha;
+    const now = await gh('/contents/' + PATH + '?ref=' + head);
+    if (now.sha !== S.sha) throw new Error('things.js changed on GitHub since you loaded it. Copy anything you need, then Reload.');
+    const commit = await gh('/git/commits/' + head);
+    const tree = [];
+    for (const u of S.uploads) {
+      const blob = await gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content: u.b64, encoding: 'base64' }) });
+      tree.push({ path: u.path, mode: '100644', type: 'blob', sha: blob.sha });
+    }
+    all().forEach(c => (c.blocks || []).forEach(b => { if ((b.type === 'image' || b.type === 'video') && !b.alt && b.caption) b.alt = b.caption; }));
+    const out = ThingsIO.serializeThings(S.text, S.channels, S.subs);
+    ThingsIO.parseThings(out); // sanity check before writing
+    const tb = await gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content: textToB64(out), encoding: 'base64' }) });
+    tree.push({ path: PATH, mode: '100644', type: 'blob', sha: tb.sha });
+    const nt = await gh('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: commit.tree.sha, tree }) });
+    const names = [...new Set(S.changed || [])].join(', ');
+    const nc = await gh('/git/commits', { method: 'POST', body: JSON.stringify({ message: 'Edit things' + (names ? ': ' + names : '') + ' (via /edit)', tree: nt.sha, parents: [head] }) });
+    await gh('/git/refs/heads/' + encodeURIComponent(S.branch), { method: 'PATCH', body: JSON.stringify({ sha: nc.sha }) });
+    S.text = out; S.sha = tb.sha; S.uploads = []; S.dirty = false; S.changed = [];
+    all().forEach(c => (c.blocks || []).forEach(b => delete b._new));
+    setStatus('Saved. Live in about a minute.');
+    render();
+  } catch (e) { setStatus(e.message, true); }
+}
+
+// ---------- state ----------
+const all = () => S.channels.concat(S.subs);
+function touch(c) { S.dirty = true; if (c) { c.updated = today(); (S.changed = S.changed || []).push(c.slug); } paintHeader(); }
+function setStatus(t, err) { S.status = t; S.err = !!err; paintHeader(); }
+
+// ---------- media ----------
+const slugify = s => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'item';
+function canvasBlob(src, maxW, q) {
+  const w = src.videoWidth || src.naturalWidth, hh = src.videoHeight || src.naturalHeight;
+  const s = Math.min(1, maxW / w), c = document.createElement('canvas');
+  c.width = Math.round(w * s); c.height = Math.round(hh * s);
+  c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, 'image/webp', q));
+}
+const blobB64 = async b => bytesToB64(new Uint8Array(await b.arrayBuffer()));
+async function addMedia(file) {
+  const c = S.cur; if (!c) return;
+  const base = slugify(file.name.replace(/\.[^.]+$/, '')) + '-' + Math.random().toString(36).slice(2, 6);
+  const url = URL.createObjectURL(file);
+  let b;
+  if (file.type.startsWith('video/')) {
+    const ext = (file.name.match(/\.[^.]+$/) || ['.mp4'])[0].toLowerCase();
+    const v = document.createElement('video'); v.muted = true; v.src = url; v.preload = 'auto';
+    await new Promise((res, rej) => { v.onloadeddata = res; v.onerror = () => rej(new Error('Could not read that video')); });
+    v.currentTime = Math.min(0.5, v.duration / 2 || 0); await new Promise(r => v.onseeked = r);
+    S.uploads.push({ path: 'media/things/' + base + ext, b64: await blobB64(file) });
+    S.uploads.push({ path: 'media/things/thumbs/' + base + '.webp', b64: await blobB64(await canvasBlob(v, 480, 0.8)) });
+    b = { type: 'video', src: 'media/things/' + base + ext, alt: '', added: today() };
+  } else {
+    const img = new Image(); img.src = url; await img.decode();
+    const full = (file.type === 'image/gif' || file.size < 400000) && /\.(jpe?g|png|webp|gif|avif)$/i.test(file.name) ? null : await canvasBlob(img, 2000, 0.86);
+    const path = full ? 'media/things/' + base + '.webp' : 'media/things/' + base + (file.name.match(/\.[^.]+$/)[0].toLowerCase());
+    S.uploads.push({ path, b64: await blobB64(full || file) });
+    S.uploads.push({ path: 'media/things/thumbs/' + base + '.webp', b64: await blobB64(await canvasBlob(img, 480, 0.8)) });
+    b = { type: 'image', src: path, alt: '', added: today() };
+  }
+  Object.defineProperty(b, '_preview', { value: url, enumerable: false });
+  Object.defineProperty(b, '_new', { value: true, enumerable: false, configurable: true });
+  c.blocks.unshift(b); touch(c); render();
+}
+
+// ---------- views ----------
+function paintHeader() {
+  const hd = document.querySelector('header'); if (!hd) return;
+  hd.querySelector('.st').textContent = (S.dirty ? 'Unsaved changes. ' : '') + (S.status || '');
+  hd.querySelector('.st').className = 'st' + (S.err ? ' err' : '');
+  const sv = hd.querySelector('.save'); if (sv) sv.disabled = !S.dirty;
+}
+
+function loginView() {
+  const tok = h('input', { type: 'password', placeholder: 'github_pat_…', value: S.token, autocomplete: 'off' });
+  const br = h('input', { value: S.branch });
+  const msg = h('p', { class: 'st' });
+  app.replaceChildren(h('div', { class: 'login' },
+    h('h1', null, 'Edit things'),
+    h('p', null, 'This page saves straight to the site\u2019s GitHub repo, so it needs a GitHub token that only you have. It stays in this browser.'),
+    h('ol', null,
+      h('li', null, h('a', { href: 'https://github.com/settings/personal-access-tokens/new', target: '_blank', rel: 'noopener' }, 'Create a fine-grained token'), ' with access to only ', h('b', null, REPO), '.'),
+      h('li', null, 'Under Repository permissions, set Contents to Read and write.'),
+      h('li', null, 'Paste it here.')),
+    h('label', null, 'Token'), tok,
+    h('label', null, 'Branch'), br,
+    h('button', { class: 'pri', onclick: async () => {
+      S.token = tok.value.trim(); S.branch = br.value.trim() || 'main';
+      try { await gh(''); localStorage.setItem(LS.token, S.token); localStorage.setItem(LS.branch, S.branch); await load(); }
+      catch (e) { msg.textContent = 'That didn\u2019t work: ' + e.message; }
+    } }, 'Connect'), msg));
+}
+
+function render() {
+  const prev = window.scrollY;
+  app.replaceChildren(
+    h('header', null, h('a', { class: 'nm', href: '/', target: '_blank' }, 'Sara Du'), h('span', null, '/ edit things'), h('span', { class: 'sp' }),
+      h('span', { class: 'st' }),
+      h('button', { onclick: () => { if (!S.dirty || confirm('Discard unsaved changes?')) load().catch(e => setStatus(e.message, true)); } }, 'Reload'),
+      h('button', { class: 'pri save', onclick: save }, 'Save'),
+      h('button', { class: 'x', title: 'Forget token', onclick: () => { if (confirm('Sign out of this editor?')) { localStorage.removeItem(LS.token); S.token = ''; loginView(); } } }, 'Sign out')),
+    h('div', { class: 'wrap' }, navView(), h('main', null, S.cur ? channelView(S.cur) : h('p', { class: 'empty' }, 'Pick a channel.'))));
+  paintHeader();
+  window.scrollTo(0, prev);
+}
+
+function navView() {
+  const item = c => h('a', { class: (c === S.cur ? 'on ' : '') + (c.hidden ? 'hid' : ''), onclick: () => { S.cur = c; render(); window.scrollTo(0, 0); } },
+    h('span', null, c.title || c.slug), h('span', { class: 'n' }, c.hidden ? 'hidden' : (c.blocks || []).length));
+  return h('nav', { class: 'chs' },
+    h('h4', null, 'Channels'), S.channels.map(item),
+    S.subs.length ? [h('h4', null, 'Sub-channels'), S.subs.map(item)] : null,
+    h('button', { class: 'add', onclick: () => {
+      const t = prompt('Channel name'); if (!t) return;
+      const c = { slug: slugify(t), title: t, updated: today(), blocks: [] };
+      S.channels.push(c); S.cur = c; touch(c); render();
+    } }, '+ New channel'));
+}
+
+function field(obj, k, lab, opts = {}) {
+  const tag = opts.area ? 'textarea' : 'input';
+  const el = h(tag, { value: obj[k] ?? '', type: opts.type, placeholder: opts.ph, rows: opts.area ? Math.min(10, Math.max(2, String(obj[k] || '').split('\n').length + Math.floor(String(obj[k] || '').length / 70))) : null,
+    oninput: e => { const v = e.target.value; if (v === '' && !opts.keepEmpty) delete obj[k]; else obj[k] = v; if (opts.after) opts.after(v); touch(opts.ch); } });
+  return [h('label', null, lab), el];
+}
+
+function channelView(c) {
+  const isSub = S.subs.includes(c);
+  const drop = h('div', { class: 'drop' }, 'Drop images or videos here, or ', h('a', { href: '#', onclick: e => { e.preventDefault(); fi.click(); } }, 'choose files'));
+  const fi = h('input', { type: 'file', accept: 'image/*,video/*', multiple: true, style: 'display:none', onchange: e => upload(e.target.files) });
+  const upload = async files => { for (const f of files) { setStatus('Preparing ' + f.name + '…'); try { await addMedia(f); } catch (e) { setStatus(e.message, true); return; } } setStatus(''); };
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('on'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('on'));
+  drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('on'); upload(e.dataTransfer.files); });
+  return h('div', null,
+    h('div', { class: 'chf' },
+      h('div', null, field(c, 'title', 'Title', { ch: c, keepEmpty: true, after: () => { const a = document.querySelector('nav a.on span'); if (a) a.textContent = c.title; } })),
+      h('div', null, field(c, 'slug', 'Slug (used in links, keep it short)', { ch: c, keepEmpty: true })),
+      h('div', { class: 'full' }, field(c, 'intro', 'Intro (optional, shown at the top of the channel)', { ch: c, area: true })),
+      h('div', { class: 'row full' },
+        isSub ? h('span', null, 'Opens from a block in ', h('b', null, c.parent)) :
+        h('label', { style: 'margin:0;color:inherit;font-size:13px;display:flex;gap:6px;align-items:center' }, h('input', { type: 'checkbox', checked: c.hidden, onchange: e => { if (e.target.checked) c.hidden = true; else delete c.hidden; touch(c); render(); } }), 'Hidden from the site'),
+        h('span', null, 'Updated ' + (c.updated || '—')),
+        !isSub ? h('span', null, h('button', { class: 'x', onclick: () => move(S.channels, c, -1) }, '↑ move up'), h('button', { class: 'x', onclick: () => move(S.channels, c, 1) }, '↓ move down')) : null,
+        h('span', { style: 'flex:1' }),
+        h('button', { class: 'x', onclick: () => { if (!confirm('Delete the channel \u201c' + c.title + '\u201d and its ' + c.blocks.length + ' blocks?')) return; const L = isSub ? S.subs : S.channels; L.splice(L.indexOf(c), 1); S.cur = S.channels[0]; touch(); render(); } }, 'Delete channel'))),
+    h('div', { class: 'tools' },
+      h('button', { onclick: () => { const b = { type: 'text', content: '', added: today() }; Object.defineProperty(b, '_new', { value: true, enumerable: false, configurable: true }); c.blocks.unshift(b); touch(c); render(); const t = document.querySelector('.blk textarea'); if (t) t.focus(); } }, '+ Text'),
+      h('button', { onclick: () => fi.click() }, '+ Image or video'), fi,
+      h('span', { class: 'sp' }), h('span', { style: 'color:var(--mute)' }, c.blocks.length + ' blocks, newest first')),
+    drop,
+    c.blocks.length ? c.blocks.map((b, i) => blockView(c, b, i)) : h('p', { class: 'empty' }, 'No blocks yet.'));
+}
+
+function move(L, x, d) { const i = L.indexOf(x), j = i + d; if (j < 0 || j >= L.length) return; L.splice(i, 1); L.splice(j, 0, x); S.dirty = true; render(); }
+
+function blockView(c, b, i) {
+  const media = b.type === 'image' || b.type === 'video';
+  const src = b._preview || (b.src ? '/' + b.src : '');
+  const pv = h('div', { class: 'pv' },
+    b.type === 'image' ? h('img', { src, alt: '' }) : b.type === 'video' ? h('video', { src, muted: true, playsinline: true, preload: 'metadata' }) : (b.content || 'text').slice(0, 60));
+  const others = S.channels.concat(S.subs).filter(x => x !== c);
+  const fs = h('div', { class: 'fs' },
+    media ? [h('div', null, field(b, 'caption', 'Caption', { ch: c })), h('div', null, field(b, 'alt', 'Alt text (describes the image)', { ch: c }))]
+      : h('div', { class: 'full' }, field(b, 'content', 'Text', { ch: c, area: true, keepEmpty: true })),
+    h('div', { class: 'full' }, field(b, 'description', 'Description (optional)', { ch: c, area: true })),
+    h('div', null, field(b, 'link', 'Link (a URL, or a sub-channel slug)', { ch: c, ph: 'https://…' })),
+    h('div', null, field(b, 'added', 'Added', { ch: c, type: 'date' })));
+  return h('div', { class: 'blk' + (b._new ? ' new' : '') }, pv, fs,
+    h('div', { class: 'ops' },
+      h('button', { class: 'x', title: 'Move up', onclick: () => { move(c.blocks, b, -1); touch(c); } }, '↑'),
+      h('button', { class: 'x', title: 'Move down', onclick: () => { move(c.blocks, b, 1); touch(c); } }, '↓'),
+      h('select', { style: 'width:auto;border:0;color:var(--mute);padding:2px', title: 'Move to another channel', onchange: e => {
+        const to = others[+e.target.value]; if (!to) return; c.blocks.splice(c.blocks.indexOf(b), 1); to.blocks.unshift(b); touch(c); touch(to); render(); } },
+        h('option', { value: '' }, 'Move to…'), others.map((o, k) => h('option', { value: k }, o.title))),
+      h('button', { class: 'x', title: 'Delete', onclick: () => { if (!confirm('Delete this block?')) return; c.blocks.splice(c.blocks.indexOf(b), 1); touch(c); render(); } }, 'Delete')),
+    extraView(c, b));
+}
+
+// Show any less common fields so nothing is lost or hidden.
+const KNOWN = ['type', 'content', 'src', 'caption', 'alt', 'description', 'link', 'added'];
+function extraView(c, b) {
+  const ks = Object.keys(b).filter(k => !KNOWN.includes(k));
+  if (!ks.length) return null;
+  return h('details', { class: 'more' }, h('summary', null, 'Other settings: ' + ks.join(', ')),
+    h('div', { class: 'fs' }, ks.map(k => h('div', null, field(b, k, k, { ch: c })))));
+}
+
+window.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); save(); } });
+window.addEventListener('beforeunload', e => { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+if (S.token) load().catch(e => { loginView(); }); else loginView();
+</script>
+</body>
+</html>

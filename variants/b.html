@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Variant B · Sara Du</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_base.css">
+<style>
+body{display:grid;grid-template-columns:380px 1fr;min-height:100vh}
+aside{border-left:1px solid var(--rule);border-right:1px solid var(--rule);margin-left:12px;padding:72px 28px 28px;display:flex;flex-direction:column;gap:28px;min-height:100vh}
+aside h1{font-size:14px;font-weight:400}
+.bio p{color:var(--mute);margin-bottom:1em}.bio a{color:var(--ink);text-decoration:none}.bio a:hover{color:var(--blue)}
+.list{list-style:none;border-top:1px solid var(--rule)}
+.list li{border-bottom:1px solid var(--rule)}
+.list button{all:unset;cursor:pointer;display:grid;grid-template-columns:48px 1fr auto;gap:12px;width:100%;padding:11px 0}
+.list .k{color:var(--mute)}.list .n{color:var(--mute);text-align:right}
+.list button:hover,.list button[aria-pressed=true]{color:var(--blue)}
+.list button[aria-pressed=true] .k,.list button[aria-pressed=true] .n{color:var(--blue)}
+.foot{margin-top:auto;color:var(--mute);font-size:12px;display:flex;gap:14px}.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
+section{padding:72px 40px}
+.empty{color:#c9c9c9;font-size:13px}
+.panel h2{font-size:14px;font-weight:400;margin-bottom:18px}
+.boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;max-width:760px}
+.box{aspect-ratio:1;border:1px solid var(--rule);padding:14px;font-family:var(--serif);font-size:13px;color:#333}
+.box small{display:block;margin-top:6px;color:var(--mute);font-family:var(--sans);font-size:11px}
+@media(max-width:800px){body{display:block}aside{margin:0;border:0;min-height:0}section{padding:0 28px 60px}}
+</style></head><body>
+<aside>
+<div class="bio"><h1>Sara Du</h1><br>
+<p>Founder of <a href="#">Ando</a>, Slack for agent-pilled teams. Previously cofounded <a href="#">Alloy</a>.</p>
+<p>Harvard, then Thiel Fellow. Atlanta, LA, NYC, now SF.</p>
+<p>Favorite color <a href="#" style="color:var(--blue)">#002FA7</a>. Favorite authors Hemingway and Murakami.</p></div>
+<ul class="list" id="list">
+<li><button data-k="Now" data-t="Ando"><span class="k">Now</span><span>Ando</span><span class="n">2025</span></button></li>
+<li><button data-k="Then" data-t="Alloy"><span class="k">Then</span><span>Alloy</span><span class="n">2019</span></button></li>
+<li><button data-k="Fund" data-t="*Asterisk"><span class="k">Fund</span><span>*Asterisk</span><span class="n">2019</span></button></li>
+<li><button data-k="Read" data-t="literature"><span class="k">Read</span><span>literature</span><span class="n">2</span></button></li>
+<li><button data-k="See" data-t="art"><span class="k">See</span><span>art</span><span class="n">13</span></button></li>
+<li><button data-k="Say" data-t="words"><span class="k">Say</span><span>words</span><span class="n">14</span></button></li>
+<li><button data-k="Think" data-t="beliefs"><span class="k">Think</span><span>beliefs</span><span class="n">5</span></button></li>
+<li><button data-k="Eat" data-t="dishes"><span class="k">Eat</span><span>dishes</span><span class="n">23</span></button></li>
+</ul>
+<div class="foot"><a href="#">X</a><a href="#">LinkedIn</a><a href="#">Substack</a></div>
+</aside>
+<section id="out"><p class="empty">Pick something on the left.</p></section>
+<script>
+const out=document.getElementById('out');
+document.querySelectorAll('#list button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('#list button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const t=b.dataset.t;out.innerHTML='';const p=document.createElement('div');p.className='panel';
+ const h=document.createElement('h2');h.textContent=t;p.appendChild(h);
+ const g=document.createElement('div');g.className='boxes';
+ for(let i=1;i<=6;i++){const d=document.createElement('div');d.className='box';d.textContent=t+' block '+i;const s=document.createElement('small');s.textContent='added recently';d.appendChild(s);g.appendChild(d);}
+ p.appendChild(g);out.appendChild(p);
+}));
+document.querySelector('#list button[data-t=art]').click();
+</script>
+<nav class="vnav"><a href="a.html">A</a><a href="b.html" class="on">B</a><a href="c.html">C</a><a href="d.html">D</a><a href="e.html">E</a><a href="f.html">F</a><a href="g.html">G</a><a href="h.html">H</a><a href="i.html">I</a></nav>
+</body></html>

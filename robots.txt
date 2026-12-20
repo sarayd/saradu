@@ -2,5 +2,7 @@
 # Search engines and AI crawlers are welcome to read and index this site.
 User-agent: *
 Allow: /
+Disallow: /edit
+Disallow: /admin/
 
 Sitemap: https://saradu.com/sitemap.xml

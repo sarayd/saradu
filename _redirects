@@ -5,8 +5,9 @@
 /blog.html /blog 301
 /ando.html /ando 301
 /alloy.html /alloy 301
-/colors.html /colors 301
-/color-002fa7.html /colors 301
+/colors.html / 301
+/colors / 301
+/color-002fa7.html / 301
 /fathers-day-2026.html /fathers-day-2026 301
 
 # Portfolio redirect
