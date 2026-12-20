@@ -112,5 +112,10 @@
       "destination": "/edit",
       "permanent": true
     }
-  ]
+  ],
+  "functions": {
+    "api/share.js": {
+      "includeFiles": "{index.html,things.js}"
+    }
+  }
 }
