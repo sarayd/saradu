@@ -151,8 +151,9 @@ const CHANNELS = [
     {
         slug: "beliefs",
         title: "beliefs",
-        updated: "2026-12-19",
+        updated: "2026-12-20",
         blocks: [
+            { type: "text", content: "Nominal determinism is the concept that people are subconsciously drawn to careers or hobbies that match their names, like a Gardner becoming a gardener, explained by psychological ideas such as implicit egotism (preferring things similar to oneself).", added: "2026-12-20" },
             { type: "text", content: "revealed preferences > stated", added: "2026-12-19" },
             { type: "text", content: "imagine a jar containing eight billion marbles, each representing a human life, including your own.\n\nyou’re given one opportunity to put your marble back, shake the jar & draw another at random. whatever life you draw, you must live.\nwould you?\n\nif the answer is no, perhaps you have far more to be grateful for than you realize", added: "2026-12-19" },
             { type: "text", content: "karma", added: "2026-12-19" },
