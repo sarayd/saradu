@@ -18,7 +18,7 @@ module.exports = async (req, res) => {
     const t = await r.json().catch(() => ({}));
     const email = String(t.email || '').toLowerCase();
     const ok = r.ok && t.aud === L.env('GOOGLE_CLIENT_ID') && (t.email_verified === true || t.email_verified === 'true') &&
-      ['accounts.google.com', 'https://accounts.google.com'].includes(t.iss) && Number(t.exp) * 1000 > Date.now() && L.allowed().includes(email);
+      ['accounts.google.com', 'https://accounts.google.com'].includes(t.iss) && Number(t.exp) * 1000 > Date.now() && L.isAllowed(email);
     if (!ok) return L.send(res, 403, { error: 'not_allowed' });
     return L.send(res, 200, { email, branch: L.env('GITHUB_BRANCH') || 'main' }, { 'Set-Cookie': L.cookie(L.makeSession(email), L.DAYS * 86400) });
   } catch (e) { return L.send(res, 500, { error: 'server', message: e.message }); }
