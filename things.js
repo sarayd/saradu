@@ -191,8 +191,11 @@ const CHANNELS = [
     {
         slug: "beliefs",
         title: "beliefs",
-        updated: "2025-04-24",
+        updated: "2026-12-19",
         blocks: [
+            { type: "text", content: "revealed preferences > stated", added: "2026-12-19" },
+            { type: "text", content: "imagine a jar containing eight billion marbles, each representing a human life, including your own.\n\nyou’re given one opportunity to put your marble back, shake the jar & draw another at random. whatever life you draw, you must live.\nwould you?\n\nif the answer is no, perhaps you have far more to be grateful for than you realize", added: "2026-12-19" },
+            { type: "text", content: "karma", added: "2026-12-19" },
             { type: "text", content: "happiness is the delta between expectations and reality", added: "2026-05-07" },
             { type: "text", content: "incentives are human physics", added: "2026-04-22" },
             { type: "text", content: "talk is cheap", added: "2026-04-03" },
