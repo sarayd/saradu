@@ -177,6 +177,24 @@ body.v3 .arrow{left:14px}body.v3 footer{padding-left:20px}
 }
 footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
 .rail .top a{display:block}.rail .nm{margin-bottom:10px;text-decoration:none!important}.rail a[aria-current]{text-decoration-color:var(--ink)}html{scroll-behavior:smooth}#mx{scroll-margin-top:24px}
+
+/* fit long text */
+.blk .t.m{font-size:13.5px;line-height:1.4}.blk .t.l{font-size:12.5px;line-height:1.42}
+.c.txt{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.blk{cursor:zoom-in}.blk.lnk{cursor:pointer}.blk .ar{position:absolute;top:10px;right:12px;font:13px var(--serif);color:var(--mute)}.blk.lnk:hover .ar{color:var(--blue)}.blk:hover{background:#fafafa}
+/* block detail */
+.dv{display:grid;grid-template-columns:1fr 280px;height:min(72vh,720px)}
+.dv .med{display:flex;align-items:center;justify-content:center;padding:28px;border-right:1px solid var(--rule);min-height:0;overflow:auto}
+.dv .med img,.dv .med video{max-width:100%;max-height:100%;object-fit:contain}
+.dv .med .tx{font:20px/1.5 var(--serif);max-width:520px;white-space:pre-line;align-self:center}
+.dv .med .tx.m{font-size:18px}.dv .med .tx.l{font-size:16px}
+.dv .meta{padding:22px 20px;display:flex;flex-direction:column;gap:14px;font:13px/1.5 var(--serif);color:var(--mute);overflow:auto}
+.dv .meta h3{font:300 17px/1.35 var(--serif);color:var(--ink);margin:0}
+.dv .meta p{margin:0}.dv .meta a{color:var(--blue);text-decoration:none}
+.dv .meta .k{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#b0b0b0;margin-bottom:2px}
+.sh .nav{display:flex;gap:14px;align-items:baseline}.sh .nav button{text-decoration:none;font-size:15px;color:var(--mute)}.sh .nav button:hover{color:var(--ink)}
+.sh .bk{text-decoration:none!important;color:var(--mute)}.sh .bk:hover{color:var(--ink)}
+@media(max-width:800px){.dv{grid-template-columns:1fr;height:auto}.dv .med{border-right:0;border-bottom:1px solid var(--rule);height:56vh}}
 </style>
 </head>
 <body class="v3">
@@ -192,9 +210,10 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function ago(d){if(!d)return'';const m=Math.round((Date.now()-new Date(d))/2.6e9);return m<1?'this month':m<12?m+' mo ago':Math.round(m/12)+' yr ago'}
 const thumb=src=>'/media/things/thumbs/'+src.split('/').pop().replace(/\.[^.]+$/,'')+'.webp';
 const cardInner=b=>b.type==='image'?'<img loading="lazy" decoding="async" src="'+esc(thumb(b.src))+'" alt="'+esc(b.alt||'')+'">':b.type==='video'?'<video muted loop playsinline preload="none" poster="'+esc(thumb(b.src))+'" data-src="/'+esc(b.src)+'"></video>':'<div class="t">'+esc(b.content)+'</div>'+(b.description?'<div class="d">'+esc(b.description)+'</div>':'');
-const inner=b=>b.type==='image'?'<img loading="lazy" decoding="async" src="/'+esc(b.src)+'" alt="'+esc(b.alt)+'">':b.type==='video'?'<video muted autoplay loop playsinline preload="metadata" poster="'+esc(thumb(b.src))+'" src="/'+esc(b.src)+'"></video>':'<div class="t">'+esc(b.content)+'</div>'+(b.description?'<div class="d">'+esc(b.description)+'</div>':'');
-let CH=[];
-fetch('/things.js').then(r=>r.text()).then(t=>{CH=new Function(t.split('const SUBCHANNELS')[0]+';return CHANNELS')().filter(c=>!c.hidden&&c.blocks.length);build()});
+const sz=t=>{const n=String(t||'').length;return n>260?' l':n>140?' m':''};
+const inner=b=>b.type==='image'?'<img loading="lazy" decoding="async" src="/'+esc(b.src)+'" alt="'+esc(b.alt)+'">':b.type==='video'?'<video muted autoplay loop playsinline preload="metadata" poster="'+esc(thumb(b.src))+'" src="/'+esc(b.src)+'"></video>':'<div class="t'+sz(b.content)+'">'+esc(b.content)+'</div>'+(b.description?'<div class="d">'+esc(b.description)+'</div>':'');
+let CH=[],SUB=[];const findCh=s=>CH.find(x=>x.slug===s)||SUB.find(x=>x.slug===s);
+fetch('/things.js').then(r=>r.text()).then(t=>{const pre=t.split('// =============================================================\n// Helpers')[0];const r=new Function(pre+';return [CHANNELS,typeof SUBCHANNELS!=="undefined"?SUBCHANNELS:[]]')();CH=r[0].filter(c=>!c.hidden&&c.blocks.length);SUB=r[1];build()});
 function build(){const mx=document.getElementById('mx');let h='';
  CH.forEach(c=>{const show=c.blocks.slice(0,6);const more=c.blocks.length-show.length;
   h+='<div class="card row" data-s="'+esc(c.slug)+'"><div class="lab"><b>'+esc(c.title)+'</b><span>'+c.blocks.length+' blocks</span><span>'+ago(c.updated)+'</span>'+'</div>'+
@@ -220,10 +239,20 @@ function heat(){const rows=[...document.querySelectorAll('.mx .row')];let hov=do
 const LV='3';if(LV){document.body.classList.add('v'+LV);if(LV==='4')document.querySelector('.stick').style.display='block'}
 const nmf=()=>{const e=document.querySelector('.essay').getBoundingClientRect();document.body.classList.toggle('named',!LV||e.bottom<innerHeight*.5)};addEventListener('scroll',nmf,{passive:true});nmf();
 const ov=document.getElementById('ov'),sheet=document.getElementById('sheet');
-function open(s){const c=CH.find(x=>x.slug===s);sheet.innerHTML='<div class="sh"><b>'+esc(c.title)+'</b><span>'+c.blocks.length+' blocks · updated '+ago(c.updated)+'</span><button id="x">Close</button></div>'+(c.slug==='travel'?travel(c):'<div class="blocks">'+c.blocks.map(b=>'<div class="blk">'+inner(b)+(b.caption||b.subtitle?'<div class="cap">'+esc(b.caption||b.subtitle)+'</div>':'')+'</div>').join('')+'</div>');
- const lk=document.getElementById('lk');if(lk)lk.onsubmit=async e=>{e.preventDefault();try{MAPS=await unlock(document.getElementById('pw').value);sessionStorage.setItem('maps',JSON.stringify(MAPS));open(s)}catch(_){lk.classList.add('bad')}};ov.classList.add('open');document.getElementById('x').onclick=close}
+function open(s){const c=findCh(s);sheet.innerHTML='<div class="sh"><b>'+esc(c.title)+'</b><span>'+c.blocks.length+' blocks · updated '+ago(c.updated)+'</span><button id="x">Close</button></div>'+(c.slug==='travel'?travel(c):'<div class="blocks">'+c.blocks.map((b,i)=>'<div class="blk'+(b.link?' lnk':'')+'" data-i="'+i+'">'+inner(b)+(b.link?'<span class="ar">'+(/^https?:/.test(b.link)?'&#8599;':'&rarr;')+'</span>':'')+(b.caption||b.subtitle?'<div class="cap">'+esc(b.caption||b.subtitle)+'</div>':'')+'</div>').join('')+'</div>');
+ const lk=document.getElementById('lk');if(lk)lk.onsubmit=async e=>{e.preventDefault();try{MAPS=await unlock(document.getElementById('pw').value);sessionStorage.setItem('maps',JSON.stringify(MAPS));open(s)}catch(_){lk.classList.add('bad')}};if(c.slug!=='travel')sheet.querySelectorAll('.blk').forEach(el=>el.onclick=()=>{const b=c.blocks[+el.dataset.i];if(b.link&&/^https?:/.test(b.link))window.open(b.link,'_blank','noopener');else if(b.link&&findCh(b.link))open(b.link);else detail(s,+el.dataset.i)});CUR={s,i:null};ov.classList.add('open');document.getElementById('x').onclick=close}
+let CUR=null;
+const fmt=d=>{if(!d)return'';const t=new Date(d+'T12:00:00');return t.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+function detail(s,i){const c=findCh(s),n=c.blocks.length;i=(i+n)%n;const b=c.blocks[i];CUR={s,i};
+ const med=b.type==='image'?'<img src="/'+esc(b.src)+'" alt="'+esc(b.alt||'')+'">':b.type==='video'?'<video controls autoplay muted loop playsinline poster="'+esc(thumb(b.src))+'" src="/'+esc(b.src)+'"></video>':'<div class="tx'+sz(b.content)+'">'+esc(b.content)+'</div>';
+ const title=b.type==='text'?(String(b.content).length>80?'':b.content):(b.subtitle||b.caption||b.alt||'');
+ const ext=b.link&&/^https?:/.test(b.link);
+ sheet.innerHTML='<div class="sh"><button class="bk" id="bk">&larr; '+esc(c.title)+'</button><span class="nav"><button id="pv" aria-label="Previous">&larr;</button><span>'+(i+1)+' / '+n+'</span><button id="nx" aria-label="Next">&rarr;</button></span><button id="x">Close</button></div>'+
+ '<div class="dv"><div class="med">'+med+'</div><div class="meta">'+(title?'<h3>'+esc(title)+'</h3>':'')+(b.description&&b.type!=='text'?'<p>'+esc(b.description)+'</p>':'')+(b.description&&b.type==='text'?'<p>'+esc(b.description)+'</p>':'')+
+ (b.added?'<div><div class="k">Added</div>'+fmt(b.added)+'</div>':'')+'<div><div class="k">Channel</div>'+esc(c.title)+'</div>'+(ext?'<div><div class="k">Source</div><a href="'+esc(b.link)+'" target="_blank" rel="noopener">'+esc(new URL(b.link).hostname.replace(/^www\./,''))+' &#8599;</a></div>':'')+'</div></div>';
+ document.getElementById('x').onclick=close;document.getElementById('bk').onclick=()=>open(s);document.getElementById('pv').onclick=()=>detail(s,i-1);document.getElementById('nx').onclick=()=>detail(s,i+1)}
 function close(){ov.classList.remove('open')}
-ov.addEventListener('click',e=>{if(e.target===ov)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ov.addEventListener('click',e=>{if(e.target===ov)close()});document.addEventListener('keydown',e=>{if(!ov.classList.contains('open'))return;if(e.key==='Escape'){CUR&&CUR.i!=null?open(CUR.s):close()}else if(CUR&&CUR.i!=null&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))detail(CUR.s,CUR.i+(e.key==='ArrowRight'?1:-1))});
 </script>
 
 </body>

@@ -116,10 +116,11 @@ const CHANNELS = [
         title: "literature",
         updated: "2026-12-19",
         blocks: [
+            { type: "text", content: "The Little Prince", description: "Antoine de Saint-Exupéry — \"All grown-ups were once children... but only few of them remember it.\"", added: "2026-12-19" },
             { type: "text", content: "Haruki Murakami", description: "literally everything, but Norwegian Wood and What I Talk About When I Talk About Running in particular", added: "2026-12-19" },
             { type: "text", content: "Ernest Hemingway", description: "especially The Old Man and the Sea and The Sun Also Rises", added: "2026-12-19" },
             { type: "text", content: "Just Kids", description: "Patti Smith", added: "2026-12-19" },
-            { type: "text", content: "The Catcher in the Rye", description: "J.D. Salinger", added: "2026-12-19" },
+            { type: "text", content: "The Catcher in the Rye", description: "J.D. Salinger — \"I like it when somebody gets excited about something. It's nice.\"", added: "2026-12-19" },
             { type: "text", content: "Gone with the Wind", description: "Margaret Mitchell", added: "2026-12-19" },
             { type: "text", content: "Softwar", description: "on Larry Ellison", added: "2026-12-19" },
             { type: "text", content: "The Unbearable Lightness of Being", description: "Milan Kundera", added: "2026-12-19" },
