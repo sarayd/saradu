@@ -79,8 +79,8 @@ const CHANNELS = [
         updated: "2026-12-20",
         pinnedDraft: "I mostly keep track of favorite dishes over favorite restaurants.",
         blocks: [
-            { type: "text", content: "pomelo", added: "2026-12-20" },
-            { type: "text", content: "rarer sashimi", added: "2026-12-20" },
+            { type: "text", content: "pomelo", added: "2026-12-20", description: "- oroblanco - Oroblanco is a sibling of Melogold and came from the same cross of Siamese Sweet Pummelo and white grapefruit. the taste of Oroblanco is similar to that of Melogold, but Oroblanco consistently wins in taste tests compared to Melogold\n- banpeiyu - considered the largest citrus fruit in the world. often used for fragrance in japanese bathhouses, but also delicious to eat" },
+            { type: "text", content: "rarer sashimi\n- ", added: "2026-12-20" },
             { type: "image", src: "media/things/turkish-pancakes-aziza.webp", alt: "turkish pancakes at aziza (sf)", subtitle: "turkish pancakes at aziza (sf)", noModal: true, added: "2026-06-06" },
             { type: "image", src: "media/things/crudite-bear.webp", alt: "crudite from bear (napa)", subtitle: "crudite from bear (napa)", noModal: true, added: "2026-06-13" },
             { type: "text", content: "wasabi pea soup at arquet (sf)", noModal: true, added: "2026-05-24" },
