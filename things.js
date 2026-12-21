@@ -109,11 +109,11 @@ const CHANNELS = [
     {
         slug: "travel",
         title: "travel guides",
-        updated: "2026-12-19",
+        updated: "2026-12-21",
         intro: "not meant to be comprehensive. most of these recs are places i enjoy revisiting when i'm in these cities.",
         blocks: [
             { type: "text", content: "Miami", description: "· Dante's Hifi :)\n· Vizcaya\n· Hasalon\n· Boia De\n· Carbone..", added: "2026-12-19" },
-            { type: "text", content: "Shanghai", description: "· If you're new to Shanghai, always worth taking a stroll around 张园 after you do the Bund stuff\n· Any 裕兴记 for crab noodles\n· 仁和館 - authentic stuff in a semi nice environment\n· House of Rong - IM Pei's former family mansion, worth it if you want to ball out & do a private group dining experience\n· M50 - warehouse art stuff\n· INS - nightlife", added: "2026-12-19" },
+            { type: "text", content: "Shanghai", description: "· If you're new to Shanghai, always worth taking a stroll around 张园 after you do the Bund stroll\n· Any 裕兴记 for crab noodles\n· 仁和館 - authentic dishes in a nice, busy environment\n· House of Rong - IM Pei's former family mansion, worth it if you want to ball out & do a private group dining experience\n· M50 - warehouse art\n· INS - nightlife", added: "2026-12-19" },
             { type: "text", content: "San Francisco", description: "· Kantine\n· Nari\n· Nisei\n· Sorrel\n· [redacted - my favorite japanese in the city]\n· William Stout Books\n· Acme\n· Foreign Cinema\n· Flour + Water\n· Z&Y Peking\n· TZ's home bakery\n· Itria\n\nPlaces that are overrated\n· Arsicault\n· Bon, Nene\n· Four Kings\n· Kokkari, but I'd still go", added: "2026-12-19" },
             { type: "text", content: "NYC", description: "LES\n· Kiki's (RIP)\n· Metrograph\n· Mayumon\n· DCP\n· Wayla\n· Wildair\n· Forsythia\n\nGramercy\n· Gramercy Tavern\n· Cosme - because I like Damian and Pujol\n· Caffe Panna for affogato\n\nWilliamsburg / Greenpoint\n· Rule of Thirds\n· Laser Wolf\n· Sauced\n· Four Horsemen\n· Lilia\n· Le Crocodile (somehow really good chicken)", added: "2026-12-19" },
             { type: "text", content: "Los Angeles", description: "Weho-ish\n· Maxfield for shopping\n· Architecture Books\n· Great White in Larchmont & in Venice\n· Tartine Sycamore\n· Messob Ethiopian\n\nSanta Monica / Venice\n· Rustic Canyon - at one point had the best (very al dente) sourdough cacio e pepe\n· Ysabel - the type of place with bad reviews but you still go to because it’s a vibe. it’s like Restoration Hardware but with slightly better food\n· Kappo Miyabi\n\nDTLA\n· Bestia\n· Damian - from the same chef as Pujol in CDMX", added: "2026-12-19" },
