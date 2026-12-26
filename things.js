@@ -76,9 +76,10 @@ const CHANNELS = [
     {
         slug: "dishes",
         title: "dishes",
-        updated: "2026-12-20",
+        updated: "2026-12-25",
         pinnedDraft: "I mostly keep track of favorite dishes over favorite restaurants.",
         blocks: [
+            { type: "image", src: "media/things/img-9355-1dfa.webp", alt: "", added: "2026-12-25", description: "fish taco w sourdough tortilla from californios" },
             { type: "text", content: "pomelo", added: "2026-12-20", description: "· oroblanco - Oroblanco is a sibling of Melogold and came from the same cross of Siamese Sweet Pummelo and white grapefruit. the taste of Oroblanco is similar to that of Melogold, but Oroblanco consistently wins in taste tests compared to Melogold\n· banpeiyu - considered the largest citrus fruit in the world. often used for fragrance in japanese bathhouses, but also delicious to eat" },
             { type: "text", content: "rarer sashimi", added: "2026-12-20", description: "· sayori (needlefish)\n· aburabouzu (skilfish, あぶらぼうず)\n· kitsunemebaru (fox jacopever, 狐目張)\n· mako (marbled sole, 真子鰈)" },
             { type: "image", src: "media/things/turkish-pancakes-aziza.webp", alt: "turkish pancakes at aziza (sf)", subtitle: "turkish pancakes at aziza (sf)", noModal: true, added: "2026-06-06" },
