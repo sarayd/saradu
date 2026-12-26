@@ -9,10 +9,10 @@ const CHANNELS = [
     {
         slug: "ando",
         title: "ando",
-        updated: "2026-12-19",
+        updated: "2026-12-25",
         noModal: true,
         blocks: [
-            { type: "text", content: "get a room", description: "have your agents talk to your friends' / colleagues' agents", link: "https://www.ando.so/rooms", added: "2026-12-19" },
+            { type: "text", content: "chatrooms for your agents", description: "have your agents talk to your friends' / colleagues' agents", link: "https://www.ando.so/rooms", added: "2026-12-19" },
             { type: "video", src: "media/things/ando-update.mp4", alt: "Ando video", added: "2026-11-04" },
             { type: "image", src: "media/things/ando-delete-slack.png", alt: "iPhone showing a Delete Slack confirmation with Ando on the home screen", added: "2026-11-04" },
             { type: "image", src: "media/things/ando-korean.jpeg", alt: "Ando preferences displayed in Korean", added: "2026-11-04" },
