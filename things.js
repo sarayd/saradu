@@ -189,8 +189,8 @@ const CHANNELS = [
         gridPinned: true,
         noModal: true,
         blocks: [
-            { type: "image", src: "media/things/img-9833-tckr.webp", alt: "brendan & koda 🦮 ", added: "2026-12-25" },
-            { type: "image", src: "media/things/img-9528-co9c.webp", alt: "rainy day colors", added: "2026-12-25" },
+            { type: "image", src: "media/things/img-9833-tckr.webp", alt: "brendan & koda 🦮 ", added: "2026-12-25", caption: "brendan & koda 🦮 " },
+            { type: "image", src: "media/things/img-9528-co9c.webp", alt: "rainy day colors", added: "2026-12-25", caption: "rainy day colors" },
             { type: "image", src: "media/things/img-1024-21bg.webp", alt: "fall dessert at nisei", added: "2026-12-20", caption: "fall dessert at nisei" },
             { type: "image", src: "media/things/img-0913-hc59.webp", alt: "fall colors in healdsburg", added: "2026-12-20", caption: "fall colors in healdsburg" },
             { type: "image", src: "media/things/img-0904-nwe3.webp", alt: "", added: "2026-12-20" },
