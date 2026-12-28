@@ -1,0 +1,40 @@
+/* Shared by /blog and every post in /blog/. Matches the homepage's rail and essay styles. */
+@font-face{font-family:'ABCMarist';src:url('/fonts/ABCMarist-Book.woff') format('woff');font-weight:400;font-display:swap}
+:root{--serif:'ABCMarist',Georgia,serif;--ink:#111;--mute:#9a9a9a;--rule:#ebebeb;--blue:#002FA7}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{background:#fff;color:var(--ink);font:14px/1.4 var(--serif)}
+a{color:inherit;text-decoration:underline;text-decoration-color:#ccc;text-underline-offset:3px}
+
+.rail{display:flex;flex-direction:column;justify-content:space-between;position:fixed;left:0;top:0;bottom:0;width:200px;padding:22px 24px;border-right:1px solid var(--rule);background:#fff}
+.rail nav{display:flex;flex-direction:column;gap:4px}
+.nm{text-decoration:none}.rail .nm{margin-bottom:10px}
+a[aria-current]{text-decoration-color:var(--ink)}
+.mtop{display:none}
+
+.page{margin:0 24px 0 248px;padding:56px 0 18vh;max-width:520px}
+h1{font-size:26px;font-weight:400;line-height:1.2;text-wrap:balance}
+time{color:var(--mute);font-variant-numeric:oldstyle-nums}
+
+/* a post */
+.post time{display:block;margin:8px 0 32px}
+.post p{line-height:1.6;margin-bottom:1.1em;color:#1a1a1a;font-variant-numeric:oldstyle-nums;hanging-punctuation:first;text-wrap:pretty}
+/* Marist has no italic file, so the browser slants it; the padding keeps it off the next character */
+.post em{padding-right:.08em}
+.post time+p::first-letter{float:left;font-size:58px;line-height:.78;padding:.06em .1em 0 0;color:var(--ink)}
+.back{display:inline-block;margin-top:20px;color:var(--mute);text-decoration:none}
+.back:hover{color:var(--ink)}
+
+/* the list of posts */
+.posts{list-style:none;border-top:1px solid var(--rule);margin-top:24px}
+.posts a{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.posts a:hover{color:var(--blue)}
+.posts time{flex:none}
+
+@media(max-width:800px){
+.rail{display:none}
+.mtop{display:flex;justify-content:space-between;align-items:baseline;position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);padding:14px 20px;border-bottom:1px solid var(--rule);font-size:15px}
+.mtop span{display:flex;gap:16px}
+.page{margin:0 20px;padding-top:32px;max-width:none}
+.post p,.posts a{font-size:15px}
+}
