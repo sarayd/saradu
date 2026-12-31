@@ -10,7 +10,11 @@
     },
     {
       "source": "/blog",
-      "destination": "/blog.html"
+      "destination": "/api/blog"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/api/blog?slug=:slug"
     },
     {
       "source": "/ando",
@@ -68,6 +72,11 @@
       "permanent": true
     },
     {
+      "source": "/blog/:slug.html",
+      "destination": "/blog/:slug",
+      "permanent": true
+    },
+    {
       "source": "/ando.html",
       "destination": "/ando",
       "permanent": true
@@ -111,11 +120,19 @@
       "source": "/edit.html",
       "destination": "/edit",
       "permanent": true
+    },
+    {
+      "source": "/posts.json",
+      "destination": "/blog",
+      "permanent": false
     }
   ],
   "functions": {
     "api/share.js": {
       "includeFiles": "{index.html,things.js}"
+    },
+    "api/blog.js": {
+      "includeFiles": "{404.html,posts.json}"
     }
   }
 }
