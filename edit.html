@@ -62,18 +62,30 @@ main{padding:20px 28px 80px;max-width:920px}
 .login button{margin-top:14px}
 .drop{border:1px dashed #ccc;padding:18px;text-align:center;color:var(--mute);margin:10px 0}
 .drop.on{border-color:var(--blue);color:var(--blue)}
+main.wide{max-width:none}
+.pf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.pf textarea.body{min-height:62vh;font-size:15px;line-height:1.6;padding:12px 14px}
+.pf .two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.pf .row{display:flex;gap:16px;align-items:center;margin:12px 0;color:var(--mute)}
+.pf .row label{margin:0;color:var(--ink);font-size:13px;display:flex;gap:6px;align-items:center}
+.pf .row input{width:auto}
+.pf .hint{color:var(--mute);font-size:12px;margin:6px 0 0}
+.pf iframe{width:100%;height:calc(100vh - 120px);border:1px solid var(--rule);position:sticky;top:69px;background:#fff}
+@media (max-width:1000px){.pf{grid-template-columns:1fr}.pf iframe{position:static;height:70vh}}
 @media (max-width:760px){.wrap{grid-template-columns:1fr}nav.chs{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--rule)}.blk{grid-template-columns:64px 1fr}.blk .pv{width:64px;height:64px}.blk .ops{grid-column:1/-1;flex-direction:row;justify-content:flex-end}.blk .fs,.chf{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script src="/admin/things-io.js"></script>
+<script src="/admin/blog-io.js"></script>
 <script>
 const REPO = 'sarayd/saradu';
 const PATH = 'things.js';
 const LS = { token: 'things-edit-token', branch: 'things-edit-branch' };
 const S = { token: localStorage.getItem(LS.token) || '', branch: localStorage.getItem(LS.branch) || 'main',
-  text: '', sha: '', channels: [], subs: [], cur: null, dirty: false, uploads: [], status: '' };
+  text: '', sha: '', channels: [], subs: [], cur: null, dirty: false, uploads: [], status: '',
+  posts: [], postsSha: null, post: null, postsDirty: false };
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const app = document.getElementById('app');
 
@@ -105,8 +117,37 @@ const b64ToText = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/
 const textToB64 = t => bytesToB64(new TextEncoder().encode(t));
 function bytesToB64(bytes) { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); }
 
+// posts.json: one commit per save, refused by GitHub if the file changed since it was loaded.
+async function loadPosts() {
+  let f;
+  if (S.mode === 'server') f = await api('/api/posts?branch=' + encodeURIComponent(S.branch));
+  else {
+    try { const r = await gh('/contents/posts.json?ref=' + encodeURIComponent(S.branch)); f = { sha: r.sha, posts: JSON.parse(b64ToText(r.content)) }; }
+    catch (e) { if (!/^404/.test(e.message)) throw e; f = { sha: null, posts: [] }; }
+  }
+  const was = S.post && S.post.slug;
+  S.posts = f.posts; S.postsSha = f.sha; S.postsDirty = false; S.postsChanged = [];
+  S.post = S.posts.find(p => p.slug === was) || null;
+}
+async function savePosts() {
+  const bad = BlogIO.check(S.posts);
+  if (bad) throw new Error(bad);
+  const sent = BlogIO.serialize(S.posts);
+  const names = [...new Set(S.postsChanged || [])].map(p => p.slug).join(', ');
+  const message = 'Edit blog' + (names ? ': ' + names : '') + ' (via /edit)';
+  if (S.mode === 'server') S.postsSha = (await api('/api/posts', { method: 'POST', body: JSON.stringify({ branch: S.branch, sha: S.postsSha, posts: JSON.parse(sent), message }) })).sha;
+  else {
+    try { S.postsSha = (await gh('/contents/posts.json', { method: 'PUT', body: JSON.stringify({ branch: S.branch, ...(S.postsSha ? { sha: S.postsSha } : {}), message, content: textToB64(sent) }) })).content.sha; }
+    catch (e) { throw /^4(09|22)/.test(e.message) ? new Error('The blog changed on GitHub since you loaded it. Copy anything you need, then Reload.') : e; }
+  }
+  // Anything typed while the save was in flight still counts as unsaved.
+  S.postsDirty = BlogIO.serialize(S.posts) !== sent;
+  S.postsChanged = S.postsDirty && S.post ? [S.post] : [];
+}
+
 async function load() {
   setStatus('Loading…');
+  await loadPosts();
   if (S.mode === 'server') {
     const f = await api('/api/things?branch=' + encodeURIComponent(S.branch));
     S.text = f.text; S.sha = f.sha;
@@ -122,7 +163,16 @@ async function load() {
 }
 
 async function save() {
-  if (!S.dirty) return;
+  if (!unsaved() || S.saving) return;
+  S.saving = true;
+  try {
+    if (S.postsDirty) { setStatus('Saving…'); await savePosts(); setStatus('Saved. Live in about a minute.'); }
+    if (S.dirty) await saveThings();
+  } catch (e) { setStatus(e.message, true); }
+  S.saving = false; paintHeader();
+}
+
+async function saveThings() {
   setStatus('Saving…');
   all().forEach(c => (c.blocks || []).forEach(b => { if ((b.type === 'image' || b.type === 'video') && !b.alt && b.caption) b.alt = b.caption; }));
   if (S.mode === 'server') return saveServer();
@@ -180,6 +230,8 @@ async function saveServer() {
 
 // ---------- state ----------
 const all = () => S.channels.concat(S.subs);
+const unsaved = () => S.dirty || S.postsDirty;
+function touchPost(p) { S.postsDirty = true; (S.postsChanged = S.postsChanged || []).push(p); paintHeader(); }
 function touch(c) { S.dirty = true; if (c) { c.updated = today(); (S.changed = S.changed || []).push(c.slug); } paintHeader(); }
 function setStatus(t, err) { S.status = t; S.err = !!err; paintHeader(); }
 
@@ -222,9 +274,9 @@ async function addMedia(file) {
 // ---------- views ----------
 function paintHeader() {
   const hd = document.querySelector('header'); if (!hd) return;
-  hd.querySelector('.msg').textContent = (S.dirty ? 'Unsaved changes. ' : '') + (S.status || '');
+  hd.querySelector('.msg').textContent = (unsaved() && !S.saving ? 'Unsaved changes. ' : '') + (S.status || '');
   hd.querySelector('.msg').className = 'st msg' + (S.err ? ' err' : '');
-  const sv = hd.querySelector('.save'); if (sv) sv.disabled = !S.dirty;
+  const sv = hd.querySelector('.save'); if (sv) sv.disabled = !unsaved() || !!S.saving;
 }
 
 function loginView() {
@@ -250,34 +302,67 @@ function loginView() {
 function render() {
   const prev = window.scrollY;
   app.replaceChildren(
-    h('header', null, h('a', { class: 'nm', href: '/', target: '_blank' }, 'Sara Du'), h('span', null, '/ edit things'), h('span', { class: 'sp' }), S.email ? h('span', { class: 'st', style: 'margin-right:4px' }, S.email.split('@')[0] + ' · ' + S.branch) : null,
+    h('header', null, h('a', { class: 'nm', href: '/', target: '_blank' }, 'Sara Du'), h('span', null, '/ edit'), h('span', { class: 'sp' }), S.email ? h('span', { class: 'st', style: 'margin-right:4px' }, S.email.split('@')[0] + ' · ' + S.branch) : null,
       h('span', { class: 'st msg' }),
-      h('button', { onclick: () => { if (!S.dirty || confirm('Discard unsaved changes?')) load().catch(e => setStatus(e.message, true)); } }, 'Reload'),
+      h('button', { onclick: () => { if (!unsaved() || confirm('Discard unsaved changes?')) load().catch(e => setStatus(e.message, true)); } }, 'Reload'),
       h('button', { class: 'pri save', onclick: save }, 'Save'),
       h('button', { class: 'x', title: 'Forget token', onclick: async () => { if (!confirm('Sign out of this editor?')) return; if (S.mode === 'server') { await fetch('/api/auth', { method: 'DELETE' }); googleView(); } else { localStorage.removeItem(LS.token); S.token = ''; loginView(); } } }, 'Sign out')),
-    h('div', { class: 'wrap' }, navView(), h('main', null, S.cur ? channelView(S.cur) : h('p', { class: 'empty' }, 'Pick a channel.'))));
+    h('div', { class: 'wrap' }, navView(), h('main', { class: S.post ? 'wide' : null }, S.post ? postView(S.post) : S.cur ? channelView(S.cur) : h('p', { class: 'empty' }, 'Pick a channel.'))));
   paintHeader();
   window.scrollTo(0, prev);
 }
 
 function navView() {
-  const item = c => h('a', { class: (c === S.cur ? 'on ' : '') + (c.hidden ? 'hid' : ''), onclick: () => { S.cur = c; render(); window.scrollTo(0, 0); } },
+  const item = c => h('a', { class: (c === S.cur && !S.post ? 'on ' : '') + (c.hidden ? 'hid' : ''), onclick: () => { S.cur = c; S.post = null; render(); window.scrollTo(0, 0); } },
     h('span', null, c.title || c.slug), h('span', { class: 'n' }, c.hidden ? 'hidden' : (c.blocks || []).length));
+  const postItem = p => h('a', { class: (p === S.post ? 'on ' : '') + (p.draft ? 'hid' : ''), onclick: () => { S.post = p; render(); window.scrollTo(0, 0); } },
+    h('span', null, p.title || 'Untitled'), p.draft ? h('span', { class: 'n' }, 'draft') : null);
   return h('nav', { class: 'chs' },
+    h('h4', null, 'Blog'), S.posts.map(postItem),
+    h('button', { class: 'add', onclick: () => {
+      const t = (prompt('Post title') || '').trim(); if (!t) return;
+      const base = BlogIO.slugify(t) || 'post'; let slug = base, n = 2;
+      while (S.posts.some(p => p.slug === slug)) slug = base + '-' + n++;
+      const p = { slug, title: t, date: today(), draft: true, body: '' };
+      S.posts.unshift(p); S.post = p; touchPost(p); render(); window.scrollTo(0, 0); document.querySelector('textarea.body').focus();
+    } }, '+ New post'),
     h('h4', null, 'Channels'), S.channels.map(item),
     S.subs.length ? [h('h4', null, 'Sub-channels'), S.subs.map(item)] : null,
     h('button', { class: 'add', onclick: () => {
       const t = prompt('Channel name'); if (!t) return;
       const c = { slug: slugify(t), title: t, updated: today(), blocks: [] };
-      S.channels.push(c); S.cur = c; touch(c); render();
+      S.channels.push(c); S.cur = c; S.post = null; touch(c); render();
     } }, '+ New channel'));
 }
 
 function field(obj, k, lab, opts = {}) {
   const tag = opts.area ? 'textarea' : 'input';
   const el = h(tag, { value: obj[k] ?? '', type: opts.type, placeholder: opts.ph, rows: opts.area ? Math.min(10, Math.max(2, String(obj[k] || '').split('\n').length + Math.floor(String(obj[k] || '').length / 70))) : null,
-    oninput: e => { const v = e.target.value; if (v === '' && !opts.keepEmpty) delete obj[k]; else obj[k] = v; if (opts.after) opts.after(v); touch(opts.ch); } });
+    oninput: e => { const v = e.target.value; if (v === '' && !opts.keepEmpty) delete obj[k]; else obj[k] = v; if (opts.post) touchPost(opts.post); else touch(opts.ch); if (opts.after) opts.after(v); } });
   return [h('label', null, lab), el];
+}
+
+function postView(p) {
+  const frame = h('iframe', { title: 'Preview', sandbox: 'allow-same-origin', srcdoc: BlogIO.postPage(p) });
+  frame.addEventListener('load', () => { frame.contentDocument.addEventListener('click', e => e.preventDefault()); paint(); });
+  const paint = () => { const m = frame.contentDocument && frame.contentDocument.querySelector('main'); if (m) m.innerHTML = BlogIO.postMain(p); };
+  const o = { post: p, keepEmpty: true, after: paint };
+  const body = h('textarea', { class: 'body', value: p.body, placeholder: 'Write here…', oninput: e => { p.body = e.target.value; touchPost(p); paint(); } });
+  return h('div', { class: 'pf' },
+    h('div', null,
+      field(p, 'title', 'Title', { ...o, after: () => { paint(); const a = document.querySelector('nav a.on span'); if (a) a.textContent = p.title || 'Untitled'; } }),
+      h('div', { class: 'two' },
+        h('div', null, field(p, 'date', 'Date', { ...o, type: 'date' })),
+        h('div', null, field(p, 'slug', 'Link: saradu.com/blog/… (changing it breaks old links)', o))),
+      h('div', { class: 'row' },
+        h('label', null, h('input', { type: 'checkbox', checked: p.draft, onchange: e => { if (e.target.checked) p.draft = true; else delete p.draft; touchPost(p); render(); } }), 'Draft, hidden from the site'),
+        p.draft ? null : h('a', { href: '/blog/' + p.slug, target: '_blank', rel: 'noopener' }, 'View post'),
+        h('span', { style: 'flex:1' }),
+        h('button', { class: 'x', onclick: () => { if (!confirm('Delete the post \u201c' + p.title + '\u201d?')) return; S.posts.splice(S.posts.indexOf(p), 1); S.post = null; touchPost(p); render(); } }, 'Delete post')),
+      body,
+      h('p', { class: 'hint' }, 'Leave a blank line between paragraphs. *italic*, **bold**, [link](https://…), ## heading, > quote, - list'),
+      field(p, 'description', 'Description for Google and link previews (optional)', { ...o, area: true, keepEmpty: false })),
+    frame);
 }
 
 function channelView(c) {
@@ -343,7 +428,7 @@ function extraView(c, b) {
 }
 
 window.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); save(); } });
-window.addEventListener('beforeunload', e => { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', e => { if (unsaved()) { e.preventDefault(); e.returnValue = ''; } });
 
 function googleView(clientId) {
   clientId = clientId || S.gid;
